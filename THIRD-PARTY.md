@@ -1,0 +1,3 @@
+- **TinyASR** (code in `vendor/tinyasr`, and the speech models): Apache License 2.0, see `vendor/tinyasr/LICENSE`. The models were trained mainly on YODAS v3 (ESPnet, CC BY 3.0).
+- **Silero VAD** (`silero_vad.onnx`): MIT.
+- **windows**, **windows-numerics** (Microsoft) and **wasapi**, with the crates they use: MIT or Apache 2.0.
