@@ -70,10 +70,10 @@ begin
   Result := ExpandConstant('{param:RELAUNCH|}') <> '';
 end;
 
-{ Installed before, and the user switched "Start with Windows" off since. }
+{ Installed before or updating itself, from any folder, and the user switched "Start with Windows" off since. }
 function SwitchedOff(): Boolean;
 begin
-  Result := FileExists(ExpandConstant('{localappdata}\Programs\TinyDictation\TinyDictation.exe')) and not RegValueExists(HKCU, Run, 'TinyDictation');
+  Result := (Relaunch() or FileExists(ExpandConstant('{localappdata}\Programs\TinyDictation\TinyDictation.exe'))) and not RegValueExists(HKCU, Run, 'TinyDictation');
 end;
 
 { False when the running copy did not close, wherever it was started from. }

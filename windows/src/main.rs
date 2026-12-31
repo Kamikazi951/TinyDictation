@@ -43,6 +43,8 @@ const GOT: u32 = WM_APP + 9;
 const LEAVE: u32 = WM_APP + 10;
 /// There is a newer version, or getting it failed: see `REFUSED`.
 const NEWER: u32 = WM_APP + 11;
+/// Asks whether no dictation runs: 1 if so.
+const FREE: u32 = WM_APP + 12;
 const KEY: i32 = 1;
 const CANCEL_KEY: i32 = 2;
 /// Esc with Ctrl and Shift held belongs to Windows (Task Manager), so while the keys are down Backspace cancels.
@@ -102,6 +104,8 @@ struct App { window: HWND, engine: Engine, wav: Option<PathBuf>, overlay: Option
     deck: Option<Instant> }
 
 impl App {
+    /// Nothing is spoken, edited or typed, so the program may close.
+    fn free(&self) -> bool { matches!(self.phase, Phase::Idle | Phase::Notice { .. }) }
     fn key(&mut self) {
         if self.settings.mods & ALT != 0 { target::not_alt_alone(); }
         match &self.phase {
@@ -686,7 +690,8 @@ unsafe extern "system" fn proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRE
         MIC_GONE => { with(|a| if a.id == id { a.listening_ends() }); }
         CLEAR => { with(|a| if a.id == id && let Phase::Typing { clear, .. } = &mut a.phase { *clear = true; if a.settings.copy { target::copy(a.window, &a.last); } }); }
         PASSWORD => { with(|a| if a.id == id && !matches!(a.phase, Phase::Idle) { if matches!(a.phase, Phase::Typing { .. }) { a.last.clear(); } a.idle(); a.notice(t("password")); }); }
-        LEAVE => if with(|a| matches!(a.phase, Phase::Idle | Phase::Notice { .. })) == Some(true) { unsafe { PostQuitMessage(0) } },
+        FREE => return LRESULT(with(|a| a.free()).unwrap_or(false) as isize),
+        LEAVE => if with(|a| a.free()) == Some(true) { unsafe { PostQuitMessage(0) } },
         GOT => { let all = std::mem::take(&mut *FETCHED.lock().unwrap()); with(|a| for (code, r) in all { a.fetched(code, r); }); }
         NEWER => { let why = REFUSED.lock().unwrap().take(); with(|a| { if let Some(why) = why { say(a.window, &why); } a.show_panel(); }); }
         m if (INPUT..INPUT + 0x400).contains(&m) => { with(|a| a.input(m - INPUT, wp.0 as u32, lp)); }
@@ -709,7 +714,7 @@ fn act(row: Row) {
         Row::Close => { with(App::close_panel); }
         Row::Minimise => if let Some(Some(w)) = with(|a| a.panel.as_ref().map(|p| p.window)) { unsafe { let _ = ShowWindow(w, SW_MINIMIZE); } },
         Row::Get => { with(|a| if let Some(f) = a.panel.as_mut().and_then(|p| p.first.as_mut()) { f.trouble = None; let code = f.code.clone(); a.fetch(&code); a.show_panel(); }); }
-        Row::Update => { with(|a| { let to = a.window.0 as isize; update::install(move |why| { *REFUSED.lock().unwrap() = Some(why); post(to, NEWER, 0); }); a.show_panel(); }); }
+        Row::Update => { with(|a| { let to = a.window.0 as isize; update::install(move || unsafe { SendMessageW(HWND(to as _), FREE, None, None) }.0 == 1, move |why| { *REFUSED.lock().unwrap() = Some(why); post(to, NEWER, 0); }); a.show_panel(); }); }
         Row::Language | Row::Theme | Row::Display | Row::Mic => {
             let mut mics = vec![(String::new(), t("mic_default").to_string())];
             if row == Row::Mic { mics.extend(mic::list()); }
@@ -832,6 +837,7 @@ fn main() -> windows::core::Result<()> {
         let mut m = MSG::default();
         while GetMessageW(&mut m, None, 0, 0).0 > 0 { let _ = TranslateMessage(&m); DispatchMessageW(&m); }
         APP.with(|a| a.take());
+        update::stop();
         let _ = Shell_NotifyIconW(NIM_DELETE, &tray(window));
     }
     Ok(())

@@ -1,6 +1,6 @@
 //! Asks GitHub once a day for a newer version, and installs it when the user says so.
 use crate::{fetch, words::t};
-use std::{fs, path::PathBuf, process::Command, sync::Mutex, time::{Duration, SystemTime}};
+use std::{fs, io::Read, path::PathBuf, process::{Child, Command, Stdio}, sync::Mutex, time::{Duration, SystemTime}};
 use windows::Win32::Security::Cryptography::{BCRYPT_SHA256_ALG_HANDLE, BCryptHash};
 
 const RELEASES: &str = "https://github.com/Kamikazi951/TinyDictation/releases";
@@ -15,6 +15,8 @@ struct Release { version: String, sha256: String, size: u32 }
 #[derive(Clone)]
 enum State { None, Found(Release), Loading(Release, u32) }
 static STATE: Mutex<State> = Mutex::new(State::None);
+/// The process that looks, see `ask`.
+static LOOKING: Mutex<Option<Child>> = Mutex::new(None);
 
 /// The newer version, if there is one that has not been asked for.
 pub fn found() -> Option<String> { if let State::Found(r) = &*STATE.lock().unwrap() { Some(r.version.clone()) } else { None } }
@@ -32,10 +34,9 @@ pub fn watch(news: impl Fn() + Send + 'static) {
             // By the clock, because the time a PC sleeps does not count as slept here.
             if last.is_none_or(|l| l.elapsed().map_or(true, |e| e >= DAY)) && let Some(answer) = ask() {
                 last = Some(SystemTime::now());
-                if let Some(r) = newer(&answer, env!("CARGO_PKG_VERSION")) {
-                    let mut s = STATE.lock().unwrap();
-                    if !matches!(*s, State::Loading(..)) { *s = State::Found(r); drop(s); news(); }
-                }
+                let mut s = STATE.lock().unwrap();
+                // None again when a release was taken back.
+                if !matches!(*s, State::Loading(..)) { *s = newer(&answer, env!("CARGO_PKG_VERSION")).map_or(State::None, State::Found); drop(s); news(); }
             }
             std::thread::sleep(HOUR);
         }
@@ -43,29 +44,38 @@ pub fn watch(news: impl Fn() + Send + 'static) {
 }
 /// Another process goes online, because Windows' HTTPS would stay in the memory of this one for good.
 fn ask() -> Option<String> {
-    let o = Command::new(std::env::current_exe().ok()?).arg(LOOK).output().ok()?;
-    o.status.success().then(|| String::from_utf8(o.stdout).ok())?
+    let mut child = Command::new(std::env::current_exe().ok()?).arg(LOOK).stdout(Stdio::piped()).spawn().ok()?;
+    let mut out = child.stdout.take()?;
+    *LOOKING.lock().unwrap() = Some(child);
+    let mut answer = String::new();
+    let read = out.read_to_string(&mut answer);
+    let mut child = LOOKING.lock().unwrap().take()?;
+    (read.is_ok() && child.wait().ok()?.success()).then_some(answer)
 }
+/// When the program ends: a process still looking would keep the program file in use, and an installer could not replace it.
+pub fn stop() { if let Some(mut c) = LOOKING.lock().unwrap().take() { let _ = c.kill(); let _ = c.wait(); } }
 /// What that process does. release.yml writes the file: version, SHA-256 and size of the installer.
 pub fn look() -> Result<(), String> { print!("{}", String::from_utf8_lossy(&fetch::get(&format!("{RELEASES}/latest/download/latest.txt"), 200, |_| {})?)); Ok(()) }
 
-/// Downloads the installer, checks it and starts it. It closes this copy and opens the new one. `failed` is called from another thread.
-pub fn install(failed: impl FnOnce(String) + Send + 'static) {
+/// Downloads the installer, checks it and starts it. It closes this copy and opens the new one.
+/// `free` says whether no dictation runs; both are called from another thread.
+pub fn install(free: impl Fn() -> bool + Send + 'static, failed: impl FnOnce(String) + Send + 'static) {
     let mut s = STATE.lock().unwrap();
     let State::Found(r) = s.clone() else { return };
     *s = State::Loading(r.clone(), 0);
     std::thread::spawn(move || {
-        let why = run(&r).err();
+        let why = run(&r, free).err();
         *STATE.lock().unwrap() = State::Found(r); // still here, so it was not installed
         failed(why.unwrap_or_else(|| t("update_failed").into()));
     });
 }
-fn run(r: &Release) -> Result<(), String> {
+fn run(r: &Release, free: impl Fn() -> bool) -> Result<(), String> {
     let file = fetch::get(&format!("{RELEASES}/download/v{}/TinyDictation-Setup.exe", r.version), r.size, |n| *STATE.lock().unwrap() = State::Loading(r.clone(), n))?;
     if sha256(&file) != r.sha256 { return Err(t("damaged").into()); }
     let path = folder().join("TinyDictation-Setup.exe");
     fs::create_dir_all(folder()).and_then(|_| fs::write(&path, file)).map_err(|e| crate::words::fill("save_failed", &[("why", &e.to_string())]))?;
-    while fetch::busy() { std::thread::sleep(Duration::from_millis(200)); } // or a language on its way would be lost
+    // The program closes only between dictations, and a language on its way would be lost.
+    while fetch::busy() || !free() { std::thread::sleep(Duration::from_millis(200)); }
     Command::new(&path).args(["/SILENT", "/NORESTART", "/NOCANCEL", "/RELAUNCH=1"]).status().map(drop).map_err(|_| t("update_failed").into())
 }
 

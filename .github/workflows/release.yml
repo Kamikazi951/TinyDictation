@@ -48,7 +48,9 @@ jobs:
           Start-Process $app '--hidden'; Start-Sleep 5
           if (!(Running)) { throw 'does not stay open when hidden' }
           $old = (Running).Id # an update started by the program: the same switches, and it opens again
-          Start-Process $setup '/SILENT /NORESTART /NOCANCEL /RELAUNCH=1' -Wait; Start-Sleep 5
+          $p = Start-Process $setup '/SILENT /NORESTART /NOCANCEL /RELAUNCH=1' -PassThru; $null = $p.Handle # -Wait would also wait for the program it opens
+          if (!$p.WaitForExit(120000) -or $p.ExitCode) { throw "the update failed: $($p.ExitCode)" }
+          Start-Sleep 5
           if (!(Running) -or (Running).Id -eq $old) { throw 'not open again after an update' }
           if ((Get-ItemProperty $run).TinyDictation) { throw 'an update switched Start with Windows on again' }
           New-Item -ItemType Directory -Force $models | Out-Null; Set-Content "$models\x.tzf" x
@@ -63,6 +65,44 @@ jobs:
           $f = Get-Item TinyDictation-Setup.exe
           "$env:VERSION $((Get-FileHash $f).Hash.ToLower()) $($f.Length)" | Out-File latest.txt -Encoding ascii
           Get-Content SHA256SUMS.txt, latest.txt; Get-ChildItem
+      - name: Let an old copy update itself with one click, as a user does it
+        shell: pwsh
+        run: |
+          # The old copy asks this machine instead of GitHub; all else is as it will be.
+          $new = "target\installer"; $web = "$env:RUNNER_TEMP\web"
+          New-Item -ItemType Directory -Force "$web\latest\download", "$web\download\v$env:VERSION" | Out-Null
+          Copy-Item $new\latest.txt "$web\latest\download"; Copy-Item $new\TinyDictation-Setup.exe "$web\download\v$env:VERSION"
+          & "$env:ProgramFiles\Git\usr\bin\openssl.exe" req -x509 -newkey rsa:2048 -nodes -days 2 -subj /CN=localhost -addext subjectAltName=DNS:localhost -keyout "$env:RUNNER_TEMP\key.pem" -out "$env:RUNNER_TEMP\cert.crt" 2>$null
+          Import-Certificate "$env:RUNNER_TEMP\cert.crt" -CertStoreLocation Cert:\LocalMachine\Root | Out-Null
+          "import http.server, ssl, functools`nc = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); c.load_cert_chain(r'$env:RUNNER_TEMP\cert.crt', r'$env:RUNNER_TEMP\key.pem')`ns = http.server.ThreadingHTTPServer(('', 443), functools.partial(http.server.SimpleHTTPRequestHandler, directory=r'$web')); s.socket = c.wrap_socket(s.socket, server_side=True); s.serve_forever()" | Set-Content "$env:RUNNER_TEMP\web.py"
+          $server = Start-Process python "$env:RUNNER_TEMP\web.py" -PassThru -RedirectStandardError "$env:RUNNER_TEMP\web.log"
+          (Get-Content windows\Cargo.toml -Raw) -replace '(?m)^version = "[^"]+"', 'version = "0.0.1"' | Set-Content windows\Cargo.toml
+          (Get-Content windows\src\update.rs -Raw).Replace('https://github.com/Kamikazi951/TinyDictation/releases', 'https://localhost') | Set-Content windows\src\update.rs
+          cargo build --release -p tinydictation
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          git checkout -q windows Cargo.lock
+          $app = "$env:LOCALAPPDATA\Programs\TinyDictation\TinyDictation.exe"; $models = "$env:LOCALAPPDATA\TinyDictation\models"
+          New-Item -ItemType Directory -Force (Split-Path $app), $models | Out-Null
+          Copy-Item target\release\tinydictation.exe $app; $old = (Get-FileHash $app).Hash
+          # With these it opens its settings and not the first page.
+          "silero_vad.onnx", "tinylid.bin", "ar.tzf", "en-ru-uk.tzf" | ForEach-Object { Set-Content "$models\$_" x }
+          Add-Type -Namespace W -Name U -MemberDefinition '[DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern IntPtr FindWindowW(string c, string t); [DllImport("user32.dll")] public static extern bool PostMessageW(IntPtr h, uint m, IntPtr w, IntPtr l); [DllImport("user32.dll")] public static extern uint GetDpiForWindow(IntPtr h);'
+          Start-Process $app; Start-Sleep 10
+          $w = [W.U]::FindWindowW("TinyDictationSettings", [NullString]::Value)
+          if ($w -eq [IntPtr]::Zero) { throw 'no settings window' }
+          if ((Get-FileHash $app).Hash -ne $old -or !(Get-Content "$env:RUNNER_TEMP\web.log" | Select-String latest.txt) -or (Get-Content "$env:RUNNER_TEMP\web.log" | Select-String Setup)) { throw 'it must look, but install nothing without a click' }
+          $k = [W.U]::GetDpiForWindow($w) / 96
+          $at = [IntPtr](([int](568 * $k) -shl 16) -bor [int](360 * $k)) # the middle of the button
+          foreach ($m in 0x201, 0x202) { [W.U]::PostMessageW($w, $m, [IntPtr]::Zero, $at) | Out-Null }
+          foreach ($i in 1..45) { Start-Sleep 2; if ((Get-FileHash $app -ErrorAction SilentlyContinue).Hash -notin $old, $null) { break } }
+          Start-Sleep 8
+          Get-Content "$env:RUNNER_TEMP\web.log"
+          $v = (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' | Where-Object DisplayName -like 'TinyDictation*').DisplayVersion
+          $on = Get-Process TinyDictation -ErrorAction SilentlyContinue
+          "installed: $v, running: $([bool]$on), settings open: $([W.U]::FindWindowW('TinyDictationSettings', [NullString]::Value) -ne [IntPtr]::Zero)"
+          if ($v -ne $env:VERSION -or !$on -or (Get-FileHash $app).Hash -eq $old) { throw 'the update did not work' }
+          if ((Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run').TinyDictation) { throw 'the update switched Start with Windows on' }
+          $on, $server | Stop-Process -Force
       - uses: actions/upload-artifact@v4
         with:
           name: TinyDictation
