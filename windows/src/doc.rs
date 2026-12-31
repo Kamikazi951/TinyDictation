@@ -21,10 +21,12 @@ impl Doc {
     pub fn waits(&self) -> bool { !self.parts.is_empty() }
     pub fn has(&self, id: u32) -> bool { self.parts.iter().any(|p| p.id == id) }
 
-    /// What `id` says goes to the caret, in place of what is selected.
+    /// What `id` says goes to the caret, in place of what is selected. In the middle of words that still come, behind them, or they would be lost.
     pub fn begin(&mut self, id: u32) {
-        let undo = self.undo.len() + 1;
+        let s = self.selection();
+        if let Some(end) = self.parts.iter().filter(|p| s.start < p.at + p.len && s.end > p.at).map(|p| p.at + p.len).max() { self.go(end, false); }
         self.remember();
+        let undo = self.undo.len();
         self.replace(self.selection(), "");
         self.parts.push(Part { id, at: self.caret, len: 0, unsure: 0..0, undo });
     }
@@ -56,10 +58,9 @@ impl Doc {
     /// Nothing of `id` changes any more. Copies from while it was spoken lack its last words, so they cannot come back.
     pub fn done(&mut self, id: u32) {
         if let Some(p) = self.parts.iter().find(|p| p.id == id) { self.undo.truncate(p.undo); }
+        for p in &mut self.parts { p.undo = p.undo.min(self.undo.len()); }
         self.parts.retain(|p| p.id != id);
     }
-    /// The caret or the selection is in the middle of words that still come.
-    pub fn blocked(&self) -> bool { let s = self.selection(); self.parts.iter().any(|p| s.start < p.at + p.len && s.end > p.at) }
     /// From here on the user edits: what was said before cannot be taken back, or one key would empty the text.
     pub fn fresh(&mut self) { self.undo.clear(); for p in &mut self.parts { p.undo = 0; } }
 
@@ -75,7 +76,7 @@ impl Doc {
         self.anchor = self.caret;
     }
     /// shortcut: every key press keeps a whole copy, fine for the few hundred words of a dictation.
-    fn remember(&mut self) { if self.undo.len() == 200 { self.undo.remove(0); } self.undo.push((self.text.clone(), self.caret)); }
+    fn remember(&mut self) { if self.undo.len() == 200 { self.undo.remove(0); for p in &mut self.parts { p.undo = p.undo.saturating_sub(1); } } self.undo.push((self.text.clone(), self.caret)); }
     /// Writes over the selection, or at the caret. Line breaks become spaces: in a chat they would send the message.
     pub fn write(&mut self, s: &str) {
         let s: String = s.replace("\r\n", " ").chars().map(|c| if c.is_control() { ' ' } else { c }).collect();
@@ -165,10 +166,6 @@ mod tests {
         d.begin(1);
         d.say(1, "one", "");
         d.fresh();
-        d.go(1, false);
-        assert!(d.blocked());
-        d.go(3, false);
-        assert!(!d.blocked());
         d.write("!");
         d.undo(); // the end of the speech is still on its way
         d.say(1, "one two", "");
@@ -184,6 +181,21 @@ mod tests {
         assert_eq!(d.text(), "one two!");
         d.go(99, false);
         assert_eq!((d.caret(), units("سلام", 3)), (8, 1));
+        // Speaking on in the middle of words that still come goes behind them; a copy made meanwhile is forgotten too.
+        let mut d = Doc::default();
+        d.begin(1);
+        d.say(1, "one two", "");
+        d.fresh();
+        d.go(2, false);
+        d.begin(2);
+        d.say(2, "four", "");
+        d.say(1, "one two three", "");
+        d.done(1);
+        d.write("!");
+        d.say(2, "four five", "");
+        d.done(2);
+        d.undo();
+        assert_eq!(d.text(), "one two three four five!");
     }
     #[test]
     fn two_pieces_that_wait_keep_their_order() {

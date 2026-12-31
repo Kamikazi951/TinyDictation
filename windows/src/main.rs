@@ -17,7 +17,7 @@ use overlay::{Ear, INPUT, Mode, Move, Overlay, Part, Scene};
 use panel::{Panel, Row};
 use settings::{ALT, CTRL, SHIFT, Settings, WIN};
 use std::{cell::RefCell, path::PathBuf, sync::{Mutex, atomic::{AtomicU32, Ordering::Relaxed}}, time::{Duration, Instant}};
-use windows::{Win32::{Foundation::{ERROR_ALREADY_EXISTS, GetLastError, HINSTANCE, HWND, LPARAM, LRESULT, POINT, RECT, WPARAM}, System::{LibraryLoader::GetModuleHandleW, RemoteDesktop::{NOTIFY_FOR_THIS_SESSION, WTSRegisterSessionNotification}, Threading::CreateMutexW}, UI::{HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext}, Input::KeyboardAndMouse::{HOT_KEY_MODIFIERS, MOD_NOREPEAT, RegisterHotKey, TME_LEAVE, TRACKMOUSEEVENT, TrackMouseEvent, UnregisterHotKey, VIRTUAL_KEY, VK_BACK, VK_ESCAPE, VK_LBUTTON, VK_RETURN}, Shell::{NIF_ICON, NIF_INFO, NIF_MESSAGE, NIF_TIP, NIM_ADD, NIM_DELETE, NIM_MODIFY, NOTIFYICONDATAW, Shell_NotifyIconW}, WindowsAndMessaging::*}}, core::{PCWSTR, w}};
+use windows::{Win32::{Foundation::{ERROR_ALREADY_EXISTS, GetLastError, HINSTANCE, HWND, LPARAM, LRESULT, POINT, RECT, WPARAM}, System::{LibraryLoader::GetModuleHandleW, RemoteDesktop::{NOTIFY_FOR_THIS_SESSION, WTSRegisterSessionNotification}, Threading::CreateMutexW}, UI::{HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext}, Input::KeyboardAndMouse::{HOT_KEY_MODIFIERS, MOD_NOREPEAT, RegisterHotKey, TME_LEAVE, TRACKMOUSEEVENT, TrackMouseEvent, UnregisterHotKey, VIRTUAL_KEY, VK_BACK, VK_ESCAPE, VK_F4, VK_LBUTTON, VK_RETURN}, Shell::{NIF_ICON, NIF_INFO, NIF_MESSAGE, NIF_TIP, NIM_ADD, NIM_DELETE, NIM_MODIFY, NOTIFYICONDATAW, Shell_NotifyIconW}, WindowsAndMessaging::*}}, core::{PCWSTR, w}};
 
 const TRAY: u32 = WM_APP + 1;
 /// The engine said something: see `MAIL`.
@@ -85,8 +85,7 @@ enum Phase {
 
 /// `doc` is the text so far. The user can speak on while the last words of the piece before still come, and with `editing` also change it by hand.
 struct App { window: HWND, engine: Engine, wav: Option<PathBuf>, overlay: Option<Overlay>, phase: Phase, id: u32, doc: Doc, editing: bool, /// It was edited, so nothing of it is thrown away.
-    kept: bool, /// Listen again once the words around the caret have come.
-    speak_next: bool, /// The last thing the user did while editing.
+    kept: bool, /// The last thing the user did while editing.
     touched: Instant, /// Where the mouse button went down.
     pressed: Option<Part>, /// The first half of a character that comes in two.
     half: Option<u16>, ear: Ear, tock: Instant, eating: bool, target: HWND, scene: Scene, last: String, used: Instant, smooth: bool, settings: Settings, /// The language to use as soon as it has come.
@@ -134,12 +133,11 @@ impl App {
     fn start(&mut self, on: bool) {
         if !on {
             self.target = unsafe { GetForegroundWindow() };
-            (self.scene, self.doc, self.editing, self.kept, self.speak_next) = (Scene::default(), Doc::default(), false, false, false);
+            (self.scene, self.doc, self.editing, self.kept) = (Scene::default(), Doc::default(), false, false);
             self.capsule(self.target);
             // There we could neither type nor see that the key is up, and the microphone would stay open.
             if target::out_of_reach(self.target) { return self.notice("This program runs as administrator, I cannot type here"); }
         }
-        if self.editing && self.doc.blocked() { self.speak_next = true; return; }
         let Some(job) = self.job() else { if on { return say(self.window, "Get a language in the settings first."); } return self.notice("Get a language in the settings first"); };
         self.scene.mode = Mode::Opening;
         self.hold_keys();
@@ -215,11 +213,7 @@ impl App {
                 self.doc.say(id, &sure, &unsure);
                 if let Phase::Listening { news, .. } = &mut self.phase { *news = Instant::now(); }
             }
-            Update::Done(text) => {
-                self.doc.say(id, &text, "");
-                self.doc.done(id);
-                if std::mem::take(&mut self.speak_next) && matches!(self.phase, Phase::Paused) { return self.start(true); }
-            }
+            Update::Done(text) => { self.doc.say(id, &text, ""); self.doc.done(id); }
             Update::Failed(why) => return self.failed(id, &why),
         }
         self.sync();
@@ -248,7 +242,6 @@ impl App {
     /// What was said before it failed can still be used.
     fn failed(&mut self, id: u32, why: &str) {
         self.doc.done(id);
-        self.speak_next = false;
         if self.editing {
             if id == self.id { self.listening_ends(); }
             self.sync();
@@ -268,7 +261,7 @@ impl App {
     fn edit(&mut self, at: usize) {
         self.listening_ends();
         if !self.editing { self.doc.fresh(); }
-        (self.phase, self.editing, self.kept, self.speak_next, self.touched) = (Phase::Paused, true, true, false, Instant::now());
+        (self.phase, self.editing, self.kept, self.touched) = (Phase::Paused, true, true, Instant::now());
         self.no_escape(); // here the key comes to us anyway
         self.doc.go(at, false);
         if let Some(o) = &self.overlay { o.focus(); }
@@ -276,7 +269,7 @@ impl App {
     }
     /// The text is as it should be.
     fn edited(&mut self) {
-        (self.editing, self.speak_next) = (false, false);
+        self.editing = false;
         self.listening_ends();
         self.phase = Phase::Finishing;
         self.doc.go(usize::MAX, false);
@@ -377,7 +370,7 @@ impl App {
             if !self.kept { self.doc.say(self.id, "", ""); }
             if !self.doc.text().trim().is_empty() { self.last = self.doc.text().trim().into(); }
         }
-        (self.editing, self.speak_next, self.scene.caret) = (false, false, None);
+        (self.editing, self.scene.caret) = (false, None);
         self.id = 0; // nothing that still comes counts
         self.no_escape();
         self.phase = Phase::Idle;
@@ -395,8 +388,8 @@ impl App {
         }
         // With Ctrl and Shift held Windows opens Task Manager for it, but nobody wants the text any more.
         if matches!(self.phase, Phase::Listening { .. } | Phase::Finishing) && target::down(VK_ESCAPE) { return self.idle(); }
-        // Until Enter and Esc are up again they must not reach the other program, not even by our window going away.
-        if !self.editing && [VK_RETURN, VK_ESCAPE, VK_LBUTTON].into_iter().any(target::down) && self.overlay.as_ref().is_some_and(Overlay::focused) { return; }
+        // Until Enter, Esc and Alt+F4 are up again they must not reach the other program, not even by our window going away.
+        if !self.editing && [VK_RETURN, VK_ESCAPE, VK_F4, VK_LBUTTON].into_iter().any(target::down) && self.overlay.as_ref().is_some_and(Overlay::focused) { return; }
         if !self.editing && !matches!(self.phase, Phase::Typing { .. }) && self.overlay.as_ref().is_some_and(Overlay::focused) { unsafe { let _ = SetForegroundWindow(self.target); } }
         match &mut self.phase {
             Phase::Idle => {
@@ -772,7 +765,7 @@ fn main() -> windows::core::Result<()> {
         let window = CreateWindowExW(WINDOW_EX_STYLE(0), w!("TinyDictation"), w!("TinyDictation"), WS_POPUP, 0, 0, 0, 0, None, None, Some(me.into()), None)?;
         let to = window.0 as isize;
         let engine = Engine::new(move |id, u| { MAIL.lock().unwrap().push((id, u)); post(to, ENGINE, id); });
-        APP.set(Some(App { window, engine, wav, overlay: None, phase: Phase::Idle, id: 0, doc: Doc::default(), editing: false, kept: false, speak_next: false, touched: Instant::now(), pressed: None, half: None, ear: Ear::default(), tock: Instant::now(), eating: false, target: HWND::default(), scene: Scene::default(), last: String::new(), used: Instant::now(), smooth: true, settings: Settings::load(), wish: None, panel: None, trouble: None, beat: 0, deck: None }));
+        APP.set(Some(App { window, engine, wav, overlay: None, phase: Phase::Idle, id: 0, doc: Doc::default(), editing: false, kept: false, touched: Instant::now(), pressed: None, half: None, ear: Ear::default(), tock: Instant::now(), eating: false, target: HWND::default(), scene: Scene::default(), last: String::new(), used: Instant::now(), smooth: true, settings: Settings::load(), wish: None, panel: None, trouble: None, beat: 0, deck: None }));
         add_tray(window);
         let _ = WTSRegisterSessionNotification(window, NOTIFY_FOR_THIS_SESSION);
         with(|a| if !a.bind() {

@@ -342,9 +342,10 @@ impl Overlay {
             Move::Down if y + h >= w.text.h - 0.5 => u32::MAX,
             Move::Down => w.text.at(x, y + h * 1.5),
             Move::Home | Move::End => {
-                let mut from = 0;
-                let line = w.text.line_lengths().into_iter().map(|n| { from += n; (from - n, from) }).find(|l| u < l.1).unwrap_or((from.saturating_sub(w.text.line_lengths().last().copied().unwrap_or(0)), from));
-                if how == Move::Home { line.0 } else if line.1 >= units(&w.all, w.all.len()) { line.1 } else { line.1.saturating_sub(1) } // a line that goes on ends with a space
+                let (lines, mut from, mut i) = (w.text.line_lengths(), 0, 0);
+                while i + 1 < lines.len() && u >= from + lines[i].0 { from += lines[i].0; i += 1; }
+                let (len, space) = lines.get(i).copied().unwrap_or_default();
+                if how == Move::Home { from } else { from + len - (i + 1 < lines.len() && space) as u32 }
             }
         };
         Some(byte(&w.all, to))

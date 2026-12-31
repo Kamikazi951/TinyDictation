@@ -37,7 +37,7 @@ impl Text {
         let end = m.textPosition + m.length;
         // Behind the space that ends a line is already the next line.
         let (mut n, lines) = (0, self.line_lengths());
-        let wraps = lines[..lines.len().saturating_sub(1)].iter().any(|l| { n += l; n == end });
+        let wraps = lines[..lines.len().saturating_sub(1)].iter().any(|l| { n += l.0; n == end && l.1 });
         if behind.as_bool() && !wraps { end } else { m.textPosition }
     }
     /// Where a caret before character `at` stands, how high the line is, and where that character begins and ends.
@@ -55,11 +55,11 @@ impl Text {
         all.truncate(if ok { n as usize } else { 0 });
         all.iter().map(|m| Rect { x: m.left, y: m.top, w: m.width, h: m.height }).collect()
     }
-    /// How many characters each line has.
-    pub fn line_lengths(&self) -> Vec<u32> {
+    /// How many characters each line has, and whether it ends with a space; Chinese or a long address break without one.
+    pub fn line_lengths(&self) -> Vec<(u32, bool)> {
         let (mut all, mut n) = (vec![DWRITE_LINE_METRICS::default(); self.lines as usize], 0);
         unsafe { let _ = self.layout.GetLineMetrics(Some(&mut all), &mut n); }
-        all.iter().map(|l| l.length).collect()
+        all.iter().map(|l| (l.length, l.trailingWhitespaceLength > 0)).collect()
     }
 }
 
