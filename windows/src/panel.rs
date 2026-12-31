@@ -1,5 +1,5 @@
 //! The settings window: eight rows, drawn like the pill. Before there is a language it asks for one and shows the download. What a click does is decided in `main`.
-use crate::{fetch, gfx::{AMBER, CREAM, Canvas, Colour, GREEN, INK, MINT, PAPER, RUST, Rect, Spring, mix, see}, list::List, settings::{Settings, mod_names}, words::{self, fill, t}};
+use crate::{fetch, gfx::{AMBER, CREAM, Canvas, Colour, GREEN, INK, MINT, PAPER, RUST, Rect, Spring, mix, see}, list::List, settings::{Settings, mod_names}, update, words::{self, fill, t}};
 use dictation_core::langs::{self, AUTO, LANGS};
 use std::{borrow::Cow, time::{Duration, Instant}};
 use windows::{Win32::{Foundation::{HWND, RECT}, Graphics::Dwm::{DWMWA_USE_IMMERSIVE_DARK_MODE, DwmExtendFrameIntoClientArea, DwmSetWindowAttribute}, System::LibraryLoader::GetModuleHandleW, UI::{Controls::MARGINS, HiDpi::{GetDpiForSystem, GetDpiForWindow}, WindowsAndMessaging::*}}, core::{PCWSTR, Result, w}};
@@ -15,7 +15,8 @@ const STYLE_EX: WINDOW_EX_STYLE = WS_EX_NOREDIRECTIONBITMAP;
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub enum Row { Key, Mic, Language, Live, Copy, Theme, Display, Startup, /// The button that begins the first download.
     Get, /// Our own buttons of the window.
-    Close, Minimise }
+    Close, Minimise, /// Gets the newer version, if there is one.
+    Update }
 pub const ROWS: [Row; 8] = [Row::Key, Row::Mic, Row::Language, Row::Live, Row::Copy, Row::Theme, Row::Display, Row::Startup];
 
 /// What the window shows while there is no language: a choice, its download, and then the way to the settings.
@@ -44,6 +45,7 @@ const STRIP: f32 = 52.0;
 const CLOSE: Rect = Rect { x: WIDTH - 10.0 - 26.0, y: 10.0, w: 26.0, h: 26.0 };
 const MINIMISE: Rect = Rect { x: CLOSE.x - 32.0, ..CLOSE };
 const CHOICE: Rect = Rect { x: SIDE, y: 330.0, w: WIDTH - SIDE * 2.0, h: 58.0 };
+const UPDATE: Rect = Rect { x: WIDTH - SIDE - 150.0, y: HEIGHT - 30.0 - 14.0, w: 150.0, h: 28.0 };
 const BUTTON: Rect = Rect { x: SIDE, y: 404.0, w: WIDTH - SIDE * 2.0, h: 46.0 };
 
 /// Page, card, open list, hairlines, text, quiet text, hover, switched on, warning.
@@ -108,6 +110,7 @@ impl Panel {
     /// What can be clicked now.
     pub fn rows(&self) -> &'static [Row] {
         match &self.first {
+            None if update::found().is_some() => &[Row::Key, Row::Mic, Row::Language, Row::Live, Row::Copy, Row::Theme, Row::Display, Row::Startup, Row::Update],
             None => &ROWS,
             Some(f) if f.done.is_some() || fetch::progress(&f.code).is_some() => &[],
             Some(_) => &[Row::Language, Row::Get],
@@ -115,7 +118,7 @@ impl Panel {
     }
     /// The settings as the open list should show them: with the language that is only chosen so far.
     pub fn seen<'a>(&self, s: &'a Settings) -> Cow<'a, Settings> { match &self.first { Some(f) => Cow::Owned(Settings { lang: f.code.clone(), ..s.clone() }), None => Cow::Borrowed(s) } }
-    pub fn row(&self, r: Row) -> Rect { match r { Row::Get => return BUTTON, Row::Close => return CLOSE, Row::Minimise => return MINIMISE, _ => {} } if self.first.is_some() { return CHOICE; } row(ROWS.iter().position(|x| *x == r).unwrap_or(0)) }
+    pub fn row(&self, r: Row) -> Rect { match r { Row::Get => return BUTTON, Row::Close => return CLOSE, Row::Minimise => return MINIMISE, Row::Update => return UPDATE, _ => {} } if self.first.is_some() { return CHOICE; } row(ROWS.iter().position(|x| *x == r).unwrap_or(0)) }
     /// What of the open list is there; see `List::at`.
     pub fn in_list(&self, x: i32, y: i32) -> Option<Option<usize>> {
         let (l, (x, y)) = (self.list.as_ref()?, self.point(x, y));
@@ -129,7 +132,7 @@ impl Panel {
         self.last = now;
         if self.light != s.light() { self.light = !self.light; self.dress(); }
         for (k, on) in self.knobs.iter_mut().zip([s.live, s.copy, startup]) { let to = on as u8 as f32; if smooth { k.go(to, 26.0, 0.85, dt); } else { *k = Spring::at(to); } }
-        let mut moving = fetch::busy();
+        let mut moving = fetch::busy() || update::coming().is_some();
         match self.list.as_mut().map(|l| l.go(dt, smooth)) { Some(None) => { self.list = None; moving = true; } Some(Some(m)) => moving |= m, None => {} }
         if let Some(f) = &mut self.first {
             f.go(dt, smooth);
@@ -263,7 +266,7 @@ impl Panel {
                 Row::Copy => (t("copy"), t("copy_about")),
                 Row::Theme => (t("theme"), t("theme_about")),
                 Row::Display => (t("display"), t("display_about")),
-                Row::Startup | Row::Get | Row::Close | Row::Minimise => (t("startup"), t("startup_about")),
+                Row::Startup | Row::Get | Row::Close | Row::Minimise | Row::Update => (t("startup"), t("startup_about")),
             };
             let (left, right, y) = (b.x + 16.0, b.x + b.w - 16.0, b.y + b.h / 2.0);
             // What the right side takes is not there for the words.
@@ -283,7 +286,7 @@ impl Panel {
                     for k in &keys { x += self.cap(c, k, x, y, 1.0)? + 4.0; }
                 }
                 Row::Mic | Row::Language | Row::Theme | Row::Display => self.choice(c, value, r, b, 1.0)?,
-                Row::Live | Row::Copy | Row::Startup | Row::Get | Row::Close | Row::Minimise => {
+                Row::Live | Row::Copy | Row::Startup | Row::Get | Row::Close | Row::Minimise | Row::Update => {
                     let k = self.knobs[match r { Row::Live => 0, Row::Copy => 1, _ => 2 }].now.clamp(-0.1, 1.1);
                     let track = Rect::middle(right - 19.0, y, 38.0, 22.0);
                     c.fill(track, 11.0, see(l.quiet, 0.45 * (1.0 - k).clamp(0.0, 1.0)));
@@ -293,9 +296,20 @@ impl Panel {
             }
         }
         c.edge(all, 12.0, 1.0, l.line);
-        c.say_in(t("private"), 12.0, 400, SIDE, HEIGHT - 30.0, 290.0, l.quiet)?;
-        let v = c.fit(&fill("version", &[("number", env!("CARGO_PKG_VERSION"))]), 12.0, 400, 110.0)?;
-        c.put(&v, WIDTH - SIDE - v.w, HEIGHT - 30.0 - v.h / 2.0, l.quiet);
+        let (y, new) = (HEIGHT - 30.0, update::found());
+        c.say_in(t("private"), 12.0, 400, SIDE, y, if new.is_some() { UPDATE.x - SIDE - 12.0 } else { 290.0 }, l.quiet)?;
+        if let Some(new) = new {
+            c.fill(UPDATE, 14.0, l.on);
+            if self.hover == Some(Row::Update) { c.fill(UPDATE, 14.0, [1.0, 1.0, 1.0, 0.14]); }
+            if self.ring && self.focus == Row::Update { c.edge(UPDATE.grow(3.0), 17.0, 2.0, see(l.text, 0.7)); }
+            let v = c.fit(&fill("update", &[("number", &new)]), 12.5, 600, UPDATE.w - 20.0)?;
+            c.put(&v, UPDATE.x + (UPDATE.w - v.w) / 2.0, y - v.h / 2.0, if self.light { [1.0; 4] } else { INK });
+        } else {
+            let coming = update::coming().map(|(v, part)| (v, format!(" · {:.0}%", part * 100.0)));
+            let (number, part) = coming.as_ref().map_or((env!("CARGO_PKG_VERSION"), ""), |(v, p)| (v, p));
+            let v = c.fit(&(fill("version", &[("number", number)]) + part), 12.0, 400, 110.0)?;
+            c.put(&v, WIDTH - SIDE - v.w, y - v.h / 2.0, if part.is_empty() { l.quiet } else { l.on });
+        }
         if let Some(list) = &self.list { list.draw(c, l, self.row(list.row), HEIGHT)?; }
         Ok(())
     }

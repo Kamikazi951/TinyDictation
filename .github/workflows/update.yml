@@ -1,0 +1,47 @@
+# After a release: an old copy must find it, get it and open again as the new one, with one click as a user does it.
+name: Update
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  update:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' && startsWith(github.event.workflow_run.head_branch, 'v')
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build it as version 0.0.1
+        shell: pwsh
+        run: |
+          $c = Get-Content windows\Cargo.toml -Raw
+          $c -replace '(?m)^version = "[^"]+"', 'version = "0.0.1"' | Set-Content windows\Cargo.toml
+          cargo build --release -p tinydictation
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Click Update
+        shell: pwsh
+        run: |
+          $app = "$env:LOCALAPPDATA\Programs\TinyDictation\TinyDictation.exe"
+          New-Item -ItemType Directory -Force (Split-Path $app), "$env:LOCALAPPDATA\TinyDictation\models" | Out-Null
+          Copy-Item target\release\tinydictation.exe $app
+          # With these it opens its settings and not the first page.
+          "silero_vad.onnx", "tinylid.bin", "ar.tzf", "en-ru-uk.tzf" | ForEach-Object { Set-Content "$env:LOCALAPPDATA\TinyDictation\models\$_" x }
+          $latest = -split (Invoke-WebRequest https://github.com/$env:GITHUB_REPOSITORY/releases/latest/download/latest.txt).ToString()
+          Add-Type -Namespace W -Name U -MemberDefinition '[DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern IntPtr FindWindowW(string c, string t); [DllImport("user32.dll")] public static extern bool PostMessageW(IntPtr h, uint m, IntPtr w, IntPtr l); [DllImport("user32.dll")] public static extern uint GetDpiForWindow(IntPtr h);'
+          Start-Process $app; Start-Sleep 20
+          $w = [W.U]::FindWindowW("TinyDictationSettings", $null)
+          if ($w -eq 0) { throw 'no settings window' }
+          $k = [W.U]::GetDpiForWindow($w) / 96
+          $at = [IntPtr]([int](568 * $k) -shl 16 -bor [int](360 * $k)) # the middle of the button
+          foreach ($m in 0x201, 0x202) { [W.U]::PostMessageW($w, $m, [IntPtr]::Zero, $at) | Out-Null }
+          foreach ($i in 1..60) {
+            Start-Sleep 2
+            $on = Get-Process TinyDictation -ErrorAction SilentlyContinue
+            if ($on -and (Get-Item $app).Length -ne (Get-Item target\release\tinydictation.exe).Length -and !(Get-Process TinyDictation-Setup* -ErrorAction SilentlyContinue)) { break }
+          }
+          $v = (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' | Where-Object DisplayName -like 'TinyDictation*').DisplayVersion
+          "installed: $v, running: $([bool]$on)"
+          if ($v -ne $latest[0] -or !$on) { throw "not updated to $($latest[0])" }

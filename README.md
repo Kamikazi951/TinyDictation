@@ -78,7 +78,8 @@ RAM is the program's private memory. The program is one file of 2.1 MB, and each
 ## Privacy
 
 - **Your voice never leaves your PC.** It is recognized there, stays in memory, and is never written to disk.
-- **No account, no ads, no tracking.** The program goes online for one thing: to download a language when you choose it, from [TinyASR's page on GitHub](https://github.com/dkaraush/tinyasr/tree/main/models). Each file is checked before it is used. GitHub sees your IP address, as with any web page.
+- **No account, no ads, no tracking.** The program goes online for two things, both on GitHub: to download a language when you choose it, from [TinyASR's page](https://github.com/dkaraush/tinyasr/tree/main/models), and to ask once a day whether there is a newer version. Each file is checked before it is used. GitHub sees your IP address, as with any web page.
+- **It never updates by itself.** When there is a newer version, the settings show a button for it. Your settings and languages stay.
 - **The microphone is open only while you dictate.**
 - **It refuses password fields** when the other program says that a field is one.
 - For the shortcut, Windows tells the program only about the keys you chose. It does not read what you type elsewhere.

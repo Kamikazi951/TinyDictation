@@ -47,6 +47,10 @@ jobs:
           if ((Get-ItemProperty $run).TinyDictation) { throw 'installing again switched Start with Windows on again' }
           Start-Process $app '--hidden'; Start-Sleep 5
           if (!(Running)) { throw 'does not stay open when hidden' }
+          $old = (Running).Id # an update started by the program: the same switches, and it opens again
+          Start-Process $setup '/SILENT /NORESTART /NOCANCEL /RELAUNCH=1' -Wait; Start-Sleep 5
+          if (!(Running) -or (Running).Id -eq $old) { throw 'not open again after an update' }
+          if ((Get-ItemProperty $run).TinyDictation) { throw 'an update switched Start with Windows on again' }
           New-Item -ItemType Directory -Force $models | Out-Null; Set-Content "$models\x.tzf" x
           Start-Process (Get-ChildItem "$env:LOCALAPPDATA\Programs\TinyDictation\unins*.exe").FullName '/VERYSILENT /SUPPRESSMSGBOXES' -Wait; Start-Sleep 3
           if ((Test-Path $app) -or (Test-Path $models) -or (Running) -or (Get-ItemProperty $run).TinyDictation) { throw 'left something behind' }
@@ -55,7 +59,10 @@ jobs:
         run: |
           cd target\installer; Copy-Item ..\TinyDictation.streamDeckPlugin .
           "TinyDictation-Setup.exe", "TinyDictation.streamDeckPlugin" | ForEach-Object { "$((Get-FileHash $_).Hash.ToLower())  $_" } | Out-File SHA256SUMS.txt -Encoding ascii
-          Get-Content SHA256SUMS.txt; Get-ChildItem
+          # What the program reads to learn of a newer version, see windows/src/update.rs.
+          $f = Get-Item TinyDictation-Setup.exe
+          "$env:VERSION $((Get-FileHash $f).Hash.ToLower()) $($f.Length)" | Out-File latest.txt -Encoding ascii
+          Get-Content SHA256SUMS.txt, latest.txt; Get-ChildItem
       - uses: actions/upload-artifact@v4
         with:
           name: TinyDictation
@@ -67,4 +74,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd target\installer; $f = "TinyDictation-Setup.exe"
-          gh release create $env:GITHUB_REF_NAME $f TinyDictation.streamDeckPlugin SHA256SUMS.txt --repo $env:GITHUB_REPOSITORY --title "TinyDictation $env:VERSION" --generate-notes --notes "**Download only ``$f``.** ``TinyDictation.streamDeckPlugin`` is only for people with a Stream Deck or OpenDeck."
+          gh release create $env:GITHUB_REF_NAME $f TinyDictation.streamDeckPlugin SHA256SUMS.txt latest.txt --repo $env:GITHUB_REPOSITORY --title "TinyDictation $env:VERSION" --generate-notes --notes "**Download only ``$f``.** ``TinyDictation.streamDeckPlugin`` is only for people with a Stream Deck or OpenDeck."

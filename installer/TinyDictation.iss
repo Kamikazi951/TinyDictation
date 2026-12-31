@@ -51,6 +51,8 @@ Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: 
 
 [Run]
 Filename: "{app}\TinyDictation.exe"; Description: "Open TinyDictation"; Flags: nowait postinstall skipifsilent
+; The program updates itself with /SILENT /RELAUNCH=1 and expects to be opened again.
+Filename: "{app}\TinyDictation.exe"; Flags: nowait; Check: Relaunch
 
 ; The languages can be downloaded again; the settings stay.
 [UninstallDelete]
@@ -60,6 +62,13 @@ Type: dirifempty; Name: "{localappdata}\TinyDictation"
 [Code]
 const
   Run = 'Software\Microsoft\Windows\CurrentVersion\Run';
+var
+  Closed, Done: Boolean;
+
+function Relaunch(): Boolean;
+begin
+  Result := ExpandConstant('{param:RELAUNCH|}') <> '';
+end;
 
 { Installed before, and the user switched "Start with Windows" off since. }
 function SwitchedOff(): Boolean;
@@ -80,11 +89,24 @@ begin
   Result := '';
   ExtractTemporaryFile('tinydictation.exe');
   if not QuitRunningCopy(ExpandConstant('{tmp}\tinydictation.exe')) then
-    Result := 'TinyDictation is still open. Right-click its icon beside the clock, choose Quit, and try again.';
+    Result := 'TinyDictation is still open. Right-click its icon beside the clock, choose Quit, and try again.'
+  else
+    Closed := True;
+end;
+
+{ An update that fails half way must not leave the user without the program. }
+procedure DeinitializeSetup();
+var
+  Code: Integer;
+begin
+  if Closed and not Done and Relaunch() then
+    Exec(ExpandConstant('{localappdata}\Programs\TinyDictation\TinyDictation.exe'), '', '', SW_SHOWNORMAL, ewNoWait, Code);
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
+  if CurStep = ssPostInstall then
+    Done := True;
   if (CurStep = ssPostInstall) and not WizardIsTaskSelected('startup or startagain') then
     RegDeleteValue(HKCU, Run, 'TinyDictation');
 end;

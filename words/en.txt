@@ -54,6 +54,8 @@ startup_about=Waits quietly beside the clock
 # [44]
 private=Your voice never leaves this PC.
 version=Version {number}
+# [20] Button: get and install the newer version, such as 0.3.0
+update=Update to {number}
 
 # --- The program: languages
 # [10] The program finds out by itself which language you speak
@@ -120,6 +122,7 @@ save_failed=Could not save the download: {why}
 damaged=The download was damaged. Try again.
 github_silent=GitHub did not answer. Check your internet and try again.
 github_error=GitHub answered with error {number}. Try again later.
+update_failed=The update did not finish. Try again.
 
 # --- The web page and the README
 web.title=TinyDictation: hold a key, speak, and it is typed

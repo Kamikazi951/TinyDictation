@@ -1,4 +1,4 @@
-//! Gets the speech models from TinyASR's own page on GitHub, when the user asks for a language. The only part that goes online.
+//! Gets the speech models from TinyASR's own page on GitHub, when the user asks for a language. Only `get` goes online, and only GitHub is asked.
 use dictation_core::langs::{self, AUTO, LID, Model, VAD};
 use crate::words::{fill, t};
 use std::{ffi::c_void, fs, io::Read, path::PathBuf, sync::Mutex};
@@ -53,7 +53,7 @@ pub fn begin(code: &str, auto: bool, done: impl FnOnce(Result<(), String>) + Sen
 fn load(m: &Model, progress: impl FnMut(u32)) -> Result<(), String> {
     if path(m).is_some() { return Ok(()); } // came with another language meanwhile
     let to = home().ok_or(t("no_place"))?;
-    let file = unpack(m, &get(m, progress)?)?;
+    let file = unpack(m, &get(&m.url(), m.size, progress)?)?;
     let part = to.join(format!("{}.{:?}.part", m.name, std::thread::current().id()));
     // Under its own name only once it is whole.
     let kept = fs::create_dir_all(&to).and_then(|_| fs::write(&part, file)).and_then(|_| fs::rename(&part, to.join(m.name)));
@@ -79,9 +79,8 @@ impl Handle { fn new(h: *mut c_void) -> Result<Self, String> { if h.is_null() { 
 // SAFETY: closed once, by its only owner.
 impl Drop for Handle { fn drop(&mut self) { unsafe { let _ = WinHttpCloseHandle(self.0); } } }
 fn offline() -> String { t("github_silent").into() }
-/// Windows' own HTTPS, which checks certificates and uses the PC's proxy. A redirect away from HTTPS is refused.
-fn get(m: &Model, mut progress: impl FnMut(u32)) -> Result<Vec<u8>, String> {
-    let url = m.url();
+/// Windows' own HTTPS, which checks certificates and uses the PC's proxy. A redirect away from HTTPS is refused, and so is more than `most` bytes.
+pub fn get(url: &str, most: u32, mut progress: impl FnMut(u32)) -> Result<Vec<u8>, String> {
     let (host, path) = url.strip_prefix("https://").and_then(|u| u.split_once('/')).ok_or("Not an HTTPS address")?;
     let (host, path) = (HSTRING::from(host), HSTRING::from(format!("/{path}")));
     // SAFETY: every string and buffer outlives its call, and handles close in reverse order.
@@ -94,14 +93,14 @@ fn get(m: &Model, mut progress: impl FnMut(u32)) -> Result<Vec<u8>, String> {
         let (mut status, mut len) = (0u32, 4u32);
         WinHttpQueryHeaders(request.0, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER, PCWSTR::null(), Some((&raw mut status).cast()), &mut len, std::ptr::null_mut()).map_err(|_| offline())?;
         if status != 200 { return Err(fill("github_error", &[("number", &status.to_string())])); }
-        let mut all = Vec::with_capacity(m.size as usize);
+        let mut all = Vec::with_capacity(most as usize);
         let mut part = vec![0u8; 64 << 10];
         loop {
             let mut n = 0;
             WinHttpReadData(request.0, part.as_mut_ptr().cast(), part.len() as u32, &mut n).map_err(|_| offline())?;
             if n == 0 { return Ok(all); }
             all.extend_from_slice(&part[..n as usize]);
-            if all.len() > m.size as usize { return Err(t("damaged").into()); }
+            if all.len() > most as usize { return Err(t("damaged").into()); }
             progress(all.len() as u32);
         }
     }
@@ -117,7 +116,7 @@ mod tests {
     #[ignore]
     fn a_model_from_github_arrives_whole() {
         let mut seen = 0;
-        let packed = get(&VAD, |n| seen = n).unwrap();
+        let packed = get(&VAD.url(), VAD.size, |n| seen = n).unwrap();
         assert_eq!((seen, packed.len() as u32), (VAD.size, VAD.size));
         let there = path(&VAD).expect("the same file in models/ to compare with");
         assert_eq!(unpack(&VAD, &packed).unwrap(), fs::read(there).unwrap());

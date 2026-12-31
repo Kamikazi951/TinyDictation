@@ -9,6 +9,7 @@ mod overlay;
 mod panel;
 mod settings;
 mod target;
+mod update;
 mod words;
 use dictation_core::{Engine, Job, Update, langs::{self, AUTO, LID, VAD}};
 use doc::Doc;
@@ -40,6 +41,8 @@ const DECK: u32 = WM_APP + 8;
 const GOT: u32 = WM_APP + 9;
 /// The installer asks us to end, once no text is on its way.
 const LEAVE: u32 = WM_APP + 10;
+/// There is a newer version, or getting it failed: see `REFUSED`.
+const NEWER: u32 = WM_APP + 11;
 const KEY: i32 = 1;
 const CANCEL_KEY: i32 = 2;
 /// Esc with Ctrl and Shift held belongs to Windows (Task Manager), so while the keys are down Backspace cancels.
@@ -68,6 +71,8 @@ const PANEL_CLASS: PCWSTR = w!("TinyDictationSettings");
 
 static MAIL: Mutex<Vec<(u32, Update)>> = Mutex::new(Vec::new());
 static FETCHED: Mutex<Vec<(String, Result<(), String>)>> = Mutex::new(Vec::new());
+/// Why the update that the user asked for did not happen.
+static REFUSED: Mutex<Option<String>> = Mutex::new(None);
 static TASKBAR: AtomicU32 = AtomicU32::new(0);
 thread_local! { static APP: RefCell<Option<App>> = const { RefCell::new(None) }; }
 
@@ -683,6 +688,7 @@ unsafe extern "system" fn proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRE
         PASSWORD => { with(|a| if a.id == id && !matches!(a.phase, Phase::Idle) { if matches!(a.phase, Phase::Typing { .. }) { a.last.clear(); } a.idle(); a.notice(t("password")); }); }
         LEAVE => if with(|a| matches!(a.phase, Phase::Idle | Phase::Notice { .. })) == Some(true) { unsafe { PostQuitMessage(0) } },
         GOT => { let all = std::mem::take(&mut *FETCHED.lock().unwrap()); with(|a| for (code, r) in all { a.fetched(code, r); }); }
+        NEWER => { let why = REFUSED.lock().unwrap().take(); with(|a| { if let Some(why) = why { say(a.window, &why); } a.show_panel(); }); }
         m if (INPUT..INPUT + 0x400).contains(&m) => { with(|a| a.input(m - INPUT, wp.0 as u32, lp)); }
         m if m != 0 && m == TASKBAR.load(Relaxed) => add_tray(h), // Explorer started, or restarted
         _ => return unsafe { DefWindowProcW(h, msg, wp, lp) },
@@ -703,6 +709,7 @@ fn act(row: Row) {
         Row::Close => { with(App::close_panel); }
         Row::Minimise => if let Some(Some(w)) = with(|a| a.panel.as_ref().map(|p| p.window)) { unsafe { let _ = ShowWindow(w, SW_MINIMIZE); } },
         Row::Get => { with(|a| if let Some(f) = a.panel.as_mut().and_then(|p| p.first.as_mut()) { f.trouble = None; let code = f.code.clone(); a.fetch(&code); a.show_panel(); }); }
+        Row::Update => { with(|a| { let to = a.window.0 as isize; update::install(move |why| { *REFUSED.lock().unwrap() = Some(why); post(to, NEWER, 0); }); a.show_panel(); }); }
         Row::Language | Row::Theme | Row::Display | Row::Mic => {
             let mut mics = vec![(String::new(), t("mic_default").to_string())];
             if row == Row::Mic { mics.extend(mic::list()); }
@@ -794,6 +801,7 @@ fn main() -> windows::core::Result<()> {
     let hidden = std::env::args().any(|a| a == "--hidden" || a == "--wav");
     let wav = args.find(|a| a == "--wav").and_then(|_| args.next()).map(PathBuf::from);
     if std::env::args().any(|a| a == "--quit") { std::process::exit(!quit_the_other() as i32); }
+    if std::env::args().any(|a| a == update::LOOK) { std::process::exit(update::look().is_err() as i32); }
     // SAFETY: static strings and our own windows; the mutex is kept open on purpose until the program ends.
     unsafe {
         if CreateMutexW(None, false, w!("Local\\TinyDictation")).is_ok() && GetLastError() == ERROR_ALREADY_EXISTS {
@@ -809,6 +817,7 @@ fn main() -> windows::core::Result<()> {
         let window = CreateWindowExW(WINDOW_EX_STYLE(0), w!("TinyDictation"), w!("TinyDictation"), WS_POPUP, 0, 0, 0, 0, None, None, Some(me.into()), None)?;
         let to = window.0 as isize;
         let engine = Engine::new(move |id, u| { MAIL.lock().unwrap().push((id, u)); post(to, ENGINE, id); });
+        if wav.is_none() { update::watch(move || post(to, NEWER, 0)); }
         let settings = Settings::load();
         words::choose(&settings.display);
         APP.set(Some(App { window, engine, wav, overlay: None, phase: Phase::Idle, id: 0, doc: Doc::default(), editing: false, kept: false, touched: Instant::now(), pressed: None, half: None, ear: Ear::default(), tock: Instant::now(), eating: false, target: HWND::default(), scene: Scene::default(), last: String::new(), used: Instant::now(), smooth: true, settings, wish: None, panel: None, trouble: None, beat: 0, deck: None }));
