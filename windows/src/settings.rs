@@ -1,0 +1,122 @@
+//! What the user chose, kept in a small text file, and the names of keys.
+use std::{fs, path::PathBuf};
+use windows::{Win32::{Foundation::ERROR_SUCCESS, System::Registry::{HKEY_CURRENT_USER, REG_SZ, RRF_RT_REG_BINARY, RRF_RT_REG_DWORD, RRF_RT_REG_SZ, RegDeleteKeyValueW, RegGetValueW, RegSetKeyValueW}, UI::Input::KeyboardAndMouse::{GetKeyNameTextW, MAPVK_VK_TO_VSC_EX, MapVirtualKeyW}}, core::{PCWSTR, w}};
+
+pub const ALT: u32 = 1;
+pub const CTRL: u32 = 2;
+pub const SHIFT: u32 = 4;
+pub const WIN: u32 = 8;
+/// What the Arabic model knows, most used here first.
+pub const LANGUAGES: [(&str, &str); 12] = [("ar-MA", "Arabic (Morocco)"), ("ar-DZ", "Arabic (Algeria)"), ("ar-TN", "Arabic (Tunisia)"), ("ar-LY", "Arabic (Libya)"), ("ar-MR", "Arabic (Mauritania)"), ("ar-EG", "Arabic (Egypt)"), ("ar-SD", "Arabic (Sudan)"), ("ar-Levant", "Arabic (Levant)"), ("ar-IQ", "Arabic (Iraq)"), ("ar-Gulf", "Arabic (Gulf)"), ("ar-YE", "Arabic (Yemen)"), ("ar", "Arabic (Standard)")];
+
+pub const THEMES: [(&str, &str); 3] = [("windows", "Same as Windows"), ("dark", "Dark"), ("light", "Light")];
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Settings {
+    /// Alt 1, Ctrl 2, Shift 4, Win 8, as Windows counts them.
+    pub mods: u32,
+    pub key: u32,
+    /// The microphone's Windows name for itself; empty for the default one.
+    pub mic: String,
+    pub mic_name: String,
+    pub lang: String,
+    pub live: bool,
+    pub theme: String,
+}
+impl Default for Settings { fn default() -> Self { Settings { mods: CTRL | SHIFT, key: 0x20, mic: String::new(), mic_name: String::new(), lang: "ar-MA".into(), live: true, theme: THEMES[0].0.into() } } }
+
+fn file() -> Option<PathBuf> { Some(PathBuf::from(std::env::var_os("APPDATA")?).join("TinyDictation").join("settings.txt")) }
+
+impl Settings {
+    pub fn load() -> Settings { file().and_then(|f| fs::read_to_string(f).ok()).map_or_else(Settings::default, |t| Settings::read(&t)) }
+    pub fn save(&self) -> bool { file().is_some_and(|f| f.parent().is_some_and(|d| fs::create_dir_all(d).is_ok()) && fs::write(f, self.write()).is_ok()) }
+    fn write(&self) -> String {
+        let one = |s: &str| s.replace(['\r', '\n'], " ");
+        format!("key={},{}\nmicrophone={}\nmicrophone name={}\nlanguage={}\nlive text={}\ntheme={}\n", self.mods, self.key, one(&self.mic), one(&self.mic_name), self.lang, self.live, self.theme)
+    }
+    /// Lines it does not understand keep their default, so a damaged file never stops the program.
+    fn read(text: &str) -> Settings {
+        let mut s = Settings::default();
+        for (name, v) in text.lines().filter_map(|l| l.split_once('=')) {
+            match name {
+                "key" => if let Some((m, k)) = v.split_once(',').and_then(|(m, k)| Some((m.parse().ok()?, k.parse().ok()?))) && m < 16 && refused(m, k).is_none() { (s.mods, s.key) = (m, k); },
+                "microphone" => s.mic = v.into(),
+                "microphone name" => s.mic_name = v.into(),
+                "language" => if LANGUAGES.iter().any(|l| l.0 == v) { s.lang = v.into(); },
+                "theme" => if THEMES.iter().any(|t| t.0 == v) { s.theme = v.into(); },
+                "live text" => s.live = v != "false",
+                _ => {}
+            }
+        }
+        s
+    }
+    pub fn language(&self) -> &'static str { LANGUAGES.iter().find(|l| l.0 == self.lang).map_or("", |l| l.1) }
+    pub fn theme_name(&self) -> &'static str { THEMES.iter().find(|t| t.0 == self.theme).map_or("", |t| t.1) }
+    pub fn light(&self) -> bool { match self.theme.as_str() { "light" => true, "dark" => false, _ => light_theme() } }
+    /// One word for each key to press.
+    pub fn keys(&self) -> Vec<String> { mod_names(self.mods).chain([key_name(self.key)]).collect() }
+    pub fn hint(&self) -> String { format!("Hold {} and speak", self.keys().join("+")) }
+}
+
+pub fn mod_names(mods: u32) -> impl Iterator<Item = String> { [(CTRL, "Ctrl"), (ALT, "Alt"), (SHIFT, "Shift"), (WIN, "Win")].into_iter().filter(move |m| mods & m.0 != 0).map(|m| m.1.to_string()) }
+fn key_name(key: u32) -> String {
+    if key == 0x20 { return "Space".into(); } // Windows says it in its own language
+    if matches!(key, 0x30..=0x39 | 0x41..=0x5a) { return (key as u8 as char).into(); }
+    let mut b = [0; 40];
+    // SAFETY: the buffer is given with its length.
+    let n = unsafe { let c = MapVirtualKeyW(key, MAPVK_VK_TO_VSC_EX); GetKeyNameTextW((((c & 0xff) << 16) | (((c >> 8 & 0xff == 0xe0) as u32) << 24)) as i32, &mut b) };
+    if n > 0 { String::from_utf16_lossy(&b[..n as usize]) } else { format!("Key {key}") }
+}
+/// Why this key cannot be used, if so. A letter alone could no longer be typed anywhere.
+pub fn refused(mods: u32, key: u32) -> Option<&'static str> {
+    if key == 0x7b { return Some("Windows keeps F12 for itself"); }
+    if matches!(key, 0x08 | 0x1b) || mods & ALT != 0 && matches!(key, 0x09 | 0x73) { return Some("That key is needed for something else"); } // Backspace and Esc cancel; Alt+Tab, Alt+F4
+    if key == 0x13 { return Some("This key cannot be held"); } // Pause goes up at once
+    let special = matches!(key, 0x2d | 0x60..=0x87 | 0x91 | 0xa6..=0xb7);
+    (key == 0 || mods & !SHIFT == 0 && !special).then_some("Hold Ctrl or Alt with it")
+}
+
+const RUN: PCWSTR = w!("Software\\Microsoft\\Windows\\CurrentVersion\\Run");
+/// Where Task Manager notes that the user switched a program off there.
+const APPROVED: PCWSTR = w!("Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run");
+const NAME: PCWSTR = w!("TinyDictation");
+/// What Windows runs when it starts.
+fn startup_line() -> Option<Vec<u16>> { Some(format!("\"{}\" --hidden\0", std::env::current_exe().ok()?.display()).encode_utf16().collect()) }
+/// This very program, and not switched off in Task Manager.
+pub fn starts_with_windows() -> bool {
+    let Some(line) = startup_line() else { return false };
+    let (mut now, mut state) = (vec![0u16; line.len()], [0u8; 12]);
+    let (mut len, mut n) = (line.len() as u32 * 2, state.len() as u32);
+    // SAFETY: both buffers are given with their size in bytes; a longer value is an error, and then not ours.
+    unsafe {
+        let there = RegGetValueW(HKEY_CURRENT_USER, RUN, NAME, RRF_RT_REG_SZ, None, Some(now.as_mut_ptr().cast()), Some(&mut len)) == ERROR_SUCCESS;
+        let off = RegGetValueW(HKEY_CURRENT_USER, APPROVED, NAME, RRF_RT_REG_BINARY, None, Some(state.as_mut_ptr().cast()), Some(&mut n)) == ERROR_SUCCESS && state[0] & 1 == 1;
+        there && now == line && !off
+    }
+}
+pub fn start_with_windows(on: bool) -> bool {
+    let Some(line) = startup_line() else { return false };
+    // SAFETY: `line` is null-terminated and its byte length is given.
+    unsafe { let _ = RegDeleteKeyValueW(HKEY_CURRENT_USER, APPROVED, NAME); (if on { RegSetKeyValueW(HKEY_CURRENT_USER, RUN, NAME, REG_SZ.0, Some(line.as_ptr().cast()), line.len() as u32 * 2) } else { RegDeleteKeyValueW(HKEY_CURRENT_USER, RUN, NAME) }) == ERROR_SUCCESS }
+}
+fn light_theme() -> bool {
+    let (mut v, mut len) = (0u32, 4u32);
+    // SAFETY: a number of 4 bytes, and its size.
+    unsafe { RegGetValueW(HKEY_CURRENT_USER, w!("Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize"), w!("AppsUseLightTheme"), RRF_RT_REG_DWORD, None, Some((&raw mut v).cast()), Some(&mut len)) == ERROR_SUCCESS && v == 1 }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn settings_come_back_and_damage_is_survived() {
+        let s = Settings { mods: ALT, key: 0x51, mic: "{0.0.1}.{ab=c}".into(), mic_name: "Mic = (USB)".into(), lang: "ar-EG".into(), live: false, theme: "light".into() };
+        assert_eq!(Settings::read(&s.write()), s);
+        for bad in ["", "key=", "key=0,65\nlanguage=xx", "key=99,32", "\u{0}\u{1}=="] { assert_eq!(Settings::read(bad), Settings::default(), "{bad:?}"); }
+    }
+    #[test]
+    fn keys_that_people_and_windows_need_are_refused() {
+        for (mods, key) in [(0, 0x4d), (4, 0x4d), (0, 0x7b), (2, 0x7b), (1, 0x73), (1, 0x09), (6, 0x08), (6, 0x1b), (0, 0x13)] { assert!(refused(mods, key).is_some(), "{mods} {key:x}"); }
+        for (mods, key) in [(6, 0x20), (2, 0x4d), (1, 0x4d), (0, 0x77), (2, 0x73)] { assert!(refused(mods, key).is_none(), "{mods} {key:x}"); }
+    }
+}

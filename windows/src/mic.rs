@@ -12,8 +12,8 @@ const TAIL: Duration = Duration::from_millis(200);
 pub struct Mic { state: Arc<AtomicU8>, level: Arc<AtomicU32> }
 
 impl Mic {
-    /// `gone` is called, on another thread, when no more sound can be had, with whether there was any. `wav` plays a recording in place of the microphone, for tests.
-    pub fn start(voice: Voice, wav: Option<PathBuf>, gone: impl FnOnce(bool) + Send + 'static) -> Mic {
+    /// `gone` is called, on another thread, when no more sound can be had, with whether there was any. `id` is the microphone to use, empty for the default one. `wav` plays a recording in place of the microphone, for tests.
+    pub fn start(voice: Voice, id: String, wav: Option<PathBuf>, gone: impl FnOnce(bool) + Send + 'static) -> Mic {
         let m = Mic { state: Arc::default(), level: Arc::new(AtomicU32::new(f32::NAN.to_bits())) };
         let (state, level) = (m.state.clone(), m.level.clone());
         std::thread::spawn(move || {
@@ -23,7 +23,7 @@ impl Mic {
                 level.store(a.iter().fold(0f32, |m, s| m.max(s.abs())).to_bits(), Relaxed);
                 voice.audio(a);
             };
-            let result = match wav { Some(p) => play(p, &state, got), None => listen(&state, got) };
+            let result = match wav { Some(p) => play(p, &state, got), None => listen(&id, &state, got) };
             // A microphone that went away in the middle ends the dictation, and what was said is kept.
             if result.is_err() && state.load(Relaxed) == RUN { if heard { voice.finish() } else { voice.cancel() } gone(heard); return; }
             while state.load(Relaxed) == RUN { std::thread::sleep(Duration::from_millis(20)); }
@@ -43,9 +43,22 @@ fn going(state: &AtomicU8, since: &mut Option<Instant>) -> bool {
     match state.load(Relaxed) { RUN => true, FINISH => since.get_or_insert_with(Instant::now).elapsed() < TAIL, _ => false }
 }
 
-fn listen(state: &AtomicU8, mut got: impl FnMut(Vec<f32>)) -> Result<(), Box<dyn std::error::Error>> {
+/// The microphones that are there now: what Windows calls them, and their names for people.
+pub fn list() -> Vec<(String, String)> {
+    let look = || -> Result<Vec<_>, Box<dyn std::error::Error>> {
+        let _ = initialize_mta().ok();
+        let all = DeviceEnumerator::new()?.get_device_collection(Direction::Capture)?;
+        Ok((0..all.get_nbr_devices()?).filter_map(|i| { let d = all.get_device_at_index(i).ok()?; Some((d.get_id().ok()?, d.get_friendlyname().ok()?)) }).collect())
+    };
+    std::thread::spawn(move || look().unwrap_or_default()).join().unwrap_or_default()
+}
+
+fn listen(id: &str, state: &AtomicU8, mut got: impl FnMut(Vec<f32>)) -> Result<(), Box<dyn std::error::Error>> {
     let _ = initialize_mta().ok();
-    let mut c = DeviceEnumerator::new()?.get_default_device(Direction::Capture)?.get_iaudioclient()?;
+    let all = DeviceEnumerator::new()?;
+    // The chosen one may be unplugged: then the default one is better than none.
+    let chosen = if id.is_empty() { None } else { all.get_device(id).ok().and_then(|d| d.get_iaudioclient().ok()) };
+    let mut c = match chosen { Some(c) => c, None => all.get_default_device(Direction::Capture)?.get_iaudioclient()? };
     // Room for 200 ms, so a busy PC drops no sound. Windows converts whatever the microphone has to what the recognizer wants.
     c.initialize_client(&WaveFormat::new(32, 32, SampleType::Float, RATE, 1, None), Direction::Capture, StreamMode::EventsShared { autoconvert: true, buffer_duration_hns: 2_000_000 }, None)?;
     let (ready, capture) = (c.set_get_eventhandle()?, c.get_audiocaptureclient()?);

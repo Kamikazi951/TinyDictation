@@ -1,10 +1,16 @@
 # TinyDictation
 
-Hold **Ctrl+Shift+Space**, speak, let go: the text is typed where your cursor is. A short tap starts it too, and the next press ends it. **Esc** throws it away; while you still hold the keys, press **Backspace** for that, because Ctrl+Shift+Esc is Windows' own Task Manager key.
+Hold **Ctrl+Shift+Space**, speak, let go: the text is typed where your cursor is. Your words appear above a small pill while you speak.
+
+- A short tap starts it too; the next press, or **✓**, ends it.
+- **Esc** or **✕** throws it away. While you still hold the keys, press **Backspace** for that, because Ctrl+Shift+Esc is Windows' own Task Manager key.
+- Open the program, or click its icon beside the clock, for the settings: shortcut, microphone, kind of Arabic, live text, theme (dark, light, or the same as Windows), start with Windows.
 
 Speech is recognized on your PC, on the processor, with [TinyASR](https://github.com/dkaraush/tinyasr). Nothing is recorded to disk and nothing leaves the PC.
 
-First stage: Windows, Moroccan Arabic, plain look.
+It uses Segoe UI, or [Thmanyah's font](https://font.thmanyah.com/) if you installed it.
+
+Works today on Windows, in 12 kinds of Arabic.
 
 ## Build
 
@@ -16,4 +22,6 @@ cargo build --release
 cargo run --release -p dictation-core --example bench -- speech.wav ar-MA
 ```
 
-`tinydictation.exe --wav speech.wav` hears a recording (16 kHz, mono, 16-bit) in place of the microphone.
+`tinydictation.exe --wav speech.wav` hears a recording (16 kHz, mono, 16-bit) in place of the microphone. It opens without the settings, as with `--hidden`.
+
+`cargo test --release look -- --ignored` shows every state of the pill, one after the other.

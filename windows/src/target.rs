@@ -12,6 +12,13 @@ fn units(text: &str) -> Vec<(u16, bool)> {
     safe.encode_utf16().flat_map(|u| [(u, false), (u, true)]).collect()
 }
 
+/// Our shortcut keeps its key from the other program, which then sees Alt go down and up alone and opens its menu. An unused key in between prevents that.
+pub fn not_alt_alone() {
+    let key = |up: bool| INPUT { r#type: INPUT_KEYBOARD, Anonymous: INPUT_0 { ki: KEYBDINPUT { wVk: VIRTUAL_KEY(0xe8), dwFlags: if up { KEYEVENTF_KEYUP } else { Default::default() }, ..Default::default() } } };
+    // SAFETY: as in `type_text`.
+    unsafe { SendInput(&[key(false), key(true)], size_of::<INPUT>() as i32); }
+}
+
 /// Types into whatever has the keyboard; the clipboard is not touched. False when Windows did not take all of it.
 pub fn type_text(text: &str) -> bool {
     let keys: Vec<INPUT> = units(text).into_iter().map(|(unit, up)| INPUT { r#type: INPUT_KEYBOARD, Anonymous: INPUT_0 { ki: KEYBDINPUT { wScan: unit, dwFlags: if up { KEYEVENTF_UNICODE | KEYEVENTF_KEYUP } else { KEYEVENTF_UNICODE }, ..Default::default() } } }).collect();
@@ -29,6 +36,12 @@ fn elevated(process: HANDLE) -> Result<bool> {
         GetTokenInformation(*t, TokenElevation, Some((&raw mut e).cast()), size_of::<TOKEN_ELEVATION>() as u32, &mut n)?;
         Ok(e.TokenIsElevated != 0)
     }
+}
+/// One of our own windows: nothing there takes text.
+pub fn ours(w: HWND) -> bool {
+    let mut id = 0;
+    unsafe { GetWindowThreadProcessId(w, Some(&mut id)); }
+    id == std::process::id()
 }
 /// Windows silently drops what we type into a program that runs as administrator, unless we do too.
 pub fn out_of_reach(w: HWND) -> bool {

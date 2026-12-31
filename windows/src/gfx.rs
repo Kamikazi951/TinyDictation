@@ -1,0 +1,166 @@
+//! Drawing for both windows: a see-through surface with shapes and text, drawn by the processor.
+use windows::{Win32::{Foundation::{HMODULE, HWND}, Graphics::{Direct2D::{Common::{D2D_RECT_F, D2D1_ALPHA_MODE_PREMULTIPLIED, D2D1_COLOR_F, D2D1_PIXEL_FORMAT}, D2D1_BITMAP_OPTIONS_CANNOT_DRAW, D2D1_BITMAP_OPTIONS_TARGET, D2D1_BITMAP_PROPERTIES1, D2D1_CAP_STYLE_ROUND, D2D1_DEVICE_CONTEXT_OPTIONS_NONE, D2D1_DRAW_TEXT_OPTIONS_ENABLE_COLOR_FONT, D2D1_ROUNDED_RECT, D2D1_STROKE_STYLE_PROPERTIES, D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE, D2D1CreateDevice, ID2D1DeviceContext, ID2D1SolidColorBrush, ID2D1StrokeStyle}, Direct3D::D3D_DRIVER_TYPE_WARP, Direct3D11::{D3D11_CREATE_DEVICE_BGRA_SUPPORT, D3D11_SDK_VERSION, D3D11CreateDevice}, DirectComposition::{DCompositionCreateDevice, IDCompositionDevice, IDCompositionTarget}, DirectWrite::*, Dxgi::{Common::{DXGI_ALPHA_MODE_PREMULTIPLIED, DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_SAMPLE_DESC}, DXGI_PRESENT, DXGI_SWAP_CHAIN_DESC1, DXGI_SWAP_CHAIN_FLAG, DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL, DXGI_USAGE_RENDER_TARGET_OUTPUT, IDXGIAdapter, IDXGIDevice, IDXGIFactory2, IDXGISurface, IDXGISwapChain1}}}, core::{Interface, PCWSTR, Result, w}};
+use windows_numerics::Vector2;
+
+/// Red, green, blue, opacity, 0 to 1.
+pub type Colour = [f32; 4];
+pub const INK: Colour = [0.102, 0.102, 0.102, 1.0];
+pub const CREAM: Colour = [0.933, 0.922, 0.89, 1.0];
+/// The light theme's page, and its green and warning colours, dark enough to read there.
+pub const PAPER: Colour = [0.973, 0.965, 0.945, 1.0];
+pub const GREEN: Colour = [0.05, 0.48, 0.37, 1.0];
+pub const RUST: Colour = [0.64, 0.32, 0.0, 1.0];
+pub const MINT: Colour = [0.43, 0.906, 0.745, 1.0];
+pub const AMBER: Colour = [1.0, 0.72, 0.3, 1.0];
+pub fn see(c: Colour, a: f32) -> Colour { [c[0], c[1], c[2], c[3] * a] }
+
+#[derive(Clone, Copy, Debug, PartialEq, Default)]
+pub struct Rect { pub x: f32, pub y: f32, pub w: f32, pub h: f32 }
+impl Rect {
+    pub fn middle(x: f32, y: f32, w: f32, h: f32) -> Rect { Rect { x: x - w / 2.0, y: y - h / 2.0, w, h } }
+    pub fn grow(self, by: f32) -> Rect { Rect { x: self.x - by, y: self.y - by, w: self.w + by * 2.0, h: self.h + by * 2.0 } }
+    pub fn has(self, x: f32, y: f32) -> bool { x >= self.x && x < self.x + self.w && y >= self.y && y < self.y + self.h }
+    fn d2d(self) -> D2D_RECT_F { D2D_RECT_F { left: self.x, top: self.y, right: self.x + self.w, bottom: self.y + self.h } }
+}
+
+/// Text that is laid out, with its size.
+pub struct Text { pub layout: IDWriteTextLayout, pub w: f32, pub h: f32, pub lines: u32 }
+
+pub struct Canvas { pub dpi: f32, chain: IDXGISwapChain1, pub context: ID2D1DeviceContext, _composition: (IDCompositionDevice, IDCompositionTarget), write: IDWriteFactory, font: PCWSTR, brush: ID2D1SolidColorBrush, round: ID2D1StrokeStyle }
+
+impl Canvas {
+    /// For a window made with WS_EX_NOREDIRECTIONBITMAP. Used on the window's own thread only.
+    pub fn new(window: HWND) -> Result<Canvas> {
+        // SAFETY: every pointer is to a local that outlives its call; the objects stay on this thread.
+        unsafe {
+            let mut d3d = None;
+            // Drawn by the processor: the graphics card needs 200 ms to wake up, this 10, and our windows are small.
+            D3D11CreateDevice(None, D3D_DRIVER_TYPE_WARP, HMODULE::default(), D3D11_CREATE_DEVICE_BGRA_SUPPORT, None, D3D11_SDK_VERSION, Some(&mut d3d), None, None)?;
+            let dxgi: IDXGIDevice = d3d.ok_or(windows::core::Error::from_thread())?.cast()?;
+            let device = D2D1CreateDevice(&dxgi, None)?;
+            let context = device.CreateDeviceContext(D2D1_DEVICE_CONTEXT_OPTIONS_NONE)?;
+            context.SetTextAntialiasMode(D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE); // on glass, coloured edges would show
+            let adapter: IDXGIAdapter = dxgi.GetAdapter()?;
+            let factory: IDXGIFactory2 = adapter.GetParent()?;
+            let chain = factory.CreateSwapChainForComposition(&dxgi, &DXGI_SWAP_CHAIN_DESC1 { Width: 1, Height: 1, Format: DXGI_FORMAT_B8G8R8A8_UNORM, SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 }, BufferUsage: DXGI_USAGE_RENDER_TARGET_OUTPUT, BufferCount: 2, SwapEffect: DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL, AlphaMode: DXGI_ALPHA_MODE_PREMULTIPLIED, ..Default::default() }, None)?;
+            let composition: IDCompositionDevice = DCompositionCreateDevice(&dxgi)?;
+            let target = composition.CreateTargetForHwnd(window, true)?;
+            let visual = composition.CreateVisual()?;
+            visual.SetContent(&chain)?;
+            target.SetRoot(&visual)?;
+            composition.Commit()?;
+            let write: IDWriteFactory = DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED)?;
+            // Thmanyah's font for those who installed it (its licence does not let us pass it on), then Windows 11's own, then its older brother.
+            let mut fonts = None;
+            write.GetSystemFontCollection(&mut fonts, false)?;
+            let there = |name: &PCWSTR| { let (mut at, mut there) = (0, Default::default()); fonts.as_ref().is_some_and(|f| f.FindFamilyName(*name, &mut at, &mut there).is_ok()) && there.as_bool() };
+            let font = [w!("thmanyah sans"), w!("Segoe UI Variable Text")].into_iter().find(there).unwrap_or(w!("Segoe UI"));
+            let brush = context.CreateSolidColorBrush(&D2D1_COLOR_F::default(), None)?;
+            let round = device.GetFactory()?.CreateStrokeStyle(&D2D1_STROKE_STYLE_PROPERTIES { startCap: D2D1_CAP_STYLE_ROUND, endCap: D2D1_CAP_STYLE_ROUND, dashCap: D2D1_CAP_STYLE_ROUND, miterLimit: 1.0, ..Default::default() }, None)?;
+            Ok(Canvas { dpi: 96.0, chain, context, _composition: (composition, target), write, font, brush, round })
+        }
+    }
+    /// In pixels of the screen.
+    pub fn resize(&mut self, w: i32, h: i32, dpi: f32) -> Result<()> {
+        self.dpi = dpi;
+        // SAFETY: no drawing target is set while the buffers change size.
+        unsafe {
+            self.chain.ResizeBuffers(0, w.max(1) as u32, h.max(1) as u32, Default::default(), DXGI_SWAP_CHAIN_FLAG(0))?;
+            self.context.SetDpi(dpi, dpi);
+        }
+        Ok(())
+    }
+    pub fn px(&self, v: f32) -> i32 { (v * self.dpi / 96.0).round() as i32 }
+
+    pub fn paint(&self, back: Colour, f: impl FnOnce(&Canvas) -> Result<()>) -> Result<()> {
+        // SAFETY: our own objects on their thread; the target lives until the drawing ends, whatever `f` answers.
+        unsafe {
+            let buffer: IDXGISurface = self.chain.GetBuffer(0)?;
+            let target = self.context.CreateBitmapFromDxgiSurface(&buffer, Some(&D2D1_BITMAP_PROPERTIES1 { pixelFormat: D2D1_PIXEL_FORMAT { format: DXGI_FORMAT_B8G8R8A8_UNORM, alphaMode: D2D1_ALPHA_MODE_PREMULTIPLIED }, dpiX: self.dpi, dpiY: self.dpi, bitmapOptions: D2D1_BITMAP_OPTIONS_TARGET | D2D1_BITMAP_OPTIONS_CANNOT_DRAW, ..Default::default() }))?;
+            self.context.SetTarget(&target);
+            self.context.BeginDraw();
+            self.context.Clear(Some(&colour(back)));
+            let done = f(self);
+            let drawn = self.context.EndDraw(None, None);
+            self.context.SetTarget(None);
+            done.and(drawn)?;
+            self.chain.Present(0, DXGI_PRESENT(0)).ok()
+        }
+    }
+    fn with(&self, c: Colour) -> &ID2D1SolidColorBrush { unsafe { self.brush.SetColor(&colour(c)); } &self.brush }
+    pub fn fill(&self, r: Rect, radius: f32, c: Colour) {
+        if c[3] <= 0.0 { return; }
+        unsafe { self.context.FillRoundedRectangle(&rounded(r, radius), self.with(c)); }
+    }
+    /// A line of `width` along the inside of the edge.
+    pub fn edge(&self, r: Rect, radius: f32, width: f32, c: Colour) {
+        if c[3] <= 0.0 { return; }
+        unsafe { self.context.DrawRoundedRectangle(&rounded(r.grow(-width / 2.0), radius - width / 2.0), self.with(c), width, None); }
+    }
+    pub fn line(&self, from: (f32, f32), to: (f32, f32), width: f32, c: Colour) {
+        unsafe { self.context.DrawLine(Vector2 { X: from.0, Y: from.1 }, Vector2 { X: to.0, Y: to.1 }, self.with(c), width, &self.round); }
+    }
+    pub fn shade(&self, r: Rect, radius: f32, a: f32) {
+        for i in 1..=5 { let i = i as f32; self.fill(Rect { y: r.y + 1.5, ..r }.grow(i * 1.4), radius + i * 1.4, [0.0, 0.0, 0.0, 0.05 * a]); }
+    }
+    /// `weight` is 400 for text, 600 for titles.
+    pub fn text(&self, s: &str, size: f32, weight: i32, width: f32, rtl: bool) -> Result<Text> {
+        let s: Vec<u16> = s.encode_utf16().collect();
+        // SAFETY: static names and a text with its length.
+        unsafe {
+            let f = self.write.CreateTextFormat(self.font, None, DWRITE_FONT_WEIGHT(weight), DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL, size, w!("en-us"))?;
+            f.SetReadingDirection(if rtl { DWRITE_READING_DIRECTION_RIGHT_TO_LEFT } else { DWRITE_READING_DIRECTION_LEFT_TO_RIGHT })?;
+            let layout = self.write.CreateTextLayout(&s, &f, width, 100_000.0)?;
+            let mut m = DWRITE_TEXT_METRICS::default();
+            layout.GetMetrics(&mut m)?;
+            Ok(Text { layout, w: m.width.ceil(), h: m.height, lines: m.lineCount.max(1) })
+        }
+    }
+    pub fn draw(&self, t: &Text, x: f32, y: f32, c: Colour) {
+        unsafe { self.context.DrawTextLayout(Vector2 { X: x, Y: y }, &t.layout, self.with(c), D2D1_DRAW_TEXT_OPTIONS_ENABLE_COLOR_FONT); }
+    }
+    /// One line of left-to-right text with its middle at `y`. Gives back its width.
+    pub fn say(&self, s: &str, size: f32, weight: i32, x: f32, y: f32, c: Colour) -> Result<f32> {
+        let t = self.text(s, size, weight, 10_000.0, false)?;
+        self.draw(&t, x, y - t.h / 2.0, c);
+        Ok(t.w)
+    }
+    /// This part of `t`, in UTF-16 units, gets a colour of its own.
+    pub fn tint(&self, t: &Text, from: u32, len: u32, c: Colour) -> Result<()> {
+        unsafe { t.layout.SetDrawingEffect(&self.context.CreateSolidColorBrush(&colour(c), None)?, DWRITE_TEXT_RANGE { startPosition: from, length: len }) }
+    }
+}
+fn colour([r, g, b, a]: Colour) -> D2D1_COLOR_F { D2D1_COLOR_F { r, g, b, a } }
+fn rounded(r: Rect, radius: f32) -> D2D1_ROUNDED_RECT { let radius = radius.clamp(0.0, r.w.min(r.h).max(0.0) / 2.0); D2D1_ROUNDED_RECT { rect: r.d2d(), radiusX: radius, radiusY: radius } }
+
+/// A value that swings to where it should be.
+#[derive(Clone, Copy, Default)]
+pub struct Spring { pub now: f32, speed: f32 }
+impl Spring {
+    pub fn at(now: f32) -> Spring { Spring { now, speed: 0.0 } }
+    /// `pull` is how fast (radians a second), `damp` 1 is without overshoot. Small steps keep it stable after a pause.
+    pub fn go(&mut self, to: f32, pull: f32, damp: f32, dt: f32) {
+        let steps = (dt / 0.004).ceil().max(1.0);
+        let d = dt / steps;
+        for _ in 0..steps as u32 {
+            self.speed += (pull * pull * (to - self.now) - 2.0 * damp * pull * self.speed) * d;
+            self.now += self.speed * d;
+        }
+        if (to - self.now).abs() < 0.01 && self.speed.abs() < 0.05 { *self = Spring::at(to); }
+    }
+    #[cfg(test)]
+    pub fn still(&self) -> bool { self.speed == 0.0 }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn a_spring_arrives_and_rests_at_any_frame_rate() {
+        for dt in [0.004, 0.016, 0.1] {
+            let (mut s, mut most) = (Spring::at(0.0), 0f32);
+            for _ in 0..(1.0 / dt) as u32 { s.go(100.0, 24.0, 0.8, dt); most = most.max(s.now); }
+            assert!(s.now == 100.0 && s.still() && most < 106.0, "{dt}: {} {most}", s.now);
+        }
+    }
+}
