@@ -6,7 +6,7 @@
 Hald inne ein tast, snakk, slepp. Orda dukkar opp der markøren står, i alle Windows-program.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Last ned for Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/nn/">⁦kamikazi951.github.io/TinyDictation/nn/⁩</a><br>
-Gratis og open kjeldekode. ⁦2.9 MB⁩, ingen konto.</p>
+Gratis og open kjeldekode. ⁦2.9 MB⁩, ingen konto.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 
@@ -22,7 +22,7 @@ Teksten veks fram over ei lita boble. Klikk på teksten for å stoppe og endre e
 
 ## 73 språk
 
-Vel ditt, eller lat Auto finne ut kva for eit av språka dine det er. Kvar gruppe av språk er éi nedlasting på 30 til ⁦40 MB⁩, og etterpå verkar det utan internett.
+Vel ditt, eller lat Auto finne ut kva for eit av språka dine det er. Kvar gruppe av språk er éi nedlasting på 30 til ⁦40 MB⁩, og etterpå verkar det utan internett.
 
 ## Stemma di blir hos deg
 
@@ -30,7 +30,7 @@ Talen blir kjend att på din eigen PC. Ingenting blir sendt, ingenting blir teke
 
 ## Så lett at du gløymer det
 
-Det ventar med ⁦2.3 MB⁩ minne og 0 % av prosessoren, og bruker ⁦83 MB⁩ medan du snakkar. Du treng ikkje skjermkort.
+Det ventar med ⁦2.3 MB⁩ minne og 0 % av prosessoren, og bruker ⁦83 MB⁩ medan du snakkar. Du treng ikkje skjermkort.
 
 ## Laga for kvar dag
 

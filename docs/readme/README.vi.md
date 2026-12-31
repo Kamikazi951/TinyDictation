@@ -6,7 +6,7 @@
 Giữ một phím, nói, rồi thả ra. Lời của bạn xuất hiện ngay tại con trỏ, trong mọi chương trình Windows.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Tải xuống cho Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/vi/">⁦kamikazi951.github.io/TinyDictation/vi/⁩</a><br>
-Miễn phí và mã nguồn mở. ⁦2.9 MB⁩, không cần tài khoản.</p>
+Miễn phí và mã nguồn mở. ⁦2.9 MB⁩, không cần tài khoản.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 
@@ -22,7 +22,7 @@ Chữ hiện dần phía trên một thanh nhỏ. Bấm vào chữ để dừng 
 
 ## 73 ngôn ngữ
 
-Chọn ngôn ngữ của bạn, hoặc để “Tự động” nhận ra trong số những ngôn ngữ bạn đã có. Mỗi nhóm ngôn ngữ chỉ cần tải một lần, từ 30 đến ⁦40 MB⁩, sau đó hoạt động không cần internet.
+Chọn ngôn ngữ của bạn, hoặc để “Tự động” nhận ra trong số những ngôn ngữ bạn đã có. Mỗi nhóm ngôn ngữ chỉ cần tải một lần, từ 30 đến ⁦40 MB⁩, sau đó hoạt động không cần internet.
 
 ## Giọng nói của bạn ở lại với bạn
 
@@ -30,7 +30,7 @@ Giọng nói được nhận dạng ngay trên PC của bạn. Không gửi gì 
 
 ## Nhẹ đến mức bạn quên mất nó
 
-Khi chờ, chương trình chỉ dùng ⁦2.3 MB⁩ bộ nhớ và 0% bộ xử lý; khi bạn nói thì dùng ⁦83 MB⁩. Không cần card đồ họa.
+Khi chờ, chương trình chỉ dùng ⁦2.3 MB⁩ bộ nhớ và 0% bộ xử lý; khi bạn nói thì dùng ⁦83 MB⁩. Không cần card đồ họa.
 
 ## Dành cho mỗi ngày
 

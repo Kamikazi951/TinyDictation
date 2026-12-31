@@ -6,7 +6,7 @@
 Haltu lykli inni, talaðu, slepptu. Orðin birtast þar sem bendillinn er, í hvaða Windows-forriti sem er.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Sækja fyrir Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/is/">⁦kamikazi951.github.io/TinyDictation/is/⁩</a><br>
-Ókeypis og opinn hugbúnaður. ⁦2.9 MB⁩, enginn reikningur.</p>
+Ókeypis og opinn hugbúnaður. ⁦2.9 MB⁩, enginn reikningur.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 
@@ -22,7 +22,7 @@ Textinn vex fyrir ofan litla stiku. Smelltu á textann til að stöðva og breyt
 
 ## 73 tungumál
 
-Veldu þitt, eða láttu „Sjálfvirkt“ finna út hvert af tungumálunum þínum það er. Hver hópur tungumála er eitt niðurhal, 30 til ⁦40 MB⁩, og eftir það virkar allt án nettengingar.
+Veldu þitt, eða láttu „Sjálfvirkt“ finna út hvert af tungumálunum þínum það er. Hver hópur tungumála er eitt niðurhal, 30 til ⁦40 MB⁩, og eftir það virkar allt án nettengingar.
 
 ## Röddin þín verður eftir hjá þér
 
@@ -30,7 +30,7 @@ Talið er greint í þinni eigin tölvu. Ekkert er sent, ekkert er tekið upp á
 
 ## Svo létt að það gleymist
 
-Það bíður með ⁦2.3 MB⁩ af minni og 0 % af örgjörvanum og notar ⁦83 MB⁩ á meðan þú talar. Ekki þarf skjákort.
+Það bíður með ⁦2.3 MB⁩ af minni og 0 % af örgjörvanum og notar ⁦83 MB⁩ á meðan þú talar. Ekki þarf skjákort.
 
 ## Gert fyrir hvern dag
 

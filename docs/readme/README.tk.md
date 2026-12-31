@@ -6,7 +6,7 @@
 Düwmä basyp saklaň, gürläň, goýberiň. Sözleriňiz islendik Windows programmasynda kursoryň duran ýerinde peýda bolýar.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows üçin ýükläň</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/tk/">⁦kamikazi951.github.io/TinyDictation/tk/⁩</a><br>
-Mugt we açyk kodly. ⁦2.9 MB⁩, hasap gerek däl.</p>
+Mugt we açyk kodly. ⁦2.9 MB⁩, hasap gerek däl.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 
@@ -22,7 +22,7 @@ Tekst kiçijik zolagyň üstünde artyp barýar. Durmak we bir sözi üýtgetmek
 
 ## 73 dil
 
-Öz diliňizi saýlaň ýa-da goý, “Awtomatik” ony sizdäki dilleriň arasyndan tapsyn. Her dil topary 30-dan ⁦40 MB⁩-a çenli bir ýüklemedir, soňra internetsiz işleýär.
+Öz diliňizi saýlaň ýa-da goý, “Awtomatik” ony sizdäki dilleriň arasyndan tapsyn. Her dil topary 30-dan ⁦40 MB⁩-a çenli bir ýüklemedir, soňra internetsiz işleýär.
 
 ## Sesiňiz özüňizde galýar
 
@@ -30,7 +30,7 @@ Gürleýşiňiz öz kompýuteriňizde tanalýar. Hiç zat ugradylmaýar, diske h
 
 ## Ýadyňyzdan çykar ýaly ýeňil
 
-Garaşýarka ⁦2.3 MB⁩ ýat we prosessoryň 0%-ni, siz gürleýärkäňiz bolsa ⁦83 MB⁩ ýat ulanýar. Wideokarta gerek däl.
+Garaşýarka ⁦2.3 MB⁩ ýat we prosessoryň 0%-ni, siz gürleýärkäňiz bolsa ⁦83 MB⁩ ýat ulanýar. Wideokarta gerek däl.
 
 ## Her gün üçin döredilen
 

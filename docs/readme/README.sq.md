@@ -6,7 +6,7 @@
 Mbani shtypur një tast, flisni, lëshojeni. Fjalët tuaja shfaqen aty ku është kursori, në çdo program të Windows.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Shkarko për Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/sq/">⁦kamikazi951.github.io/TinyDictation/sq/⁩</a><br>
-Falas dhe me kod të hapur. ⁦2.9 MB⁩, pa llogari.</p>
+Falas dhe me kod të hapur. ⁦2.9 MB⁩, pa llogari.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 
@@ -22,7 +22,7 @@ Teksti rritet mbi një shirit të vogël. Klikoni mbi tekst për të ndaluar dhe
 
 ## 73 gjuhë
 
-Zgjidhni tuajën, ose lëreni Auto ta gjejë mes atyre që keni. Çdo grup gjuhësh është një shkarkim i vetëm prej 30 deri në ⁦40 MB⁩, dhe pastaj funksionon pa internet.
+Zgjidhni tuajën, ose lëreni Auto ta gjejë mes atyre që keni. Çdo grup gjuhësh është një shkarkim i vetëm prej 30 deri në ⁦40 MB⁩, dhe pastaj funksionon pa internet.
 
 ## Zëri juaj mbetet te ju
 
@@ -30,7 +30,7 @@ E folura njihet në vetë PC-në tuaj. Asgjë nuk dërgohet, asgjë nuk regjistr
 
 ## Aq i lehtë sa e harroni
 
-Pret me ⁦2.3 MB⁩ memorie dhe 0% të procesorit, dhe përdor ⁦83 MB⁩ ndërsa flisni. Nuk duhet kartë grafike.
+Pret me ⁦2.3 MB⁩ memorie dhe 0% të procesorit, dhe përdor ⁦83 MB⁩ ndërsa flisni. Nuk duhet kartë grafike.
 
 ## I bërë për çdo ditë
 

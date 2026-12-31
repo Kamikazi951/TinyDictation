@@ -6,7 +6,7 @@
 Tahan kekunci, bercakap, lepaskan. Kata-kata anda muncul di tempat kursor berada, dalam mana-mana program Windows.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Muat turun untuk Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ms/">⁦kamikazi951.github.io/TinyDictation/ms/⁩</a><br>
-Percuma dan sumber terbuka. ⁦2.9 MB⁩, tanpa akaun.</p>
+Percuma dan sumber terbuka. ⁦2.9 MB⁩, tanpa akaun.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 
@@ -22,7 +22,7 @@ Teks bertambah di atas sebuah bar kecil. Klik teks itu untuk berhenti dan menuka
 
 ## 73 bahasa
 
-Pilih bahasa anda, atau biarkan Auto mengenal pasti antara bahasa yang anda ada. Setiap kumpulan bahasa ialah satu muat turun sebesar 30 hingga ⁦40 MB⁩, dan selepas itu ia berfungsi tanpa internet.
+Pilih bahasa anda, atau biarkan Auto mengenal pasti antara bahasa yang anda ada. Setiap kumpulan bahasa ialah satu muat turun sebesar 30 hingga ⁦40 MB⁩, dan selepas itu ia berfungsi tanpa internet.
 
 ## Suara anda kekal dengan anda
 
@@ -30,7 +30,7 @@ Pertuturan dikecam pada PC anda sendiri. Tiada apa-apa yang dihantar, tiada apa-
 
 ## Begitu ringan sehingga terlupa
 
-Semasa menunggu, ia menggunakan ⁦2.3 MB⁩ memori dan 0% pemproses, dan ⁦83 MB⁩ semasa anda bercakap. Kad grafik tidak diperlukan.
+Semasa menunggu, ia menggunakan ⁦2.3 MB⁩ memori dan 0% pemproses, dan ⁦83 MB⁩ semasa anda bercakap. Kad grafik tidak diperlukan.
 
 ## Dibuat untuk setiap hari
 

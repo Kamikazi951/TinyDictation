@@ -6,7 +6,7 @@
 Laikykite nuspaudę klavišą, kalbėkite, atleiskite. Jūsų žodžiai atsiranda ten, kur yra žymeklis, bet kurioje Windows programoje.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Atsisiųsti Windows sistemai</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/lt/">⁦kamikazi951.github.io/TinyDictation/lt/⁩</a><br>
-Nemokama ir atvirojo kodo. ⁦2.9 MB⁩, be paskyros.</p>
+Nemokama ir atvirojo kodo. ⁦2.9 MB⁩, be paskyros.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 
@@ -22,7 +22,7 @@ Tekstas auga virš mažos juostelės. Spustelėkite tekstą, kad sustabdytumėte
 
 ## 73 kalbos
 
-Pasirinkite savo kalbą arba leiskite parinkčiai „Automatinė“ atpažinti, kuri iš jūsų turimų kalbų tai yra. Kiekviena kalbų grupė yra vienas 30–⁦40 MB⁩ atsisiuntimas, o paskui viskas veikia be interneto.
+Pasirinkite savo kalbą arba leiskite parinkčiai „Automatinė“ atpažinti, kuri iš jūsų turimų kalbų tai yra. Kiekviena kalbų grupė yra vienas 30–⁦40 MB⁩ atsisiuntimas, o paskui viskas veikia be interneto.
 
 ## Jūsų balsas lieka su jumis
 
@@ -30,7 +30,7 @@ Kalba atpažįstama jūsų pačių kompiuteryje. Niekas nesiunčiama, niekas ne�
 
 ## Tokia lengva, kad pamiršite
 
-Laukdama programa naudoja ⁦2.3 MB⁩ atminties ir 0 % procesoriaus, o kol kalbate – ⁦83 MB⁩ atminties. Vaizdo plokštės nereikia.
+Laukdama programa naudoja ⁦2.3 MB⁩ atminties ir 0 % procesoriaus, o kol kalbate – ⁦83 MB⁩ atminties. Vaizdo plokštės nereikia.
 
 ## Sukurta kiekvienai dienai
 

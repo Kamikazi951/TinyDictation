@@ -6,7 +6,7 @@
 Podržte klávesu, mluvte, pusťte. Slova se objeví tam, kde máte kurzor, v kterémkoli programu ve Windows.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Stáhnout pro Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/cs/">⁦kamikazi951.github.io/TinyDictation/cs/⁩</a><br>
-Zdarma a s otevřeným kódem. ⁦2.9 MB⁩, bez účtu.</p>
+Zdarma a s otevřeným kódem. ⁦2.9 MB⁩, bez účtu.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 
@@ -22,7 +22,7 @@ Text přibývá nad malou bublinou. Kliknutím na něj diktování zastavíte a 
 
 ## 73 jazyků
 
-Vyberte si svůj, nebo nechte „Auto“, ať ho pozná mezi těmi, které máte. Každá skupina jazyků je jedno stažení o velikosti 30 až ⁦40 MB⁩ a pak vše funguje bez internetu.
+Vyberte si svůj, nebo nechte „Auto“, ať ho pozná mezi těmi, které máte. Každá skupina jazyků je jedno stažení o velikosti 30 až ⁦40 MB⁩ a pak vše funguje bez internetu.
 
 ## Váš hlas zůstává u vás
 
@@ -30,7 +30,7 @@ Vyberte si svůj, nebo nechte „Auto“, ať ho pozná mezi těmi, které máte
 
 ## Tak lehký, že na něj zapomenete
 
-Když čeká, zabírá ⁦2.3 MB⁩ paměti a 0 % procesoru, a když mluvíte, ⁦83 MB⁩. Grafická karta není potřeba.
+Když čeká, zabírá ⁦2.3 MB⁩ paměti a 0 % procesoru, a když mluvíte, ⁦83 MB⁩. Grafická karta není potřeba.
 
 ## Vytvořený pro každý den
 

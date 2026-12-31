@@ -6,7 +6,7 @@
 Houd een toets ingedrukt, spreek, laat los. Je woorden verschijnen waar je cursor staat, in elk Windows-programma.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Downloaden voor Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/nl/">⁦kamikazi951.github.io/TinyDictation/nl/⁩</a><br>
-Gratis en open source. ⁦2.9 MB⁩, geen account.</p>
+Gratis en open source. ⁦2.9 MB⁩, geen account.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 
@@ -22,7 +22,7 @@ De tekst groeit boven een kleine balk. Klik op de tekst om te stoppen en een woo
 
 ## 73 talen
 
-Kies de jouwe, of laat Auto die herkennen uit de talen die je hebt. Elke groep talen is één download van 30 tot ⁦40 MB⁩, en daarna werkt het zonder internet.
+Kies de jouwe, of laat Auto die herkennen uit de talen die je hebt. Elke groep talen is één download van 30 tot ⁦40 MB⁩, en daarna werkt het zonder internet.
 
 ## Je stem blijft bij jou
 
@@ -30,7 +30,7 @@ Spraak wordt op je eigen pc herkend. Er wordt niets verstuurd, er wordt niets op
 
 ## Zo licht dat je het vergeet
 
-Het wacht met ⁦2.3 MB⁩ geheugen en 0% van de processor, en gebruikt ⁦83 MB⁩ terwijl je spreekt. Een grafische kaart is niet nodig.
+Het wacht met ⁦2.3 MB⁩ geheugen en 0% van de processor, en gebruikt ⁦83 MB⁩ terwijl je spreekt. Een grafische kaart is niet nodig.
 
 ## Gemaakt voor elke dag
 

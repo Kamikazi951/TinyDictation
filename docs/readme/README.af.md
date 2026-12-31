@@ -6,7 +6,7 @@
 Hou ’n sleutel in, praat, laat los. Jou woorde verskyn waar jou wyser is, in enige Windows-program.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Laai af vir Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/af/">⁦kamikazi951.github.io/TinyDictation/af/⁩</a><br>
-Gratis en oopbron. ⁦2.9 MB⁩, geen rekening nie.</p>
+Gratis en oopbron. ⁦2.9 MB⁩, geen rekening nie.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 
@@ -22,7 +22,7 @@ Die teks groei bo ’n klein balkie. Klik op die teks om te stop en ’n woord t
 
 ## 73 tale
 
-Kies joune, of laat Outo dit uitvind onder dié wat jy het. Elke groep tale is een aflaai van 30 tot ⁦40 MB⁩, en daarna werk dit sonder internet.
+Kies joune, of laat Outo dit uitvind onder dié wat jy het. Elke groep tale is een aflaai van 30 tot ⁦40 MB⁩, en daarna werk dit sonder internet.
 
 ## Jou stem bly by jou
 
@@ -30,7 +30,7 @@ Spraak word op jou eie rekenaar herken. Niks word gestuur nie, niks word op die 
 
 ## So lig dat jy daarvan vergeet
 
-Dit wag met ⁦2.3 MB⁩ geheue en 0% van die verwerker, en gebruik ⁦83 MB⁩ terwyl jy praat. Geen grafiese kaart is nodig nie.
+Dit wag met ⁦2.3 MB⁩ geheue en 0% van die verwerker, en gebruik ⁦83 MB⁩ terwyl jy praat. Geen grafiese kaart is nodig nie.
 
 ## Gemaak vir elke dag
 

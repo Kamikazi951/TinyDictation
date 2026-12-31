@@ -1,4 +1,4 @@
-// The language, and the demonstration. Without this file the page still says everything.
+// The language, the film and the demonstration. Without this file the page still says everything.
 const pick = document.getElementById('language');
 const saved = { get: () => { try { return localStorage.getItem('language'); } catch { return null; } }, set: (v) => { try { localStorage.setItem('language', v); } catch {} } };
 const home = new URL(document.documentElement.lang === 'en' ? './' : '../', location.href);
@@ -20,6 +20,14 @@ if (document.documentElement.lang === 'en' && !document.referrer.startsWith(home
 }
 // Back from another language, the choice shows this page's again.
 addEventListener('pageshow', () => { pick.value = document.documentElement.lang; });
+
+// One large button on the film until it starts; then its own controls.
+const film = document.querySelector('.film video');
+const start = document.createElement('button');
+start.className = 'play'; start.type = 'button'; start.setAttribute('aria-label', '▶ ' + film.getAttribute('aria-label'));
+start.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 7.2v9.6c0 .8.9 1.3 1.6.8l7-4.8a1 1 0 0 0 0-1.6l-7-4.8c-.7-.5-1.6 0-1.6.8z"/></svg>';
+start.addEventListener('click', () => { film.controls = true; film.focus(); film.play(); start.remove(); });
+film.controls = false; film.after(start);
 
 const [stage, live, typed, keys] = ['stage', 'live', 'typed', 'keys'].map((id) => document.getElementById(id));
 const bars = [...document.querySelectorAll('#pill i')];

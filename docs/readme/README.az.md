@@ -6,7 +6,7 @@
 Düyməni basıb saxlayın, danışın, buraxın. Sözləriniz istənilən Windows proqramında kursorun olduğu yerdə görünür.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows üçün endir</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/az/">⁦kamikazi951.github.io/TinyDictation/az/⁩</a><br>
-Pulsuz və açıq mənbəli. ⁦2.9 MB⁩, hesab lazım deyil.</p>
+Pulsuz və açıq mənbəli. ⁦2.9 MB⁩, hesab lazım deyil.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 
@@ -22,7 +22,7 @@ Mətn kiçik bir zolağın üstündə böyüyür. Dayanıb bir sözü dəyişmə
 
 ## 73 dil
 
-Öz dilinizi seçin, ya da qoyun “Avtomatik” onu sizdə olan dillər arasından tapsın. Hər dil qrupu 30-⁦40 MB⁩ həcmində bir endirmədir, sonra internetsiz işləyir.
+Öz dilinizi seçin, ya da qoyun “Avtomatik” onu sizdə olan dillər arasından tapsın. Hər dil qrupu 30-⁦40 MB⁩ həcmində bir endirmədir, sonra internetsiz işləyir.
 
 ## Səsiniz sizdə qalır
 
@@ -30,7 +30,7 @@ Nitq öz kompüterinizdə tanınır. Heç nə göndərilmir, diskə heç nə yaz
 
 ## Unudacağınız qədər yüngül
 
-Gözləyərkən ⁦2.3 MB⁩ yaddaş və prosessorun 0%-ni, siz danışarkən isə ⁦83 MB⁩ yaddaş işlədir. Videokart lazım deyil.
+Gözləyərkən ⁦2.3 MB⁩ yaddaş və prosessorun 0%-ni, siz danışarkən isə ⁦83 MB⁩ yaddaş işlədir. Videokart lazım deyil.
 
 ## Hər gün üçün yaradılıb
 

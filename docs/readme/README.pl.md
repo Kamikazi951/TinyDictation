@@ -6,7 +6,7 @@
 Przytrzymaj klawisz, mów, puść. Słowa pojawią się tam, gdzie jest kursor, w dowolnym programie Windows.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Pobierz dla Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/pl/">⁦kamikazi951.github.io/TinyDictation/pl/⁩</a><br>
-Bezpłatny, z otwartym kodem. ⁦2.9 MB⁩, bez konta.</p>
+Bezpłatny, z otwartym kodem. ⁦2.9 MB⁩, bez konta.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 
@@ -22,7 +22,7 @@ Tekst rośnie nad małym paskiem. Kliknij go, aby przerwać i zmienić słowo, a
 
 ## 73 języki
 
-Wybierz swój albo pozwól, by „Auto” rozpoznało go wśród tych, które masz. Każda grupa języków to jedno pobranie od 30 do ⁦40 MB⁩, a potem wszystko działa bez internetu.
+Wybierz swój albo pozwól, by „Auto” rozpoznało go wśród tych, które masz. Każda grupa języków to jedno pobranie od 30 do ⁦40 MB⁩, a potem wszystko działa bez internetu.
 
 ## Twój głos zostaje u Ciebie
 
@@ -30,7 +30,7 @@ Mowa jest rozpoznawana na Twoim komputerze. Nic nie jest wysyłane, nic nie jest
 
 ## Tak lekki, że się o nim zapomina
 
-Gdy czeka, zajmuje ⁦2.3 MB⁩ pamięci i 0% procesora, a gdy mówisz, ⁦83 MB⁩. Karta graficzna nie jest potrzebna.
+Gdy czeka, zajmuje ⁦2.3 MB⁩ pamięci i 0% procesora, a gdy mówisz, ⁦83 MB⁩. Karta graficzna nie jest potrzebna.
 
 ## Stworzony na co dzień
 

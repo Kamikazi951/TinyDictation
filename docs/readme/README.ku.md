@@ -6,7 +6,7 @@
 Bişkokekê pêlkirî bihêlin, biaxivin, berdin. Peyvên we li cihê ku nîşanker lê ye xuya dibin, di her bernameya Windows de.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Ji bo Windows daxin</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ku/">⁦kamikazi951.github.io/TinyDictation/ku/⁩</a><br>
-Belaş û çavkanî-vekirî. ⁦2.9 MB⁩, bê hesab.</p>
+Belaş û çavkanî-vekirî. ⁦2.9 MB⁩, bê hesab.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 
@@ -22,7 +22,7 @@ Nivîs li ser şerîteke biçûk mezin dibe. Ji bo rawestandinê û guhertina pe
 
 ## 73 ziman
 
-Zimanê xwe hilbijêrin, an bihêlin “Xweber” wî di nav zimanên we de bibîne. Her koma zimanan daxistineke 30 heta ⁦40 MB⁩ ye, û paşê bê înternet dixebite.
+Zimanê xwe hilbijêrin, an bihêlin “Xweber” wî di nav zimanên we de bibîne. Her koma zimanan daxistineke 30 heta ⁦40 MB⁩ ye, û paşê bê înternet dixebite.
 
 ## Dengê we li cem we dimîne
 
@@ -30,7 +30,7 @@ Axaftin li ser komputera we bi xwe tê naskirin. Tiştek nayê şandin, tiştek 
 
 ## Ewqas sivik ku hûn wê ji bîr dikin
 
-Dema li bendê ye ⁦2.3 MB⁩ bîr û 0% ji pêvajokerê bi kar tîne, û dema hûn diaxivin ⁦83 MB⁩. Karta grafîkê ne pêwîst e.
+Dema li bendê ye ⁦2.3 MB⁩ bîr û 0% ji pêvajokerê bi kar tîne, û dema hûn diaxivin ⁦83 MB⁩. Karta grafîkê ne pêwîst e.
 
 ## Ji bo her rojê hatiye çêkirin
 

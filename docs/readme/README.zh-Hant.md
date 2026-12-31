@@ -6,7 +6,7 @@
 按住按鍵，說話，放開。在任何 Windows 程式中，你說的話都會出現在游標所在的位置。</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>下載 Windows 版</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/zh-Hant/">⁦kamikazi951.github.io/TinyDictation/zh-Hant/⁩</a><br>
-免費且開放原始碼。⁦2.9 MB⁩，不需帳號。</p>
+免費且開放原始碼。⁦2.9 MB⁩，不需帳號。</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 
@@ -22,7 +22,7 @@
 
 ## 73 種語言
 
-選擇你的語言，或讓「自動」從你已有的語言中辨識。每組語言只需下載一次，大小為 30 到 ⁦40 MB⁩，之後不需網路即可使用。
+選擇你的語言，或讓「自動」從你已有的語言中辨識。每組語言只需下載一次，大小為 30 到 ⁦40 MB⁩，之後不需網路即可使用。
 
 ## 你的聲音只留在你這裡
 
@@ -30,7 +30,7 @@
 
 ## 輕巧到讓你忘了它
 
-等候時使用 ⁦2.3 MB⁩ 記憶體和 0% 的處理器，說話時使用 ⁦83 MB⁩。不需要顯示卡。
+等候時使用 ⁦2.3 MB⁩ 記憶體和 0% 的處理器，說話時使用 ⁦83 MB⁩。不需要顯示卡。
 
 ## 為每一天而做
 

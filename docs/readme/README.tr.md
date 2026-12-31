@@ -6,7 +6,7 @@
 Bir tuşu basılı tutun, konuşun, bırakın. Sözleriniz, herhangi bir Windows programında imlecinizin olduğu yerde belirir.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows için indir</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/tr/">⁦kamikazi951.github.io/TinyDictation/tr/⁩</a><br>
-Ücretsiz ve açık kaynaklı. ⁦2.9 MB⁩, hesap gerekmez.</p>
+Ücretsiz ve açık kaynaklı. ⁦2.9 MB⁩, hesap gerekmez.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 
@@ -22,7 +22,7 @@ Metin küçük bir çubuğun üstünde büyür. Durup bir sözcüğü değiştir
 
 ## 73 dil
 
-Kendi dilinizi seçin ya da bırakın “Otomatik”, sizdeki diller arasından bulsun. Her dil grubu 30 ile ⁦40 MB⁩ arası tek bir indirmedir, sonrasında internetsiz çalışır.
+Kendi dilinizi seçin ya da bırakın “Otomatik”, sizdeki diller arasından bulsun. Her dil grubu 30 ile ⁦40 MB⁩ arası tek bir indirmedir, sonrasında internetsiz çalışır.
 
 ## Sesiniz sizde kalır
 
@@ -30,7 +30,7 @@ Konuşma kendi bilgisayarınızda tanınır. Hiçbir şey gönderilmez, diske hi
 
 ## Unutacağınız kadar hafif
 
-Beklerken ⁦2.3 MB⁩ bellek ve işlemcinin %0 kadarını, siz konuşurken ⁦83 MB⁩ bellek kullanır. Ekran kartı gerekmez.
+Beklerken ⁦2.3 MB⁩ bellek ve işlemcinin %0 kadarını, siz konuşurken ⁦83 MB⁩ bellek kullanır. Ekran kartı gerekmez.
 
 ## Her gün için yapıldı
 

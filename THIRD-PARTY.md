@@ -2,3 +2,5 @@
 - **Silero VAD** (`silero_vad.onnx`): MIT.
 - In the deck plugin only: **tungstenite** and **serde_json**, with the crates they use: MIT or Apache 2.0.
 - **windows**, **windows-numerics** (Microsoft), **wasapi** and **flate2**, with the crates they use: MIT or Apache 2.0.
+- On the web page only: **Google Sans Flex** (`docs/soft.woff2`): SIL Open Font License 1.1, see `docs/soft-OFL.txt`.
+- In the film (`docs/film/film.mp4`): music made with Google Flow Music; sound effects by Kenney and from Freesound (asetkeyzet, ristooooo1, bolkmar, DJT4NN3R, newagesoup, Kievinay), all CC0.

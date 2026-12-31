@@ -6,7 +6,7 @@
 Tartson nyomva egy billentyűt, beszéljen, engedje el. A szavai ott jelennek meg, ahol a kurzor áll, bármelyik Windows-programban.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Letöltés Windowsra</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/hu/">⁦kamikazi951.github.io/TinyDictation/hu/⁩</a><br>
-Ingyenes és nyílt forráskódú. ⁦2.9 MB⁩, fiók nélkül.</p>
+Ingyenes és nyílt forráskódú. ⁦2.9 MB⁩, fiók nélkül.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 
@@ -22,7 +22,7 @@ A szöveg egy kis sáv fölött gyarapodik. Kattintson rá, ha meg szeretne áll
 
 ## 73 nyelv
 
-Válassza ki a sajátját, vagy bízza az „Automata” beállításra, hogy a meglévők közül felismerje. Minden nyelvcsoport egyetlen, 30–⁦40 MB⁩-os letöltés, és utána internet nélkül működik.
+Válassza ki a sajátját, vagy bízza az „Automata” beállításra, hogy a meglévők közül felismerje. Minden nyelvcsoport egyetlen, 30–⁦40 MB⁩-os letöltés, és utána internet nélkül működik.
 
 ## A hangja Önnél marad
 
@@ -30,7 +30,7 @@ A beszédet a saját számítógépe ismeri fel. Semmit nem küld el, semmit nem
 
 ## Olyan könnyű, hogy el is felejti
 
-Várakozás közben ⁦2.3 MB⁩ memóriát és 0% processzort használ, beszéd közben pedig ⁦83 MB⁩ memóriát. Videokártya nem kell hozzá.
+Várakozás közben ⁦2.3 MB⁩ memóriát és 0% processzort használ, beszéd közben pedig ⁦83 MB⁩ memóriát. Videokártya nem kell hozzá.
 
 ## Mindennapi használatra
 

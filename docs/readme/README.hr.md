@@ -6,7 +6,7 @@
 Držite tipku, govorite, pustite. Vaše se riječi pojavljuju ondje gdje je kursor, u bilo kojem programu za Windows.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Preuzmi za Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/hr/">⁦kamikazi951.github.io/TinyDictation/hr/⁩</a><br>
-Besplatno i otvorenog koda. ⁦2.9 MB⁩, bez računa.</p>
+Besplatno i otvorenog koda. ⁦2.9 MB⁩, bez računa.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 
@@ -22,7 +22,7 @@ Tekst raste iznad male trakice. Kliknite ga da biste stali i promijenili riječ 
 
 ## 73 jezika
 
-Odaberite svoj ili pustite da ga Auto prepozna među onima koje imate. Svaka skupina jezika jedno je preuzimanje od 30 do ⁦40 MB⁩, a zatim radi bez interneta.
+Odaberite svoj ili pustite da ga Auto prepozna među onima koje imate. Svaka skupina jezika jedno je preuzimanje od 30 do ⁦40 MB⁩, a zatim radi bez interneta.
 
 ## Vaš glas ostaje kod vas
 
@@ -30,7 +30,7 @@ Govor se prepoznaje na vašem računalu. Ništa se ne šalje, ništa se ne snima
 
 ## Toliko lagan da ga zaboravite
 
-Dok čeka, zauzima ⁦2.3 MB⁩ memorije i 0 % procesora, a dok govorite koristi ⁦83 MB⁩. Grafička kartica nije potrebna.
+Dok čeka, zauzima ⁦2.3 MB⁩ memorije i 0 % procesora, a dok govorite koristi ⁦83 MB⁩. Grafička kartica nije potrebna.
 
 ## Napravljen za svaki dan
 

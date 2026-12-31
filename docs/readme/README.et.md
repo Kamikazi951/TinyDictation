@@ -6,7 +6,7 @@
 Hoidke klahvi all, rääkige, laske lahti. Teie sõnad ilmuvad sinna, kus on kursor, igas Windowsi programmis.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Laadi alla Windowsile</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/et/">⁦kamikazi951.github.io/TinyDictation/et/⁩</a><br>
-Tasuta ja avatud lähtekoodiga. ⁦2.9 MB⁩, kontot pole vaja.</p>
+Tasuta ja avatud lähtekoodiga. ⁦2.9 MB⁩, kontot pole vaja.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 
@@ -22,7 +22,7 @@ Tekst kasvab väikese riba kohal. Klõpsake teksti, et peatuda ja mõnd sõna mu
 
 ## 73 keelt
 
-Valige oma keel või laske valikul „Automaatne” teie keelte seast õige ära tunda. Iga keelerühm on üks 30–⁦40 MB⁩ allalaadimine ja pärast seda töötab kõik internetita.
+Valige oma keel või laske valikul „Automaatne” teie keelte seast õige ära tunda. Iga keelerühm on üks 30–⁦40 MB⁩ allalaadimine ja pärast seda töötab kõik internetita.
 
 ## Teie hääl jääb teie juurde
 
@@ -30,7 +30,7 @@ Kõne tuvastatakse teie enda arvutis. Midagi ei saadeta, midagi ei salvestata ke
 
 ## Nii kerge, et ununeb
 
-Oodates kasutab see ⁦2.3 MB⁩ mälu ja 0% protsessorist, teie rääkimise ajal ⁦83 MB⁩ mälu. Graafikakaarti pole vaja.
+Oodates kasutab see ⁦2.3 MB⁩ mälu ja 0% protsessorist, teie rääkimise ajal ⁦83 MB⁩ mälu. Graafikakaarti pole vaja.
 
 ## Tehtud igaks päevaks
 

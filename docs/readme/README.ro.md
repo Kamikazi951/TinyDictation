@@ -6,7 +6,7 @@
 Țineți apăsată o tastă, vorbiți, eliberați. Cuvintele apar acolo unde este cursorul, în orice program Windows.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Descărcați pentru Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ro/">⁦kamikazi951.github.io/TinyDictation/ro/⁩</a><br>
-Gratuit și open source. ⁦2.9 MB⁩, fără cont.</p>
+Gratuit și open source. ⁦2.9 MB⁩, fără cont.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 
@@ -22,7 +22,7 @@ Textul crește deasupra unei mici bare. Faceți clic pe el ca să vă opriți ș
 
 ## 73 de limbi
 
-Alegeți limba dvs. sau lăsați opțiunea Auto să o recunoască dintre cele pe care le aveți. Fiecare grup de limbi este o singură descărcare de 30 până la ⁦40 MB⁩, apoi funcționează fără internet.
+Alegeți limba dvs. sau lăsați opțiunea Auto să o recunoască dintre cele pe care le aveți. Fiecare grup de limbi este o singură descărcare de 30 până la ⁦40 MB⁩, apoi funcționează fără internet.
 
 ## Vocea dvs. rămâne la dvs.
 
@@ -30,7 +30,7 @@ Vorbirea este recunoscută chiar pe PC-ul dvs. Nimic nu este trimis, nimic nu es
 
 ## Atât de ușor, încât uitați de el
 
-Așteaptă cu ⁦2.3 MB⁩ de memorie și 0% din procesor și folosește ⁦83 MB⁩ cât timp vorbiți. Nu este nevoie de placă grafică.
+Așteaptă cu ⁦2.3 MB⁩ de memorie și 0% din procesor și folosește ⁦83 MB⁩ cât timp vorbiți. Nu este nevoie de placă grafică.
 
 ## Făcut pentru fiecare zi
 

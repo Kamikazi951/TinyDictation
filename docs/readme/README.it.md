@@ -6,7 +6,7 @@
 Tieni premuto un tasto, parla, rilascia. Le tue parole compaiono dove si trova il cursore, in qualsiasi programma Windows.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Scarica per Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/it/">⁦kamikazi951.github.io/TinyDictation/it/⁩</a><br>
-Gratuito e open source. ⁦2.9 MB⁩, nessun account.</p>
+Gratuito e open source. ⁦2.9 MB⁩, nessun account.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 
@@ -22,7 +22,7 @@ Il testo cresce sopra una piccola barra. Fai clic sul testo per fermarti e cambi
 
 ## 73 lingue
 
-Scegli la tua, o lascia che Auto la riconosca tra quelle che hai. Ogni gruppo di lingue è un solo download da 30 a ⁦40 MB⁩, poi funziona senza Internet.
+Scegli la tua, o lascia che Auto la riconosca tra quelle che hai. Ogni gruppo di lingue è un solo download da 30 a ⁦40 MB⁩, poi funziona senza Internet.
 
 ## La tua voce resta con te
 
@@ -30,7 +30,7 @@ La voce viene riconosciuta sul tuo PC. Nulla viene inviato, nulla viene registra
 
 ## Così leggero che te ne dimentichi
 
-In attesa occupa ⁦2.3 MB⁩ di memoria e lo 0% del processore, e usa ⁦83 MB⁩ mentre parli. Non serve una scheda grafica.
+In attesa occupa ⁦2.3 MB⁩ di memoria e lo 0% del processore, e usa ⁦83 MB⁩ mentre parli. Non serve una scheda grafica.
 
 ## Fatto per ogni giorno
 

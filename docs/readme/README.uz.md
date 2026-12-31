@@ -6,7 +6,7 @@
 Tugmani bosib turib gapiring va qo‘yib yuboring. So‘zlaringiz istalgan Windows dasturida kursor turgan joyda paydo bo‘ladi.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows uchun yuklab olish</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/uz/">⁦kamikazi951.github.io/TinyDictation/uz/⁩</a><br>
-Bepul va ochiq kodli. ⁦2.9 MB⁩, hisob kerak emas.</p>
+Bepul va ochiq kodli. ⁦2.9 MB⁩, hisob kerak emas.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 
@@ -22,7 +22,7 @@ Matn kichik panelcha ustida o‘sib boradi. To‘xtatib, so‘zni o‘zgartirish
 
 ## 73 ta til
 
-O‘z tilingizni tanlang yoki yuklangan tillardan qaysi biri ekanini “Avto” o‘zi aniqlasin. Tillarning har bir guruhi 30–⁦40 MB⁩ bo‘lib, bir marta yuklanadi, keyin internetsiz ishlaydi.
+O‘z tilingizni tanlang yoki yuklangan tillardan qaysi biri ekanini “Avto” o‘zi aniqlasin. Tillarning har bir guruhi 30–⁦40 MB⁩ bo‘lib, bir marta yuklanadi, keyin internetsiz ishlaydi.
 
 ## Ovozingiz o‘zingizda qoladi
 
@@ -30,7 +30,7 @@ Nutq o‘z kompyuteringizda taniladi. Hech narsa yuborilmaydi, diskka hech narsa
 
 ## Borligi sezilmaydigan darajada yengil
 
-Kutib turganda ⁦2.3 MB⁩ xotira va protsessorning 0 % quvvatini, gapirayotganingizda esa ⁦83 MB⁩ xotira ishlatadi. Videokarta kerak emas.
+Kutib turganda ⁦2.3 MB⁩ xotira va protsessorning 0 % quvvatini, gapirayotganingizda esa ⁦83 MB⁩ xotira ishlatadi. Videokarta kerak emas.
 
 ## Har kungi ish uchun
 

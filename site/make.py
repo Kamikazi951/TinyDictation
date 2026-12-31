@@ -5,9 +5,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BASE, REPO = "https://kamikazi951.github.io/TinyDictation/", "https://github.com/Kamikazi951/TinyDictation"
 GET = REPO + "/releases/latest/download/TinyDictation-Setup.exe"
-# Each between two marks that keep "2.9 MB" in this order inside Arabic.
-SIZES = {"{size}": "\u20662.9 MB\u2069", "{idle}": "\u20662.3 MB\u2069", "{busy}": "\u206683 MB\u2069"}
+# Each between two marks that keep "2.9 MB" in this order inside Arabic, and on one line.
+SIZES = {"{size}": "\u20662.9\u00a0MB\u2069", "{idle}": "\u20662.3\u00a0MB\u2069", "{busy}": "\u206683\u00a0MB\u2069"}
 RTL = {"ar", "fa", "ur", "he", "ckb"}
+# docs/soft.woff2 has every letter of these; the others keep the font of Windows, so that no title mixes two.
+SOFT = {"af", "da", "de", "en", "es", "et", "fi", "fr", "id", "is", "it", "ms", "nl", "nn", "no", "pt", "sq", "sv", "uz"}
 
 
 def read(file):
@@ -34,7 +36,7 @@ for code, name, own in re.findall(r'Lang \{ code: "([^"]+)", name: "([^" ]+)[^"]
 def filled(text):
     for place, value in SIZES.items():
         text = text.replace(place, value)
-    text = re.sub(r"(?<![\d.])(\d+ MB)(?!\u2069)", "\u2066\\1\u2069", text)
+    text = re.sub(r"(?<![\d.])(\d+) MB(?!\u2069)", "\u2066\\1\u00a0MB\u2069", text)
     assert "{" not in text, text
     return text
 
@@ -50,9 +52,9 @@ def page(code):
     text["install_3"] = text["install_3"].replace("Ctrl+Shift+Space", '<kbd dir="ltr">Ctrl+Shift+Space</kbd>')
     # A line breaks between the sentences first.
     text["headline"] = " ".join(f"<span>{s.strip()}</span>" for s in re.findall(r"[^.。।۔։።]+[.。।۔։።]*", text["headline"]) if s.strip())
-    mine = code.split("-")[0]
+    mine = {"nn": "no"}.get(code, code.split("-")[0])
     text |= {
-        "code": code, "dir": "rtl" if code in RTL else "ltr", "display": html.escape(w["display"]), "up": "" if code == "en" else "../",
+        "code": code, "dir": "rtl" if code in RTL else "ltr", "display": html.escape(w["display"]), "soft": " class=soft" if code in SOFT else "", "up": "" if code == "en" else "../",
         "url": url(code), "base": BASE, "repo": REPO, "get": GET,
         "alternates": "\n".join(f'<link rel="alternate" hreflang="{c}" href="{url(c)}">' for c in order) + f'\n<link rel="alternate" hreflang="x-default" href="{BASE}">',
         "options": "".join(f'<option value="{c}"{" selected" if c == code else ""}>{html.escape(words[c]["name"])}</option>' for c in order),

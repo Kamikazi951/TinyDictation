@@ -5,9 +5,17 @@ Private dictation for Windows in 73 languages, recognized on your own PC. <b>Abo
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Download for Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/">Web page</a></p>
 
+<p align="center"><a href="https://kamikazi951.github.io/TinyDictation/#film"><img src="docs/screens/0-intro.webp" width="880" alt="Three keys, Ctrl, Shift and Space, melt into a dark pill whose green bars move with a voice; the voice turns into a typed message"></a><br>
+<a href="https://kamikazi951.github.io/TinyDictation/#film">Watch the whole film, with sound</a> (37 seconds)</p>
+
+<details>
+<summary>This page in 77 languages</summary>
+
 <!-- languages -->
 <p align="center"><b>English</b> · <a href="docs/readme/README.af.md">Afrikaans</a> · <a href="docs/readme/README.az.md">Azərbaycan dili</a> · <a href="docs/readme/README.id.md">Bahasa Indonesia</a> · <a href="docs/readme/README.ms.md">Bahasa Melayu</a> · <a href="docs/readme/README.bs.md">Bosanski</a> · <a href="docs/readme/README.da.md">Dansk</a> · <a href="docs/readme/README.de.md">Deutsch</a> · <a href="docs/readme/README.et.md">Eesti</a> · <a href="docs/readme/README.es.md">Español</a> · <a href="docs/readme/README.fr.md">Français</a> · <a href="docs/readme/README.hr.md">Hrvatski</a> · <a href="docs/readme/README.it.md">Italiano</a> · <a href="docs/readme/README.ku.md">Kurdî (Kurmancî)</a> · <a href="docs/readme/README.lv.md">Latviešu</a> · <a href="docs/readme/README.lt.md">Lietuvių</a> · <a href="docs/readme/README.hu.md">Magyar</a> · <a href="docs/readme/README.nl.md">Nederlands</a> · <a href="docs/readme/README.no.md">Norsk bokmål</a> · <a href="docs/readme/README.nn.md">Norsk nynorsk</a> · <a href="docs/readme/README.uz.md">O‘zbekcha</a> · <a href="docs/readme/README.pl.md">Polski</a> · <a href="docs/readme/README.pt.md">Português</a> · <a href="docs/readme/README.ro.md">Română</a> · <a href="docs/readme/README.sq.md">Shqip</a> · <a href="docs/readme/README.sk.md">Slovenčina</a> · <a href="docs/readme/README.sl.md">Slovenščina</a> · <a href="docs/readme/README.sr-Latn.md">Srpski (latinica)</a> · <a href="docs/readme/README.fi.md">Suomi</a> · <a href="docs/readme/README.sv.md">Svenska</a> · <a href="docs/readme/README.vi.md">Tiếng Việt</a> · <a href="docs/readme/README.tk.md">Türkmençe</a> · <a href="docs/readme/README.tr.md">Türkçe</a> · <a href="docs/readme/README.is.md">Íslenska</a> · <a href="docs/readme/README.cs.md">Čeština</a> · <a href="docs/readme/README.el.md">Ελληνικά</a> · <a href="docs/readme/README.ba.md">Башҡортса</a> · <a href="docs/readme/README.be.md">Беларуская</a> · <a href="docs/readme/README.bg.md">Български</a> · <a href="docs/readme/README.ky.md">Кыргызча</a> · <a href="docs/readme/README.mk.md">Македонски</a> · <a href="docs/readme/README.mn.md">Монгол</a> · <a href="docs/readme/README.ru.md">Русский</a> · <a href="docs/readme/README.sr.md">Српски (ћирилица)</a> · <a href="docs/readme/README.tt.md">Татарча</a> · <a href="docs/readme/README.tg.md">Тоҷикӣ</a> · <a href="docs/readme/README.uk.md">Українська</a> · <a href="docs/readme/README.uz-Cyrl.md">Ўзбекча</a> · <a href="docs/readme/README.kk.md">Қазақша</a> · <a href="docs/readme/README.hy.md">Հայերեն</a> · <a href="docs/readme/README.he.md">עברית</a> · <a href="docs/readme/README.ur.md">اردو</a> · <a href="docs/readme/README.ar.md">العربية</a> · <a href="docs/readme/README.fa.md">فارسی</a> · <a href="docs/readme/README.ckb.md">کوردی (سۆرانی)</a> · <a href="docs/readme/README.mr.md">मराठी</a> · <a href="docs/readme/README.hi.md">हिन्दी</a> · <a href="docs/readme/README.as.md">অসমীয়া</a> · <a href="docs/readme/README.bn.md">বাংলা</a> · <a href="docs/readme/README.pa.md">ਪੰਜਾਬੀ</a> · <a href="docs/readme/README.gu.md">ગુજરાતી</a> · <a href="docs/readme/README.or.md">ଓଡ଼ିଆ</a> · <a href="docs/readme/README.ta.md">தமிழ்</a> · <a href="docs/readme/README.te.md">తెలుగు</a> · <a href="docs/readme/README.kn.md">ಕನ್ನಡ</a> · <a href="docs/readme/README.ml.md">മലയാളം</a> · <a href="docs/readme/README.si.md">සිංහල</a> · <a href="docs/readme/README.th.md">ไทย</a> · <a href="docs/readme/README.lo.md">ລາວ</a> · <a href="docs/readme/README.my.md">မြန်မာ</a> · <a href="docs/readme/README.ka.md">ქართული</a> · <a href="docs/readme/README.am.md">አማርኛ</a> · <a href="docs/readme/README.km.md">ខ្មែរ</a> · <a href="docs/readme/README.ja.md">日本語</a> · <a href="docs/readme/README.zh-Hans.md">简体中文</a> · <a href="docs/readme/README.zh-Hant.md">繁體中文</a> · <a href="docs/readme/README.ko.md">한국어</a></p>
 <!-- /languages -->
+
+</details>
 
 <p align="center"><img src="docs/screens/1-demo.gif" width="880" alt="The words appear above a small pill as they are spoken, then are typed into a message"></p>
 
@@ -32,7 +40,7 @@ Private dictation for Windows in 73 languages, recognized on your own PC. <b>Abo
 |---|---|---|
 | ![Settings](docs/screens/3-settings.png) | ![The list of languages, with a search and the size of each download](docs/screens/4-languages.png) | ![The settings in Arabic, from right to left](docs/screens/5-arabic.png) |
 
-The demo is the real program, listening to a computer voice.
+The demo with the message is the real program, listening to a computer voice. The film is an animation.
 
 ## Install
 
