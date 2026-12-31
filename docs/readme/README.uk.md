@@ -5,7 +5,7 @@
 <p align="center"><b>Сказали — і надруковано.</b><br>
 Утримуйте клавішу, говоріть, відпустіть. Слова з’являться там, де стоїть курсор, у будь-якій програмі Windows.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Завантажити для Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/uk/">kamikazi951.github.io/TinyDictation/uk/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Завантажити для Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/uk/">⁦kamikazi951.github.io/TinyDictation/uk/⁩</a><br>
 Безкоштовно, з відкритим кодом. ⁦2.8 MB⁩, без облікового запису.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 мови
 
-Виберіть свою, або нехай «Авто» визначить її серед тих, що у вас є. Кожна група мов — це одне завантаження на 30–40 MB, а далі все працює без інтернету.
+Виберіть свою, або нехай «Авто» визначить її серед тих, що у вас є. Кожна група мов — це одне завантаження на 30–⁦40 MB⁩, а далі все працює без інтернету.
 
 ## Ваш голос залишається з вами
 
@@ -41,7 +41,7 @@
 - Утримуйте сполучення, говоріть, відпустіть: текст надруковано
 - Натисніть один раз, говоріть, натисніть знову: те саме, але руки вільні
 - Натисніть на текст, поки він з’являється: він зупиниться, і його можна буде змінити
-- Esc: нічого не друкується
+- ⁦Esc / Ctrl+Shift+Backspace⁩: нічого не друкується
 
 ## Три кроки
 

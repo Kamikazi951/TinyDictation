@@ -93,7 +93,7 @@ struct App { window: HWND, engine: Engine, wav: Option<PathBuf>, overlay: Option
     pressed: Option<Part>, /// The first half of a character that comes in two.
     half: Option<u16>, ear: Ear, tock: Instant, eating: bool, target: HWND, scene: Scene, last: String, used: Instant, smooth: bool, settings: Settings, /// The language to use as soon as it has come.
     wish: Option<String>, panel: Option<Panel>, /// Why the shortcut does not work, if so.
-    trouble: Option<String>, beat: u32, /// The button of a deck is down; when we last heard so.
+    trouble: Option<&'static str>, beat: u32, /// The button of a deck is down; when we last heard so.
     deck: Option<Instant> }
 
 impl App {
@@ -489,7 +489,7 @@ impl App {
         let Some(p) = &mut self.panel else { return };
         let window = p.window;
         if p.minimised() { unsafe { let _ = KillTimer(Some(window), PANEL_TICK); } return; } // coming back draws it again
-        match p.show(&self.settings, settings::starts_with_windows(), self.trouble.as_deref(), self.smooth) {
+        match p.show(&self.settings, settings::starts_with_windows(), self.trouble, self.smooth) {
             Ok(true) => unsafe { SetTimer(Some(window), PANEL_TICK, if p.calm() { FRAME * 3 } else { FRAME }, None); },
             Ok(false) => unsafe { let _ = KillTimer(Some(window), PANEL_TICK); },
             Err(_) => self.panel = None,
@@ -508,7 +508,7 @@ impl App {
     fn keep_key(&mut self) {
         if !self.choosing() { return; }
         if let Some(p) = &mut self.panel { p.choosing = None; }
-        if !self.bind() { self.trouble = Some(t("shortcut_taken").into()); }
+        if !self.bind() { self.trouble = Some("shortcut_taken"); }
         self.show_panel();
     }
     /// A refused choice is forgotten; a shortcut that does not work is not.
@@ -516,10 +516,10 @@ impl App {
         self.keep_key();
         self.panel = None;
         self.unbind();
-        self.trouble = (!self.bind()).then(|| t("shortcut_taken").into());
+        self.trouble = (!self.bind()).then(|| "shortcut_taken");
     }
     fn new_key(&mut self, mods: u32, key: u32) {
-        if let Some(why) = settings::refused(mods, key) { self.keep_key(); self.trouble.get_or_insert(why.into()); return self.show_panel(); }
+        if let Some(why) = settings::refused(mods, key) { self.keep_key(); self.trouble.get_or_insert(why); return self.show_panel(); }
         let old = (self.settings.mods, self.settings.key);
         (self.settings.mods, self.settings.key) = (mods, key);
         if self.bind() {
@@ -529,7 +529,7 @@ impl App {
         }
         (self.settings.mods, self.settings.key) = old;
         self.keep_key();
-        self.trouble.get_or_insert(t("shortcut_taken").into());
+        self.trouble.get_or_insert("shortcut_taken");
         self.show_panel();
     }
     fn save(&mut self) {
@@ -816,7 +816,7 @@ fn main() -> windows::core::Result<()> {
         let _ = WTSRegisterSessionNotification(window, NOTIFY_FOR_THIS_SESSION);
         with(|a| if !a.bind() {
             let why = fill("keys_taken", &[("keys", &a.settings.keys().join("+"))]);
-            a.trouble = Some(t("shortcut_taken").into());
+            a.trouble = Some("shortcut_taken");
             say(window, &why);
         });
         if !hidden { with(App::open_panel); }

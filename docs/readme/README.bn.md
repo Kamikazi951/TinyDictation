@@ -5,7 +5,7 @@
 <p align="center"><b>মুখে বলুন। লেখা হয়ে যাবে।</b><br>
 একটি কী চেপে ধরুন, বলুন, ছেড়ে দিন। Windows-এর যেকোনো প্রোগ্রামে, যেখানে আপনার কার্সর, সেখানেই আপনার কথা লেখা হয়ে যায়।</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows-এর জন্য ডাউনলোড করুন</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/bn/">kamikazi951.github.io/TinyDictation/bn/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows-এর জন্য ডাউনলোড করুন</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/bn/">⁦kamikazi951.github.io/TinyDictation/bn/⁩</a><br>
 বিনামূল্যের ও ওপেন সোর্স। ⁦2.8 MB⁩, অ্যাকাউন্ট লাগে না।</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73টি ভাষা
 
-আপনার ভাষা বেছে নিন, অথবা আপনার যে ভাষাগুলো আছে তার মধ্য থেকে “নিজে থেকে” বিকল্পটিকে চিনে নিতে দিন। প্রতিটি ভাষাগোষ্ঠী 30 থেকে 40 MB-র একটি ডাউনলোড, তারপর সেটি ইন্টারনেট ছাড়াই কাজ করে।
+আপনার ভাষা বেছে নিন, অথবা আপনার যে ভাষাগুলো আছে তার মধ্য থেকে “নিজে থেকে” বিকল্পটিকে চিনে নিতে দিন। প্রতিটি ভাষাগোষ্ঠী 30 থেকে ⁦40 MB⁩-র একটি ডাউনলোড, তারপর সেটি ইন্টারনেট ছাড়াই কাজ করে।
 
 ## আপনার কণ্ঠ আপনার কাছেই থাকে
 
@@ -41,7 +41,7 @@
 - শর্টকাট চেপে ধরুন, বলুন, ছেড়ে দিন: লেখা হয়ে যায়
 - একবার চাপুন, বলুন, আবার চাপুন: একই কাজ, হাত থাকে খালি
 - লাইভ লেখায় ক্লিক করুন: থেমে যায়, আর আপনি তা বদলাতে পারেন
-- Esc: কিছুই লেখা হয় না
+- ⁦Esc / Ctrl+Shift+Backspace⁩: কিছুই লেখা হয় না
 
 ## তিনটি ধাপ
 

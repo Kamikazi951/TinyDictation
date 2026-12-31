@@ -5,7 +5,7 @@
 <p align="center"><b>Kimondja. És már ott is van.</b><br>
 Tartson nyomva egy billentyűt, beszéljen, engedje el. A szavai ott jelennek meg, ahol a kurzor áll, bármelyik Windows-programban.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Letöltés Windowsra</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/hu/">kamikazi951.github.io/TinyDictation/hu/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Letöltés Windowsra</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/hu/">⁦kamikazi951.github.io/TinyDictation/hu/⁩</a><br>
 Ingyenes és nyílt forráskódú. ⁦2.8 MB⁩, fiók nélkül.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@ A szöveg egy kis sáv fölött gyarapodik. Kattintson rá, ha meg szeretne áll
 
 ## 73 nyelv
 
-Válassza ki a sajátját, vagy bízza az „Automata” beállításra, hogy a meglévők közül felismerje. Minden nyelvcsoport egyetlen, 30–40 MB-os letöltés, és utána internet nélkül működik.
+Válassza ki a sajátját, vagy bízza az „Automata” beállításra, hogy a meglévők közül felismerje. Minden nyelvcsoport egyetlen, 30–⁦40 MB⁩-os letöltés, és utána internet nélkül működik.
 
 ## A hangja Önnél marad
 
@@ -41,7 +41,7 @@ Sötét és világos téma, saját billentyűparancs, gomb a Stream Deckhez és 
 - Tartsa nyomva a billentyűparancsot, beszéljen, engedje el: a szöveg be van gépelve
 - Nyomja meg egyszer, beszéljen, nyomja meg újra: ugyanaz, de szabad marad a keze
 - Kattintson az élő szövegre: megáll, és módosíthatja
-- Esc: semmit nem gépel be
+- ⁦Esc / Ctrl+Shift+Backspace⁩: semmit nem gépel be
 
 ## Három lépés
 

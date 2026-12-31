@@ -1,5 +1,5 @@
 //! The program's own texts in the user's language. They are written in `words/*.txt`; build.rs puts them into `ALL`.
-use dictation_core::langs::Lang;
+use dictation_core::langs::{self, Lang};
 use std::{collections::HashMap, sync::RwLock};
 use windows::Win32::Globalization::{GetUserDefaultUILanguage, LCIDToLocaleName};
 
@@ -31,6 +31,13 @@ pub fn rtl() -> bool { with(|c, _, _| runs_left(c)) }
 fn runs_left(code: &str) -> bool { matches!(code, "ar" | "fa" | "ur" | "he" | "ckb") }
 /// The code and the own name of every language there are texts for.
 pub fn all() -> impl Iterator<Item = (&'static str, &'static str)> { ALL.iter().map(|w| (w.0, w.1.lines().next().and_then(|l| l.strip_prefix("name=")).unwrap_or(w.0))) }
+/// The English name of a language there are texts for, to search by.
+pub fn english_name(code: &str) -> &'static str {
+    let spoken = match code { "no" => "no-Bokmål", "nn" => "no-Nynorsk", "ku" => "ku-Kurmanji", "ckb" => "ku-Sorani", "uz" => "uz-Latn", "sr-Latn" => "sr_latn", c => c };
+    langs::find(spoken).map_or("", |l| l.name)
+}
+/// A name in any script, kept apart from the text around it, or the numbers behind an Arabic name would jump before it.
+pub fn apart(name: &str) -> String { format!("\u{2068}{name}\u{2069}") }
 /// A spoken language as the user should read it: in English, or else as the language calls itself.
 pub fn name_of(l: &Lang) -> &'static str { if english() { l.name } else { l.own } }
 pub fn language_of(l: &Lang) -> &'static str { if english() { l.language() } else { l.own_language() } }
@@ -67,6 +74,7 @@ mod tests {
         let english = read("en");
         assert!(ALL.len() > 60 && english.len() > 70);
         for (code, _) in ALL {
+            assert!(!english_name(code).is_empty(), "{code}");
             let own = read(code);
             for (key, text) in &english { let Some(o) = own.get(key) else { panic!("{code} lacks {key}") }; assert!(!o.trim().is_empty() && places(o) == places(text), "{code} {key}: {o}"); }
             assert_eq!(own.len(), english.len(), "{code}");

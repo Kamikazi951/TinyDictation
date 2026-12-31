@@ -5,7 +5,7 @@
 <p align="center"><b>बस बोलिए। लिखा जाएगा।</b><br>
 कुंजी दबाए रखें, बोलें, छोड़ दें। Windows के किसी भी प्रोग्राम में, जहाँ आपका कर्सर है, वहीं आपके शब्द आ जाते हैं।</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows के लिए डाउनलोड करें</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/hi/">kamikazi951.github.io/TinyDictation/hi/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows के लिए डाउनलोड करें</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/hi/">⁦kamikazi951.github.io/TinyDictation/hi/⁩</a><br>
 मुफ़्त और ओपन सोर्स। ⁦2.8 MB⁩, कोई खाता नहीं।</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 भाषाएँ
 
-अपनी भाषा चुनें, या “स्वतः” को आपकी डाउनलोड की हुई भाषाओं में से पहचानने दें। भाषाओं का हर समूह 30 से 40 MB का एक डाउनलोड है, और उसके बाद वह इंटरनेट के बिना काम करता है।
+अपनी भाषा चुनें, या “स्वतः” को आपकी डाउनलोड की हुई भाषाओं में से पहचानने दें। भाषाओं का हर समूह 30 से ⁦40 MB⁩ का एक डाउनलोड है, और उसके बाद वह इंटरनेट के बिना काम करता है।
 
 ## आपकी आवाज़ आपके पास रहती है
 
@@ -41,7 +41,7 @@
 - शॉर्टकट दबाए रखें, बोलें, छोड़ दें: टेक्स्ट लिखा जाता है
 - एक बार दबाएँ, बोलें, फिर दबाएँ: वही काम, और हाथ खाली
 - लाइव टेक्स्ट पर क्लिक करें: वह रुक जाता है और आप उसे बदल सकते हैं
-- Esc: कुछ नहीं लिखा जाता
+- ⁦Esc / Ctrl+Shift+Backspace⁩: कुछ नहीं लिखा जाता
 
 ## तीन कदम
 

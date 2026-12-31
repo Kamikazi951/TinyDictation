@@ -5,7 +5,7 @@
 <p align="center"><b>Πείτε το. Γράφτηκε.</b><br>
 Κρατήστε ένα πλήκτρο, μιλήστε, αφήστε το. Τα λόγια σας εμφανίζονται εκεί που είναι ο δρομέας, σε κάθε πρόγραμμα των Windows.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Λήψη για Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/el/">kamikazi951.github.io/TinyDictation/el/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Λήψη για Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/el/">⁦kamikazi951.github.io/TinyDictation/el/⁩</a><br>
 Δωρεάν και ανοιχτού κώδικα. ⁦2.8 MB⁩, χωρίς λογαριασμό.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 γλώσσες
 
-Διαλέξτε τη δική σας ή αφήστε την επιλογή «Αυτόματα» να τη βρει ανάμεσα σε όσες έχετε. Κάθε ομάδα γλωσσών είναι μία λήψη 30 έως 40 MB, και μετά λειτουργεί χωρίς ίντερνετ.
+Διαλέξτε τη δική σας ή αφήστε την επιλογή «Αυτόματα» να τη βρει ανάμεσα σε όσες έχετε. Κάθε ομάδα γλωσσών είναι μία λήψη 30 έως ⁦40 MB⁩, και μετά λειτουργεί χωρίς ίντερνετ.
 
 ## Η φωνή σας μένει σε εσάς
 
@@ -41,7 +41,7 @@
 - Κρατήστε τη συντόμευση, μιλήστε, αφήστε την: το κείμενο γράφεται
 - Πατήστε την μία φορά, μιλήστε, πατήστε ξανά: το ίδιο, με ελεύθερα χέρια
 - Κάντε κλικ στο ζωντανό κείμενο: σταματά και μπορείτε να το αλλάξετε
-- Esc: δεν γράφεται τίποτα
+- ⁦Esc / Ctrl+Shift+Backspace⁩: δεν γράφεται τίποτα
 
 ## Τρία βήματα
 

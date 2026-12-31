@@ -5,7 +5,7 @@
 <p align="center"><b>بولیں۔ لکھ دیا جائے گا۔</b><br>
 ایک کلید دبائے رکھیں، بولیں، چھوڑ دیں۔ آپ کے الفاظ Windows کے کسی بھی پروگرام میں وہیں آ جاتے ہیں جہاں آپ کا کرسر ہو۔</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows کے لیے ڈاؤن لوڈ کریں</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ur/">kamikazi951.github.io/TinyDictation/ur/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows کے لیے ڈاؤن لوڈ کریں</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ur/">⁦kamikazi951.github.io/TinyDictation/ur/⁩</a><br>
 مفت اور اوپن سورس۔ ⁦2.8 MB⁩، کوئی اکاؤنٹ نہیں۔</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 زبانیں
 
-اپنی زبان چنیں، یا ”خودکار“ کو آپ کے پاس موجود زبانوں میں سے خود پہچاننے دیں۔ زبانوں کا ہر گروپ 30 سے 40 MB کا ایک ڈاؤن لوڈ ہے، پھر وہ انٹرنیٹ کے بغیر کام کرتا ہے۔
+اپنی زبان چنیں، یا ”خودکار“ کو آپ کے پاس موجود زبانوں میں سے خود پہچاننے دیں۔ زبانوں کا ہر گروپ 30 سے ⁦40 MB⁩ کا ایک ڈاؤن لوڈ ہے، پھر وہ انٹرنیٹ کے بغیر کام کرتا ہے۔
 
 ## آپ کی آواز آپ کے پاس رہتی ہے
 
@@ -41,7 +41,7 @@
 - شارٹ کٹ دبائے رکھیں، بولیں، چھوڑ دیں: متن لکھ دیا جاتا ہے
 - ایک بار دبائیں، بولیں، پھر دبائیں: وہی کام، ہاتھ آزاد
 - لائیو متن پر کلک کریں: یہ رک جاتا ہے اور آپ اسے بدل سکتے ہیں
-- Esc: کچھ نہیں لکھا جاتا
+- ⁦Esc / Ctrl+Shift+Backspace⁩: کچھ نہیں لکھا جاتا
 
 ## تین مرحلے
 

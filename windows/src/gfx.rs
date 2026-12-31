@@ -1,5 +1,6 @@
 //! Drawing for both windows: a see-through surface with shapes and text, drawn by the processor.
 use windows::{Win32::{Foundation::{HMODULE, HWND}, Graphics::{Direct2D::{Common::{D2D_RECT_F, D2D1_ALPHA_MODE_PREMULTIPLIED, D2D1_COLOR_F, D2D1_PIXEL_FORMAT}, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1_BITMAP_OPTIONS_CANNOT_DRAW, D2D1_BITMAP_OPTIONS_TARGET, D2D1_BITMAP_PROPERTIES1, D2D1_CAP_STYLE_ROUND, D2D1_DEVICE_CONTEXT_OPTIONS_NONE, D2D1_DRAW_TEXT_OPTIONS_ENABLE_COLOR_FONT, D2D1_ROUNDED_RECT, D2D1_STROKE_STYLE_PROPERTIES, D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE, D2D1CreateDevice, ID2D1DeviceContext, ID2D1SolidColorBrush, ID2D1StrokeStyle}, Direct3D::D3D_DRIVER_TYPE_WARP, Direct3D11::{D3D11_CREATE_DEVICE_BGRA_SUPPORT, D3D11_SDK_VERSION, D3D11CreateDevice}, DirectComposition::{DCompositionCreateDevice, IDCompositionDevice, IDCompositionTarget}, DirectWrite::*, Dxgi::{Common::{DXGI_ALPHA_MODE_PREMULTIPLIED, DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_SAMPLE_DESC}, DXGI_PRESENT, DXGI_SWAP_CHAIN_DESC1, DXGI_SWAP_CHAIN_FLAG, DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL, DXGI_USAGE_RENDER_TARGET_OUTPUT, IDXGIAdapter, IDXGIDevice, IDXGIFactory2, IDXGISurface, IDXGISwapChain1}}}, core::{Interface, PCWSTR, Result, w}};
+use crate::overlay::right_to_left;
 use std::cell::Cell;
 use windows_numerics::{Matrix3x2, Vector2};
 
@@ -207,7 +208,8 @@ impl Canvas {
     }
     /// One line in its own direction, smaller or cut short where it is wider than `most`.
     pub fn fit(&self, s: &str, size: f32, weight: i32, most: f32) -> Result<Text> {
-        let rtl = crate::overlay::right_to_left(s);
+        // A Persian sentence may begin with "Windows".
+        let rtl = right_to_left(s) || crate::words::rtl() && s.split(' ').any(right_to_left);
         let mut t = self.text(s, size, weight, 10_000.0, rtl)?;
         if t.w <= most { return Ok(t); }
         let size = size * (most / t.w).max(0.82);

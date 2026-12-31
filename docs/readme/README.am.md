@@ -5,7 +5,7 @@
 <p align="center"><b>ይናገሩት። ይጻፋል።</b><br>
 ቁልፍ ተጭነው ይዘው ይናገሩ፣ ከዚያ ይልቀቁ። ቃላትዎ በማንኛውም የWindows ፕሮግራም ውስጥ ጠቋሚዎ ባለበት ቦታ ይታያሉ።</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>ለWindows ያውርዱ</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/am/">kamikazi951.github.io/TinyDictation/am/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>ለWindows ያውርዱ</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/am/">⁦kamikazi951.github.io/TinyDictation/am/⁩</a><br>
 ነፃ እና ክፍት ምንጭ። ⁦2.8 MB⁩፣ መለያ አያስፈልግም።</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 ቋንቋዎች
 
-ቋንቋዎን ይምረጡ፣ ወይም ካሉዎት ቋንቋዎች መካከል የትኛው እንደሆነ “ራስ-ሰር” እንዲለይ ያድርጉ። እያንዳንዱ የቋንቋዎች ቡድን ከ30 እስከ 40 MB የሆነ አንድ ማውረድ ነው፣ ከዚያ በኋላ ያለ በይነመረብ ይሠራል።
+ቋንቋዎን ይምረጡ፣ ወይም ካሉዎት ቋንቋዎች መካከል የትኛው እንደሆነ “ራስ-ሰር” እንዲለይ ያድርጉ። እያንዳንዱ የቋንቋዎች ቡድን ከ30 እስከ ⁦40 MB⁩ የሆነ አንድ ማውረድ ነው፣ ከዚያ በኋላ ያለ በይነመረብ ይሠራል።
 
 ## ድምፅዎ ከእርስዎ ጋር ይቆያል
 
@@ -41,7 +41,7 @@
 - አቋራጩን ይዘው ይናገሩ፣ ይልቀቁ፦ ጽሑፉ ይጻፋል
 - አንዴ ይጫኑት፣ ይናገሩ፣ እንደገና ይጫኑ፦ ውጤቱ ተመሳሳይ ነው፣ እጆችዎም ነፃ ናቸው
 - የቀጥታ ጽሑፉን ጠቅ ያድርጉ፦ ይቆማል፣ ሊቀይሩትም ይችላሉ
-- Esc፦ ምንም አይጻፍም
+- ⁦Esc / Ctrl+Shift+Backspace⁩፦ ምንም አይጻፍም
 
 ## ሦስት ደረጃዎች
 

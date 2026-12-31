@@ -6,7 +6,7 @@ const page = (code) => new URL(code === 'en' ? './' : code + '/', home).href;
 pick.addEventListener('change', () => { saved.set(pick.value); location.href = page(pick.value); });
 
 // The first page is English; who reads something else goes there once.
-if (document.documentElement.lang === 'en') {
+if (document.documentElement.lang === 'en' && !document.referrer.startsWith(home.href)) {
   const all = [...pick.options].map((o) => o.value);
   const like = (l) => {
     const [first, ...rest] = l.split('-');
@@ -25,7 +25,7 @@ const [stage, live, typed, keys] = ['stage', 'live', 'typed', 'keys'].map((id) =
 const bars = [...document.querySelectorAll('#pill i')];
 const text = typed.textContent;
 // Chinese, Japanese and Thai have no spaces between words.
-const words = text.includes(' ') && !/^(th|lo|km|my)/.test(document.documentElement.lang) || !window.Intl?.Segmenter
+const words = text.includes(' ') && !/^(th|lo|km|my|ja|zh)/.test(document.documentElement.lang) || !window.Intl?.Segmenter
   ? text.match(/\S+\s*/g) : [...new Intl.Segmenter(document.documentElement.lang, { granularity: 'word' }).segment(text)].map((s) => s.segment);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let said = 0, turn = 0, timers = [];
@@ -60,15 +60,31 @@ function end() {
   after(520, () => stage.classList.remove('ends'));
 }
 
-let theirs = false;
-const hold = () => { theirs = true; if (!stage.classList.contains('on')) begin(); };
-keys.addEventListener('pointerdown', (e) => { keys.setPointerCapture(e.pointerId); hold(); });
-for (const e of ['pointerup', 'pointercancel', 'blur']) keys.addEventListener(e, end);
+// As in the program: hold and let go, or tap once to start and once to end.
+let theirs = false, held = 0, running = false;
+function press() {
+  theirs = true;
+  if (running) return finish();
+  begin(); running = true; held = performance.now();
+}
+function release() {
+  if (!held) return;
+  const tapped = performance.now() - held < 300;
+  held = 0;
+  if (tapped) alone(); else finish();
+}
+function finish() { held = 0; running = false; end(); }
+/** Ends by itself after the last word. */
+function alone() { if (said < words.length) return after(200, alone); after(900, finish); }
+keys.addEventListener('pointerdown', (e) => { if (e.button) return; keys.setPointerCapture(e.pointerId); press(); });
+for (const e of ['pointerup', 'pointercancel']) keys.addEventListener(e, release);
+// Enter, a screen reader or a voice command press it without a pointer.
+keys.addEventListener('click', (e) => { if (!e.detail) { press(); if (running) { held = 0; alone(); } } });
 keys.addEventListener('contextmenu', (e) => e.preventDefault());
 // The real shortcut works on the page too, and so does Space on the button.
-addEventListener('keydown', (e) => { if (e.code === 'Space' && (e.ctrlKey && e.shiftKey || e.target === keys)) { e.preventDefault(); if (!e.repeat) hold(); } });
-addEventListener('keyup', (e) => { if (['Space', 'ControlLeft', 'ControlRight', 'ShiftLeft', 'ShiftRight'].includes(e.code)) end(); });
-addEventListener('blur', end);
+addEventListener('keydown', (e) => { if (e.code === 'Space' && (e.ctrlKey && e.shiftKey || e.target === keys)) { e.preventDefault(); if (!e.repeat) press(); } });
+addEventListener('keyup', (e) => { if (e.code === 'Space' && e.target === keys) e.preventDefault(); if (/^(Space|Control|Shift)/.test(e.code)) release(); });
+addEventListener('blur', () => { if (held) finish(); });
 
 // By itself it plays twice, when it can be seen, and then rests with the text typed.
 if (!calm) {

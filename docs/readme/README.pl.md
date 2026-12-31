@@ -5,7 +5,7 @@
 <p align="center"><b>Powiedz to. I już napisane.</b><br>
 Przytrzymaj klawisz, mów, puść. Słowa pojawią się tam, gdzie jest kursor, w dowolnym programie Windows.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Pobierz dla Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/pl/">kamikazi951.github.io/TinyDictation/pl/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Pobierz dla Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/pl/">⁦kamikazi951.github.io/TinyDictation/pl/⁩</a><br>
 Bezpłatny, z otwartym kodem. ⁦2.8 MB⁩, bez konta.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@ Tekst rośnie nad małym paskiem. Kliknij go, aby przerwać i zmienić słowo, a
 
 ## 73 języki
 
-Wybierz swój albo pozwól, by „Auto” rozpoznało go wśród tych, które masz. Każda grupa języków to jedno pobranie od 30 do 40 MB, a potem wszystko działa bez internetu.
+Wybierz swój albo pozwól, by „Auto” rozpoznało go wśród tych, które masz. Każda grupa języków to jedno pobranie od 30 do ⁦40 MB⁩, a potem wszystko działa bez internetu.
 
 ## Twój głos zostaje u Ciebie
 
@@ -41,7 +41,7 @@ Ciemny i jasny motyw, własny skrót klawiszowy, przycisk do Stream Deck i OpenD
 - Przytrzymaj skrót, mów, puść: tekst jest wpisany
 - Naciśnij raz, mów, naciśnij znowu: to samo, ale z wolnymi rękami
 - Kliknij pojawiający się tekst: zatrzyma się i będzie można go zmienić
-- Esc: nic nie zostanie wpisane
+- ⁦Esc / Ctrl+Shift+Backspace⁩: nic nie zostanie wpisane
 
 ## Trzy kroki
 

@@ -5,7 +5,7 @@
 <p align="center"><b>Deyin. Yazılır.</b><br>
 Düyməni basıb saxlayın, danışın, buraxın. Sözləriniz istənilən Windows proqramında kursorun olduğu yerdə görünür.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows üçün endir</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/az/">kamikazi951.github.io/TinyDictation/az/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows üçün endir</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/az/">⁦kamikazi951.github.io/TinyDictation/az/⁩</a><br>
 Pulsuz və açıq mənbəli. ⁦2.8 MB⁩, hesab lazım deyil.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@ Mətn kiçik bir zolağın üstündə böyüyür. Dayanıb bir sözü dəyişmə
 
 ## 73 dil
 
-Öz dilinizi seçin, ya da qoyun “Avtomatik” onu sizdə olan dillər arasından tapsın. Hər dil qrupu 30-40 MB həcmində bir endirmədir, sonra internetsiz işləyir.
+Öz dilinizi seçin, ya da qoyun “Avtomatik” onu sizdə olan dillər arasından tapsın. Hər dil qrupu 30-⁦40 MB⁩ həcmində bir endirmədir, sonra internetsiz işləyir.
 
 ## Səsiniz sizdə qalır
 
@@ -41,7 +41,7 @@ Tünd və açıq mövzu, öz qısayolunuz, Stream Deck və OpenDeck üçün düy
 - Qısayolu basıb saxlayın, danışın, buraxın: mətn yazılır
 - Bir dəfə basın, danışın, yenə basın: eyni nəticə, əlləriniz sərbəst
 - Canlı mətni klikləyin: dayanır və onu dəyişə bilərsiniz
-- Esc: heç nə yazılmır
+- ⁦Esc / Ctrl+Shift+Backspace⁩: heç nə yazılmır
 
 ## Üç addım
 

@@ -5,7 +5,7 @@
 <p align="center"><b>Хэлэхэд л бичигдэнэ.</b><br>
 Товчийг дарсаар ярьж, дараа нь суллана уу. Таны үгс Windows-ын аль ч програмд курсор байгаа газар гарч ирнэ.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows-д зориулж татах</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/mn/">kamikazi951.github.io/TinyDictation/mn/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows-д зориулж татах</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/mn/">⁦kamikazi951.github.io/TinyDictation/mn/⁩</a><br>
 Үнэгүй, нээлттэй эхтэй. ⁦2.8 MB⁩, бүртгэл хэрэггүй.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 хэл
 
-Хэлээ сонгоно уу, эсвэл татсан хэлнүүдээс тань «Авто» өөрөө олно. Хэлний бүлэг бүрийг нэг удаа, 30-аас 40 MB татаад, дараа нь интернэтгүй ажиллана.
+Хэлээ сонгоно уу, эсвэл татсан хэлнүүдээс тань «Авто» өөрөө олно. Хэлний бүлэг бүрийг нэг удаа, 30-аас ⁦40 MB⁩ татаад, дараа нь интернэтгүй ажиллана.
 
 ## Таны яриа танд үлдэнэ
 
@@ -41,7 +41,7 @@
 - Товчлолыг дарсаар ярьж, суллана уу: бичвэр бичигдэнэ
 - Нэг дараад ярьж, дахин дарна уу: адилхан, харин гар тань чөлөөтэй
 - Шууд бичвэр дээр товшино уу: зогсох бөгөөд та засаж болно
-- Esc: юу ч бичигдэхгүй
+- ⁦Esc / Ctrl+Shift+Backspace⁩: юу ч бичигдэхгүй
 
 ## Гурван алхам
 

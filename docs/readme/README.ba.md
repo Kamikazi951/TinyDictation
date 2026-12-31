@@ -5,7 +5,7 @@
 <p align="center"><b>Әйтегеҙ – үҙе яҙыла.</b><br>
 Төймәгә баҫып тороп һөйләгеҙ ҙә ысҡындырығыҙ. Һүҙҙәрегеҙ теләһә ниндәй Windows программаһында курсор торған урында барлыҡҡа килә.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows өсөн йөкләп алыу</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ba/">kamikazi951.github.io/TinyDictation/ba/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows өсөн йөкләп алыу</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ba/">⁦kamikazi951.github.io/TinyDictation/ba/⁩</a><br>
 Бушлай һәм асыҡ кодлы. ⁦2.8 MB⁩, аккаунт кәрәкмәй.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 тел
 
-Үҙ телегеҙҙе һайлағыҙ йәки йөкләнгән телдәрҙең ҡайһыһы икәнен «Авто» үҙе билдәләһен. Телдәрҙең һәр төркөмө 30–40 MB булып бер тапҡыр йөкләнә, аҙаҡ интернетһыҙ эшләй.
+Үҙ телегеҙҙе һайлағыҙ йәки йөкләнгән телдәрҙең ҡайһыһы икәнен «Авто» үҙе билдәләһен. Телдәрҙең һәр төркөмө 30–⁦40 MB⁩ булып бер тапҡыр йөкләнә, аҙаҡ интернетһыҙ эшләй.
 
 ## Тауышығыҙ үҙегеҙҙә ҡала
 
@@ -41,7 +41,7 @@
 - Тиҙ төймәләргә баҫып тороп һөйләгеҙ ҙә ысҡындырығыҙ: текст яҙыла
 - Бер баҫығыҙ, һөйләгеҙ, тағы баҫығыҙ: һөҙөмтә шул уҡ, ә ҡулдарығыҙ буш
 - Йәнле текстҡа баҫығыҙ: ул туҡтай, һәм уны үҙгәртә алаһығыҙ
-- Esc: бер нәмә лә яҙылмай
+- ⁦Esc / Ctrl+Shift+Backspace⁩: бер нәмә лә яҙылмай
 
 ## Өс аҙым
 

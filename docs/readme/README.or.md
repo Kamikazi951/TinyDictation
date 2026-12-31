@@ -5,7 +5,7 @@
 <p align="center"><b>କେବଳ କୁହନ୍ତୁ। ଲେଖା ହୋଇଯିବ।</b><br>
 ଗୋଟିଏ କୀ ଦବାଇ ଧରନ୍ତୁ, କୁହନ୍ତୁ, ଛାଡ଼ି ଦିଅନ୍ତୁ। Windows ର ଯେକୌଣସି ପ୍ରୋଗ୍ରାମରେ, ଯେଉଁଠି ଆପଣଙ୍କ କର୍ସର ଅଛି, ସେଇଠି ଆପଣଙ୍କ କଥା ଲେଖା ହୋଇଯାଏ।</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows ପାଇଁ ଡାଉନଲୋଡ୍ କରନ୍ତୁ</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/or/">kamikazi951.github.io/TinyDictation/or/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows ପାଇଁ ଡାଉନଲୋଡ୍ କରନ୍ତୁ</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/or/">⁦kamikazi951.github.io/TinyDictation/or/⁩</a><br>
 ମାଗଣା ଓ ଓପନ୍ ସୋର୍ସ। ⁦2.8 MB⁩, ଖାତା ଦରକାର ନାହିଁ।</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73ଟି ଭାଷା
 
-ଆପଣଙ୍କ ଭାଷା ବାଛନ୍ତୁ, କିମ୍ବା ଆପଣଙ୍କ ପାଖରେ ଥିବା ଭାଷାଗୁଡ଼ିକ ମଧ୍ୟରୁ “ସ୍ୱତଃ” କୁ ଚିହ୍ନିବାକୁ ଦିଅନ୍ତୁ। ଭାଷାର ପ୍ରତ୍ୟେକ ସମୂହ 30 ରୁ 40 MB ର ଗୋଟିଏ ଡାଉନଲୋଡ୍, ତା’ପରେ ଏହା ଇଣ୍ଟରନେଟ୍ ବିନା କାମ କରେ।
+ଆପଣଙ୍କ ଭାଷା ବାଛନ୍ତୁ, କିମ୍ବା ଆପଣଙ୍କ ପାଖରେ ଥିବା ଭାଷାଗୁଡ଼ିକ ମଧ୍ୟରୁ “ସ୍ୱତଃ” କୁ ଚିହ୍ନିବାକୁ ଦିଅନ୍ତୁ। ଭାଷାର ପ୍ରତ୍ୟେକ ସମୂହ 30 ରୁ ⁦40 MB⁩ ର ଗୋଟିଏ ଡାଉନଲୋଡ୍, ତା’ପରେ ଏହା ଇଣ୍ଟରନେଟ୍ ବିନା କାମ କରେ।
 
 ## ଆପଣଙ୍କ ସ୍ୱର ଆପଣଙ୍କ ପାଖରେ ରହେ
 
@@ -41,7 +41,7 @@
 - ସର୍ଟକଟ୍ ଦବାଇ ଧରନ୍ତୁ, କୁହନ୍ତୁ, ଛାଡ଼ନ୍ତୁ: ଲେଖା ହୋଇଯାଏ
 - ଥରେ ଦବାନ୍ତୁ, କୁହନ୍ତୁ, ପୁଣି ଦବାନ୍ତୁ: ସେଇ କାମ, ହାତ ଖାଲି ରହେ
 - ଲାଇଭ୍ ଲେଖାରେ କ୍ଲିକ୍ କରନ୍ତୁ: ଏହା ଅଟକିଯାଏ, ଏବଂ ଆପଣ ବଦଳାଇପାରିବେ
-- Esc: କିଛି ଲେଖାଯାଏ ନାହିଁ
+- ⁦Esc / Ctrl+Shift+Backspace⁩: କିଛି ଲେଖାଯାଏ ନାହିଁ
 
 ## ତିନୋଟି ପଦକ୍ଷେପ
 

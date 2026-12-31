@@ -5,7 +5,7 @@
 <p align="center"><b>אמרתם. הוקלד.</b><br>
 החזיקו מקש, דברו, שחררו. המילים מופיעות במקום שבו נמצא הסמן, בכל תוכנה של Windows.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>הורדה ל-Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/he/">kamikazi951.github.io/TinyDictation/he/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>הורדה ל-Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/he/">⁦kamikazi951.github.io/TinyDictation/he/⁩</a><br>
 חינם ובקוד פתוח. ⁦2.8 MB⁩, בלי חשבון.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 שפות
 
-בחרו את השפה שלכם, או תנו ל"אוטומטי" לזהות אותה מבין השפות שיש לכם. כל קבוצת שפות היא הורדה אחת של 30 עד 40 MB, ואחריה היא עובדת בלי אינטרנט.
+בחרו את השפה שלכם, או תנו ל"אוטומטי" לזהות אותה מבין השפות שיש לכם. כל קבוצת שפות היא הורדה אחת של 30 עד ⁦40 MB⁩, ואחריה היא עובדת בלי אינטרנט.
 
 ## הקול שלכם נשאר אצלכם
 
@@ -41,7 +41,7 @@
 - החזיקו את הקיצור, דברו, שחררו: הטקסט מוקלד
 - הקישו פעם אחת, דברו, הקישו שוב: אותו דבר, בידיים חופשיות
 - לחצו על הטקסט החי: הוא נעצר, ואפשר לשנות אותו
-- Esc: שום דבר לא מוקלד
+- ⁦Esc / Ctrl+Shift+Backspace⁩: שום דבר לא מוקלד
 
 ## שלושה צעדים
 

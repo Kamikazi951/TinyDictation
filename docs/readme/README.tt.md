@@ -5,7 +5,7 @@
 <p align="center"><b>Әйтегез – үзе языла.</b><br>
 Төймәгә басып торып сөйләгез дә ычкындырыгыз. Сүзләрегез теләсә нинди Windows программасында курсор торган урында барлыкка килә.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows өчен йөкләп алу</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/tt/">kamikazi951.github.io/TinyDictation/tt/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows өчен йөкләп алу</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/tt/">⁦kamikazi951.github.io/TinyDictation/tt/⁩</a><br>
 Бушлай һәм ачык кодлы. ⁦2.8 MB⁩, аккаунт кирәкми.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 тел
 
-Үз телегезне сайлагыз яки йөкләнгән телләрнең кайсысы икәнен «Авто» үзе билгеләсен. Телләрнең һәр төркеме 30–40 MB булып бер тапкыр йөкләнә, аннары интернетсыз эшли.
+Үз телегезне сайлагыз яки йөкләнгән телләрнең кайсысы икәнен «Авто» үзе билгеләсен. Телләрнең һәр төркеме 30–⁦40 MB⁩ булып бер тапкыр йөкләнә, аннары интернетсыз эшли.
 
 ## Тавышыгыз үзегездә кала
 
@@ -41,7 +41,7 @@
 - Тиз төймәләргә басып торып сөйләгез дә ычкындырыгыз: текст языла
 - Бер басыгыз, сөйләгез, тагын басыгыз: нәтиҗә шул ук, ә кулларыгыз буш
 - Җанлы текстка басыгыз: ул туктый, һәм аны үзгәртә аласыз
-- Esc: бернәрсә дә язылмый
+- ⁦Esc / Ctrl+Shift+Backspace⁩: бернәрсә дә язылмый
 
 ## Өч адым
 

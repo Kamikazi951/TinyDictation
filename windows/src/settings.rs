@@ -97,13 +97,13 @@ fn key_name(key: u32) -> String {
     let n = unsafe { let c = MapVirtualKeyW(key, MAPVK_VK_TO_VSC_EX); GetKeyNameTextW((((c & 0xff) << 16) | (((c >> 8 & 0xff == 0xe0) as u32) << 24)) as i32, &mut b) };
     if n > 0 { String::from_utf16_lossy(&b[..n as usize]) } else { format!("Key {key}") }
 }
-/// Why this key cannot be used, if so. A letter alone could no longer be typed anywhere.
+/// Why this key cannot be used, if so, as a key of `words`. A letter alone could no longer be typed anywhere.
 pub fn refused(mods: u32, key: u32) -> Option<&'static str> {
-    if key == 0x7b { return Some(t("key_f12")); }
-    if matches!(key, 0x08 | 0x1b) || mods & ALT != 0 && matches!(key, 0x09 | 0x73) { return Some(t("key_needed")); } // Backspace and Esc cancel; Alt+Tab, Alt+F4
-    if key == 0x13 { return Some(t("key_pause")); } // Pause goes up at once
+    if key == 0x7b { return Some("key_f12"); }
+    if matches!(key, 0x08 | 0x1b) || mods & ALT != 0 && matches!(key, 0x09 | 0x73) { return Some("key_needed"); } // Backspace and Esc cancel; Alt+Tab, Alt+F4
+    if key == 0x13 { return Some("key_pause"); } // Pause goes up at once
     let special = matches!(key, 0x2d | 0x60..=0x87 | 0x91 | 0xa6..=0xb7);
-    (key == 0 || mods & !SHIFT == 0 && !special).then(|| t("key_alone"))
+    (key == 0 || mods & !SHIFT == 0 && !special).then_some("key_alone")
 }
 
 const RUN: PCWSTR = w!("Software\\Microsoft\\Windows\\CurrentVersion\\Run");

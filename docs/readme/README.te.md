@@ -5,7 +5,7 @@
 <p align="center"><b>చెప్పండి. టైప్ అవుతుంది.</b><br>
 ఒక కీ నొక్కి పట్టుకుని మాట్లాడండి, తర్వాత వదిలేయండి. ఏ Windows ప్రోగ్రామ్‌లోనైనా మీ కర్సర్ ఉన్న చోటే మీ మాటలు కనిపిస్తాయి.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows కోసం డౌన్‌లోడ్ చేయండి</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/te/">kamikazi951.github.io/TinyDictation/te/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows కోసం డౌన్‌లోడ్ చేయండి</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/te/">⁦kamikazi951.github.io/TinyDictation/te/⁩</a><br>
 ఉచితం, ఓపెన్ సోర్స్. ⁦2.8 MB⁩, ఖాతా అవసరం లేదు.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 భాషలు
 
-మీ భాషను ఎంచుకోండి, లేదా మీ దగ్గర ఉన్న భాషల్లో ఏదో “ఆటో”నే కనుక్కోనివ్వండి. ప్రతి భాషల సమూహం 30 నుండి 40 MB ఉండే ఒకే డౌన్‌లోడ్, ఆ తర్వాత అది ఇంటర్నెట్ లేకుండా పనిచేస్తుంది.
+మీ భాషను ఎంచుకోండి, లేదా మీ దగ్గర ఉన్న భాషల్లో ఏదో “ఆటో”నే కనుక్కోనివ్వండి. ప్రతి భాషల సమూహం 30 నుండి ⁦40 MB⁩ ఉండే ఒకే డౌన్‌లోడ్, ఆ తర్వాత అది ఇంటర్నెట్ లేకుండా పనిచేస్తుంది.
 
 ## మీ స్వరం మీ దగ్గరే ఉంటుంది
 
@@ -41,7 +41,7 @@
 - షార్ట్‌కట్ పట్టుకుని, మాట్లాడి, వదిలేయండి: టెక్స్ట్ టైప్ అవుతుంది
 - ఒకసారి తట్టి, మాట్లాడి, మళ్లీ తట్టండి: అదే ఫలితం, చేతులు ఖాళీగా ఉంటాయి
 - లైవ్ టెక్స్ట్‌పై క్లిక్ చేయండి: అది ఆగుతుంది, మీరు దాన్ని మార్చవచ్చు
-- Esc: ఏదీ టైప్ కాదు
+- ⁦Esc / Ctrl+Shift+Backspace⁩: ఏదీ టైప్ కాదు
 
 ## మూడు దశలు
 

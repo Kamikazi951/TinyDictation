@@ -5,7 +5,7 @@
 <p align="center"><b>ಹೇಳಿ. ಟೈಪ್ ಆಗುತ್ತದೆ.</b><br>
 ಒಂದು ಕೀಲಿಯನ್ನು ಒತ್ತಿ ಹಿಡಿದು ಮಾತನಾಡಿ, ನಂತರ ಬಿಡಿ. ಯಾವುದೇ Windows ಪ್ರೋಗ್ರಾಂನಲ್ಲಿ, ನಿಮ್ಮ ಕರ್ಸರ್ ಇರುವಲ್ಲಿಯೇ ನಿಮ್ಮ ಮಾತುಗಳು ಮೂಡುತ್ತವೆ.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows ಗಾಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/kn/">kamikazi951.github.io/TinyDictation/kn/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows ಗಾಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/kn/">⁦kamikazi951.github.io/TinyDictation/kn/⁩</a><br>
 ಉಚಿತ ಮತ್ತು ಮುಕ್ತ ಮೂಲ. ⁦2.8 MB⁩, ಖಾತೆ ಬೇಕಿಲ್ಲ.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 ಭಾಷೆಗಳು
 
-ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆರಿಸಿ, ಅಥವಾ ನಿಮ್ಮಲ್ಲಿರುವ ಭಾಷೆಗಳಲ್ಲಿ ಯಾವುದೆಂದು “ಸ್ವಯಂ” ಕಂಡುಕೊಳ್ಳಲಿ. ಪ್ರತಿ ಭಾಷಾ ಗುಂಪು 30 ರಿಂದ 40 MB ಗಾತ್ರದ ಒಂದೇ ಡೌನ್‌ಲೋಡ್, ನಂತರ ಅದು ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ.
+ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆರಿಸಿ, ಅಥವಾ ನಿಮ್ಮಲ್ಲಿರುವ ಭಾಷೆಗಳಲ್ಲಿ ಯಾವುದೆಂದು “ಸ್ವಯಂ” ಕಂಡುಕೊಳ್ಳಲಿ. ಪ್ರತಿ ಭಾಷಾ ಗುಂಪು 30 ರಿಂದ ⁦40 MB⁩ ಗಾತ್ರದ ಒಂದೇ ಡೌನ್‌ಲೋಡ್, ನಂತರ ಅದು ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ.
 
 ## ನಿಮ್ಮ ಧ್ವನಿ ನಿಮ್ಮ ಬಳಿಯೇ ಇರುತ್ತದೆ
 
@@ -41,7 +41,7 @@
 - ಶಾರ್ಟ್‌ಕಟ್ ಹಿಡಿದು, ಮಾತನಾಡಿ, ಬಿಡಿ: ಪಠ್ಯ ಟೈಪ್ ಆಗುತ್ತದೆ
 - ಒಮ್ಮೆ ತಟ್ಟಿ, ಮಾತನಾಡಿ, ಮತ್ತೆ ತಟ್ಟಿ: ಅದೇ ಫಲಿತಾಂಶ, ಕೈಗಳು ಖಾಲಿ ಇರುತ್ತವೆ
 - ಲೈವ್ ಪಠ್ಯದ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ: ಅದು ನಿಲ್ಲುತ್ತದೆ, ನೀವು ಅದನ್ನು ಬದಲಾಯಿಸಬಹುದು
-- Esc: ಏನೂ ಟೈಪ್ ಆಗುವುದಿಲ್ಲ
+- ⁦Esc / Ctrl+Shift+Backspace⁩: ಏನೂ ಟೈಪ್ ಆಗುವುದಿಲ್ಲ
 
 ## ಮೂರು ಹಂತಗಳು
 

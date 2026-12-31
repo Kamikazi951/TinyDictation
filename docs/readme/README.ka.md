@@ -5,7 +5,7 @@
 <p align="center"><b>თქვით. უკვე დაწერილია.</b><br>
 გეჭიროთ კლავიში, ილაპარაკეთ, აუშვით. თქვენი სიტყვები გაჩნდება იქ, სადაც კურსორია, Windows-ის ნებისმიერ პროგრამაში.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>ჩამოტვირთვა Windows-ისთვის</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ka/">kamikazi951.github.io/TinyDictation/ka/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>ჩამოტვირთვა Windows-ისთვის</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ka/">⁦kamikazi951.github.io/TinyDictation/ka/⁩</a><br>
 უფასო და ღია კოდით. ⁦2.8 MB⁩, ანგარიშის გარეშე.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 ენა
 
-აირჩიეთ თქვენი, ან „ავტო“ თავად იპოვის მას თქვენს ენებს შორის. ენების თითო ჯგუფი ერთი ჩამოტვირთვაა, 30-დან 40 MB-მდე, და შემდეგ ინტერნეტის გარეშე მუშაობს.
+აირჩიეთ თქვენი, ან „ავტო“ თავად იპოვის მას თქვენს ენებს შორის. ენების თითო ჯგუფი ერთი ჩამოტვირთვაა, 30-დან ⁦40 MB⁩-მდე, და შემდეგ ინტერნეტის გარეშე მუშაობს.
 
 ## თქვენი ხმა თქვენთან რჩება
 
@@ -41,7 +41,7 @@
 - გეჭიროთ მალსახმობი, ილაპარაკეთ, აუშვით: ტექსტი აკრეფილია
 - დააჭირეთ ერთხელ, ილაპარაკეთ, დააჭირეთ ისევ: იგივეა, ოღონდ ხელები თავისუფალი გაქვთ
 - დააწკაპუნეთ ცოცხალ ტექსტზე: ის ჩერდება და მისი შეცვლა შეგიძლიათ
-- Esc: არაფერი იწერება
+- ⁦Esc / Ctrl+Shift+Backspace⁩: არაფერი იწერება
 
 ## სამი ნაბიჯი
 

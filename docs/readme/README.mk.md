@@ -5,7 +5,7 @@
 <p align="center"><b>Кажете го. И напишано е.</b><br>
 Држете копче, зборувајте, пуштете. Зборовите се појавуваат таму каде што е курсорот, во која било програма во Windows.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Преземи за Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/mk/">kamikazi951.github.io/TinyDictation/mk/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Преземи за Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/mk/">⁦kamikazi951.github.io/TinyDictation/mk/⁩</a><br>
 Бесплатна и со отворен код. ⁦2.8 MB⁩, без сметка.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 јазици
 
-Изберете го својот или оставете „Авто“ да го препознае меѓу оние што ги имате. Секоја група јазици е едно преземање од 30 до 40 MB, а потоа сè работи без интернет.
+Изберете го својот или оставете „Авто“ да го препознае меѓу оние што ги имате. Секоја група јазици е едно преземање од 30 до ⁦40 MB⁩, а потоа сè работи без интернет.
 
 ## Вашиот глас останува кај вас
 
@@ -41,7 +41,7 @@
 - Држете ја кратенката, зборувајте, пуштете: текстот е напишан
 - Притиснете ја еднаш, зборувајте, притиснете пак: исто, но со слободни раце
 - Кликнете на текстот додека се појавува: запира и може да го смените
-- Esc: ништо не се пишува
+- ⁦Esc / Ctrl+Shift+Backspace⁩: ништо не се пишува
 
 ## Три чекори
 

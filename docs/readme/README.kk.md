@@ -5,7 +5,7 @@
 <p align="center"><b>Айтсаңыз болды, жазылады.</b><br>
 Пернені басып тұрып сөйлеңіз де, босатыңыз. Сөздеріңіз кез келген Windows бағдарламасында меңзер тұрған жерде пайда болады.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows үшін жүктеп алу</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/kk/">kamikazi951.github.io/TinyDictation/kk/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows үшін жүктеп алу</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/kk/">⁦kamikazi951.github.io/TinyDictation/kk/⁩</a><br>
 Тегін және коды ашық. ⁦2.8 MB⁩, тіркелгі керек емес.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 тіл
 
-Өз тіліңізді таңдаңыз немесе жүктелген тілдердің қайсысы екенін «Авто» өзі анықтасын. Тілдердің әр тобы 30–40 MB болып бір рет жүктеледі, содан кейін интернетсіз жұмыс істейді.
+Өз тіліңізді таңдаңыз немесе жүктелген тілдердің қайсысы екенін «Авто» өзі анықтасын. Тілдердің әр тобы 30–⁦40 MB⁩ болып бір рет жүктеледі, содан кейін интернетсіз жұмыс істейді.
 
 ## Даусыңыз өзіңізде қалады
 
@@ -41,7 +41,7 @@
 - Жылдам пернелерді басып тұрып сөйлеңіз де, босатыңыз: мәтін жазылады
 - Бір басып, сөйлеп, қайта басыңыз: нәтиже сол, ал қолыңыз бос
 - Тікелей мәтінді басыңыз: ол тоқтайды, оны өзгерте аласыз
-- Esc: ештеңе жазылмайды
+- ⁦Esc / Ctrl+Shift+Backspace⁩: ештеңе жазылмайды
 
 ## Үш қадам
 

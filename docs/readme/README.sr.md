@@ -5,7 +5,7 @@
 <p align="center"><b>Реците. И већ је откуцано.</b><br>
 Држите тастер, говорите, пустите. Ваше речи се појављују тамо где је курсор, у било ком програму за Windows.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Преузми за Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/sr/">kamikazi951.github.io/TinyDictation/sr/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Преузми за Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/sr/">⁦kamikazi951.github.io/TinyDictation/sr/⁩</a><br>
 Бесплатно и отвореног кода. ⁦2.8 MB⁩, без налога.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 језика
 
-Изаберите свој или пустите да га Ауто препозна међу онима које имате. Свака група језика је једно преузимање од 30 до 40 MB, а затим ради без интернета.
+Изаберите свој или пустите да га Ауто препозна међу онима које имате. Свака група језика је једно преузимање од 30 до ⁦40 MB⁩, а затим ради без интернета.
 
 ## Ваш глас остаје код вас
 
@@ -41,7 +41,7 @@
 - Држите пречицу, говорите, пустите: текст је откуцан
 - Притисните је једном, говорите, притисните опет: исто, али слободних руку
 - Кликните на текст уживо: зауставља се и можете да га промените
-- Esc: ништа се не уписује
+- ⁦Esc / Ctrl+Shift+Backspace⁩: ништа се не уписује
 
 ## Три корака
 

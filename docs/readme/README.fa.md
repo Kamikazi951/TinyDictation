@@ -5,7 +5,7 @@
 <p align="center"><b>بگویید. نوشته می‌شود.</b><br>
 کلیدی را نگه دارید، صحبت کنید، رها کنید. کلمات شما همان‌جا که مکان‌نما هست ظاهر می‌شوند، در هر برنامهٔ Windows.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>دانلود برای Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/fa/">kamikazi951.github.io/TinyDictation/fa/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>دانلود برای Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/fa/">⁦kamikazi951.github.io/TinyDictation/fa/⁩</a><br>
 رایگان و متن‌باز. ⁦2.8 MB⁩، بدون حساب کاربری.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 زبان
 
-زبان خود را انتخاب کنید، یا بگذارید «خودکار» آن را از میان زبان‌هایی که دارید تشخیص دهد. هر گروه از زبان‌ها یک دانلود 30 تا 40 MB است و پس از آن بدون اینترنت کار می‌کند.
+زبان خود را انتخاب کنید، یا بگذارید «خودکار» آن را از میان زبان‌هایی که دارید تشخیص دهد. هر گروه از زبان‌ها یک دانلود 30 تا ⁦40 MB⁩ است و پس از آن بدون اینترنت کار می‌کند.
 
 ## صدای شما پیش خودتان می‌ماند
 
@@ -41,7 +41,7 @@
 - میان‌بر را نگه دارید، صحبت کنید، رها کنید: متن نوشته می‌شود
 - یک بار بزنید، صحبت کنید، دوباره بزنید: همان نتیجه، با دست‌های آزاد
 - روی متن زنده کلیک کنید: متوقف می‌شود و می‌توانید تغییرش دهید
-- Esc: چیزی نوشته نمی‌شود
+- ⁦Esc / Ctrl+Shift+Backspace⁩: چیزی نوشته نمی‌شود
 
 ## سه گام
 

@@ -5,7 +5,7 @@
 <p align="center"><b>Айтинг, ўзи ёзилади.</b><br>
 Тугмани босиб туриб гапиринг ва қўйиб юборинг. Сўзларингиз исталган Windows дастурида курсор турган жойда пайдо бўлади.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows учун юклаб олиш</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/uz-Cyrl/">kamikazi951.github.io/TinyDictation/uz-Cyrl/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows учун юклаб олиш</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/uz-Cyrl/">⁦kamikazi951.github.io/TinyDictation/uz-Cyrl/⁩</a><br>
 Бепул ва очиқ кодли. ⁦2.8 MB⁩, ҳисоб керак эмас.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 та тил
 
-Ўз тилингизни танланг ёки юкланган тиллардан қайси бири эканини «Авто» ўзи аниқласин. Тилларнинг ҳар бир гуруҳи 30–40 MB бўлиб, бир марта юкланади, кейин интернетсиз ишлайди.
+Ўз тилингизни танланг ёки юкланган тиллардан қайси бири эканини «Авто» ўзи аниқласин. Тилларнинг ҳар бир гуруҳи 30–⁦40 MB⁩ бўлиб, бир марта юкланади, кейин интернетсиз ишлайди.
 
 ## Овозингиз ўзингизда қолади
 
@@ -41,7 +41,7 @@
 - Тезкор тугмаларни босиб туриб гапиринг ва қўйиб юборинг: матн ёзилади
 - Бир марта босинг, гапиринг, яна босинг: натижа ўша, қўлингиз эса бўш
 - Жонли матнни босинг: у тўхтайди ва уни ўзгартиришингиз мумкин
-- Esc: ҳеч нарса ёзилмайди
+- ⁦Esc / Ctrl+Shift+Backspace⁩: ҳеч нарса ёзилмайди
 
 ## Уч қадам
 

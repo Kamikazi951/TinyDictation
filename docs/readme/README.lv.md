@@ -5,7 +5,7 @@
 <p align="center"><b>Pasakiet. Un tas ir uzrakstīts.</b><br>
 Turiet taustiņu, runājiet, atlaidiet. Jūsu vārdi parādās tur, kur ir kursors, jebkurā Windows programmā.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Lejupielādēt sistēmai Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/lv/">kamikazi951.github.io/TinyDictation/lv/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Lejupielādēt sistēmai Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/lv/">⁦kamikazi951.github.io/TinyDictation/lv/⁩</a><br>
 Bezmaksas un atvērtā koda. ⁦2.8 MB⁩, bez konta.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@ Teksts aug virs mazas joslas. Noklikšķiniet uz teksta, lai apturētu un izlabo
 
 ## 73 valodas
 
-Izvēlieties savu vai ļaujiet režīmam Auto noteikt, kura no jūsu valodām tā ir. Katra valodu grupa ir viena 30–40 MB lejupielāde, un pēc tam viss darbojas bez interneta.
+Izvēlieties savu vai ļaujiet režīmam Auto noteikt, kura no jūsu valodām tā ir. Katra valodu grupa ir viena 30–⁦40 MB⁩ lejupielāde, un pēc tam viss darbojas bez interneta.
 
 ## Jūsu balss paliek pie jums
 
@@ -41,7 +41,7 @@ Tumšs un gaišs dizains, jūsu pašu īsinājumtaustiņi, poga programmām Stre
 - Turiet īsinājumtaustiņus, runājiet, atlaidiet: teksts tiek uzrakstīts
 - Piesitiet vienreiz, runājiet, piesitiet vēlreiz: tas pats, bet rokas ir brīvas
 - Noklikšķiniet uz augošā teksta: tas apstājas, un varat to labot
-- Esc: nekas netiek uzrakstīts
+- ⁦Esc / Ctrl+Shift+Backspace⁩: nekas netiek uzrakstīts
 
 ## Trīs soļi
 

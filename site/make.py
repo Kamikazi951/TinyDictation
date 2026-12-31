@@ -16,18 +16,25 @@ def read(file):
 
 
 words = {f.stem: read(f) for f in (ROOT / "words").glob("*.txt")}
+for w in words.values():
+    # While the shortcut is held, Esc would open Windows' Task Manager.
+    assert "Esc" in w["web.keys_escape"]
+    w["web.keys_escape"] = w["web.keys_escape"].replace("Esc", "\u2066Esc / Ctrl+Shift+Backspace\u2069", 1)
 order = sorted(words, key=lambda c: words[c]["name"].lower())
 order.remove("en")
 order.insert(0, "en")
 # What can be spoken, by its own name, and the code of its first kind.
-spoken = {}
-for code, own in re.findall(r'Lang \{ code: "([^"]+)", name: "[^"]+", own: "([^"]+)"', (ROOT / "core/src/langs.rs").read_text("utf-8")):
-    spoken.setdefault(own.split(" (")[0], code)
+spoken, seen = {}, set()
+for code, name, own in re.findall(r'Lang \{ code: "([^"]+)", name: "([^" ]+)[^"]*", own: "([^"]+)"', (ROOT / "core/src/langs.rs").read_text("utf-8")):
+    if name not in seen:
+        spoken[own.split(" (")[0]] = code
+    seen.add(name)
 
 
 def filled(text):
     for place, value in SIZES.items():
         text = text.replace(place, value)
+    text = re.sub(r"(?<![\d.])(\d+ MB)(?!\u2069)", "\u2066\\1\u2069", text)
     assert "{" not in text, text
     return text
 
@@ -66,7 +73,7 @@ def readme(code):
     side = "rtl" if code in RTL else "ltr"
     parts = [
         f'<div dir="{side}">', f'<p align="center"><img src="../icon.png" width="112" alt=""></p>\n<h1 align="center">TinyDictation</h1>\n<p align="center"><b>{w["headline"]}</b><br>\n{w["intro"]}</p>',
-        f'<p align="center"><a href="{GET}"><b>{w["download"]}</b></a> · <a href="{url(code)}">{url(code)[8:]}</a><br>\n{w["free"]}</p>',
+        f'<p align="center"><a href="{GET}"><b>{w["download"]}</b></a> · <a href="{url(code)}">\u2066{url(code)[8:]}\u2069</a><br>\n{w["free"]}</p>',
         '<p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>',
         f'<details><summary>{words[code]["display"]}</summary>\n\n{links(lambda c: "../../README.md" if c == "en" else f"README.{c}.md", code)}\n\n</details>',
         *(f"## {w[k + '_title']}\n\n{w[k]}" for k in ("live", "languages", "private", "light", "small")),

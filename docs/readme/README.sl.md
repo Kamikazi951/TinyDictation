@@ -5,7 +5,7 @@
 <p align="center"><b>Povejte. In že je natipkano.</b><br>
 Držite tipko, govorite, spustite. Besede se pojavijo tam, kjer je kazalec, v katerem koli programu v sistemu Windows.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Prenesi za Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/sl/">kamikazi951.github.io/TinyDictation/sl/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Prenesi za Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/sl/">⁦kamikazi951.github.io/TinyDictation/sl/⁩</a><br>
 Brezplačen in z odprto kodo. ⁦2.8 MB⁩, brez računa.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@ Besedilo raste nad majhnim oblačkom. Kliknite ga, da se ustavi in lahko popravi
 
 ## 73 jezikov
 
-Izberite svojega ali pa naj ga »Samodejno« prepozna med tistimi, ki jih imate. Vsaka skupina jezikov je en prenos velikosti od 30 do 40 MB, nato vse deluje brez interneta.
+Izberite svojega ali pa naj ga »Samodejno« prepozna med tistimi, ki jih imate. Vsaka skupina jezikov je en prenos velikosti od 30 do ⁦40 MB⁩, nato vse deluje brez interneta.
 
 ## Vaš glas ostane pri vas
 
@@ -41,7 +41,7 @@ Temna in svetla tema, lastna bližnjica, gumb za Stream Deck in OpenDeck ter odl
 - Držite bližnjico, govorite, spustite: besedilo je natipkano
 - Pritisnite jo enkrat, govorite, pritisnite znova: enako, le s prostimi rokami
 - Kliknite nastajajoče besedilo: ustavi se in lahko ga spremenite
-- Esc: nič se ne natipka
+- ⁦Esc / Ctrl+Shift+Backspace⁩: nič se ne natipka
 
 ## Trije koraki
 

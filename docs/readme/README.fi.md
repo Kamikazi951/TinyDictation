@@ -5,7 +5,7 @@
 <p align="center"><b>Sano se. Se on jo kirjoitettu.</b><br>
 Pidä näppäintä painettuna, puhu ja päästä irti. Sanasi ilmestyvät kohdistimen paikalle missä tahansa Windows-ohjelmassa.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Lataa Windowsille</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/fi/">kamikazi951.github.io/TinyDictation/fi/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Lataa Windowsille</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/fi/">⁦kamikazi951.github.io/TinyDictation/fi/⁩</a><br>
 Ilmainen ja avointa lähdekoodia. ⁦2.8 MB⁩, ei tiliä.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@ Teksti kasvaa pienen kuplan yläpuolella. Pysäytä se napsauttamalla tekstiä j
 
 ## 73 kieltä
 
-Valitse omasi tai anna Automaatin tunnistaa, mikä lataamistasi kielistä on kyseessä. Jokainen kieliryhmä on yksi 30–40 MB:n lataus, ja sen jälkeen kaikki toimii ilman internetiä.
+Valitse omasi tai anna Automaatin tunnistaa, mikä lataamistasi kielistä on kyseessä. Jokainen kieliryhmä on yksi 30–⁦40 MB⁩:n lataus, ja sen jälkeen kaikki toimii ilman internetiä.
 
 ## Äänesi pysyy sinulla
 
@@ -41,7 +41,7 @@ Tumma ja vaalea teema, oma pikanäppäin, painike Stream Deckille ja OpenDeckill
 - Pidä pikanäppäintä painettuna, puhu ja päästä irti: teksti kirjoitetaan
 - Napauta kerran, puhu ja napauta uudelleen: sama asia, kädet vapaina
 - Napsauta tekstiä puhuessasi: se pysähtyy, ja voit muuttaa sitä
-- Esc: mitään ei kirjoiteta
+- ⁦Esc / Ctrl+Shift+Backspace⁩: mitään ei kirjoiteta
 
 ## Kolme vaihetta
 

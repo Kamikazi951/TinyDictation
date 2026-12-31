@@ -5,7 +5,7 @@
 <p align="center"><b>話せば、文字になる。</b><br>
 キーを押して、話して、離すだけ。どの Windows アプリでも、カーソルの位置に言葉が入力されます。</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows 版をダウンロード</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ja/">kamikazi951.github.io/TinyDictation/ja/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows 版をダウンロード</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ja/">⁦kamikazi951.github.io/TinyDictation/ja/⁩</a><br>
 無料のオープンソース。⁦2.8 MB⁩、アカウント不要。</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 の言語
 
-自分の言語を選ぶか、「自動」に任せて手持ちの言語から聞き分けてもらいましょう。言語グループごとに 30～40 MB のダウンロードが 1 回だけ必要で、そのあとはインターネットなしで使えます。
+自分の言語を選ぶか、「自動」に任せて手持ちの言語から聞き分けてもらいましょう。言語グループごとに 30～⁦40 MB⁩ のダウンロードが 1 回だけ必要で、そのあとはインターネットなしで使えます。
 
 ## 声はあなたの手元に
 
@@ -41,7 +41,7 @@
 - ショートカットを押しながら話して離す: テキストが入力されます
 - 1 回押して話し、もう 1 回押す: 同じことが、手を離したままできます
 - 表示中のテキストをクリック: 止まって、編集できます
-- Esc: 何も入力しません
+- ⁦Esc / Ctrl+Shift+Backspace⁩: 何も入力しません
 
 ## 3 つのステップ
 

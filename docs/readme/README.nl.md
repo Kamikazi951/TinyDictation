@@ -5,7 +5,7 @@
 <p align="center"><b>Zeg het. Het staat er.</b><br>
 Houd een toets ingedrukt, spreek, laat los. Je woorden verschijnen waar je cursor staat, in elk Windows-programma.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Downloaden voor Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/nl/">kamikazi951.github.io/TinyDictation/nl/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Downloaden voor Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/nl/">⁦kamikazi951.github.io/TinyDictation/nl/⁩</a><br>
 Gratis en open source. ⁦2.8 MB⁩, geen account.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@ De tekst groeit boven een kleine balk. Klik op de tekst om te stoppen en een woo
 
 ## 73 talen
 
-Kies de jouwe, of laat Auto die herkennen uit de talen die je hebt. Elke groep talen is één download van 30 tot 40 MB, en daarna werkt het zonder internet.
+Kies de jouwe, of laat Auto die herkennen uit de talen die je hebt. Elke groep talen is één download van 30 tot ⁦40 MB⁩, en daarna werkt het zonder internet.
 
 ## Je stem blijft bij jou
 
@@ -41,7 +41,7 @@ Een donker en een licht thema, je eigen sneltoets, een knop voor Stream Deck en 
 - Houd de sneltoets ingedrukt, spreek, laat los: de tekst wordt getypt
 - Tik één keer, spreek, tik nog eens: hetzelfde, met je handen vrij
 - Klik op de livetekst: die stopt, en je kunt hem aanpassen
-- Esc: er wordt niets getypt
+- ⁦Esc / Ctrl+Shift+Backspace⁩: er wordt niets getypt
 
 ## Drie stappen
 

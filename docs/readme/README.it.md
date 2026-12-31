@@ -5,7 +5,7 @@
 <p align="center"><b>Dillo. È già scritto.</b><br>
 Tieni premuto un tasto, parla, rilascia. Le tue parole compaiono dove si trova il cursore, in qualsiasi programma Windows.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Scarica per Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/it/">kamikazi951.github.io/TinyDictation/it/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Scarica per Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/it/">⁦kamikazi951.github.io/TinyDictation/it/⁩</a><br>
 Gratuito e open source. ⁦2.8 MB⁩, nessun account.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@ Il testo cresce sopra una piccola barra. Fai clic sul testo per fermarti e cambi
 
 ## 73 lingue
 
-Scegli la tua, o lascia che Auto la riconosca tra quelle che hai. Ogni gruppo di lingue è un solo download da 30 a 40 MB, poi funziona senza Internet.
+Scegli la tua, o lascia che Auto la riconosca tra quelle che hai. Ogni gruppo di lingue è un solo download da 30 a ⁦40 MB⁩, poi funziona senza Internet.
 
 ## La tua voce resta con te
 
@@ -41,7 +41,7 @@ Tema scuro e chiaro, una scorciatoia tutta tua, un pulsante per Stream Deck e Op
 - Tieni premuta la scorciatoia, parla, rilascia: il testo viene scritto
 - Premila una volta, parla, premila di nuovo: lo stesso, a mani libere
 - Fai clic sul testo dal vivo: si ferma e puoi modificarlo
-- Esc: non viene scritto nulla
+- ⁦Esc / Ctrl+Shift+Backspace⁩: non viene scritto nulla
 
 ## Tre passaggi
 

@@ -5,7 +5,7 @@
 <p align="center"><b>Айтсаңыз эле жазылат.</b><br>
 Баскычты басып туруп сүйлөңүз да, коё бериңиз. Сөздөрүңүз каалаган Windows программасында курсор турган жерде пайда болот.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows үчүн жүктөп алуу</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ky/">kamikazi951.github.io/TinyDictation/ky/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows үчүн жүктөп алуу</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ky/">⁦kamikazi951.github.io/TinyDictation/ky/⁩</a><br>
 Акысыз жана коду ачык. ⁦2.8 MB⁩, аккаунт керек эмес.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 тил
 
-Өз тилиңизди тандаңыз же жүктөлгөн тилдердин кайсынысы экенин «Авто» өзү аныктасын. Тилдердин ар бир тобу 30–40 MB болуп бир жолу жүктөлөт, андан кийин интернетсиз иштейт.
+Өз тилиңизди тандаңыз же жүктөлгөн тилдердин кайсынысы экенин «Авто» өзү аныктасын. Тилдердин ар бир тобу 30–⁦40 MB⁩ болуп бир жолу жүктөлөт, андан кийин интернетсиз иштейт.
 
 ## Үнүңүз өзүңүздө калат
 
@@ -41,7 +41,7 @@
 - Ыкчам баскычтарды басып туруп сүйлөңүз да, коё бериңиз: текст жазылат
 - Бир басып, сүйлөп, кайра басыңыз: натыйжа ошол эле, колуңуз бош
 - Жандуу текстти басыңыз: ал токтойт, аны өзгөртсөңүз болот
-- Esc: эч нерсе жазылбайт
+- ⁦Esc / Ctrl+Shift+Backspace⁩: эч нерсе жазылбайт
 
 ## Үч кадам
 

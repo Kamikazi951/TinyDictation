@@ -5,7 +5,7 @@
 <p align="center"><b>Ասացեք, և գրված է։</b><br>
 Սեղմած պահեք ստեղնը, խոսեք, բաց թողեք։ Ձեր բառերը կհայտնվեն այնտեղ, որտեղ կուրսորն է՝ Windows-ի ցանկացած ծրագրում։</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Ներբեռնել Windows-ի համար</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/hy/">kamikazi951.github.io/TinyDictation/hy/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Ներբեռնել Windows-ի համար</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/hy/">⁦kamikazi951.github.io/TinyDictation/hy/⁩</a><br>
 Անվճար և բաց կոդով։ ⁦2.8 MB⁩, առանց հաշվի։</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 լեզու
 
-Ընտրեք ձերը կամ թողեք, որ «Ավտո»-ն գտնի այն ձեր ունեցած լեզուների մեջ։ Լեզուների ամեն խումբ մեկ ներբեռնում է՝ 30-ից 40 MB, իսկ հետո այն աշխատում է առանց ինտերնետի։
+Ընտրեք ձերը կամ թողեք, որ «Ավտո»-ն գտնի այն ձեր ունեցած լեզուների մեջ։ Լեզուների ամեն խումբ մեկ ներբեռնում է՝ 30-ից ⁦40 MB⁩, իսկ հետո այն աշխատում է առանց ինտերնետի։
 
 ## Ձեր ձայնը մնում է ձեզ մոտ
 
@@ -41,7 +41,7 @@
 - Սեղմած պահեք դյուրանցումը, խոսեք, բաց թողեք. տեքստը գրված է
 - Մեկ անգամ սեղմեք, խոսեք, նորից սեղմեք. նույնն է, բայց ձեռքերն ազատ են
 - Սեղմեք կենդանի տեքստի վրա. այն կանգ կառնի, և կարող եք փոխել այն
-- Esc՝ ոչինչ չի գրվում
+- ⁦Esc / Ctrl+Shift+Backspace⁩՝ ոչինչ չի գրվում
 
 ## Երեք քայլ
 

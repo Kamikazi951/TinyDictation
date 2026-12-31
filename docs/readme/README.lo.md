@@ -5,7 +5,7 @@
 <p align="center"><b>ພຽງແຕ່ເວົ້າ ກໍພິມໃຫ້ແລ້ວ.</b><br>
 ກົດປຸ່ມຄ້າງໄວ້, ເວົ້າ, ແລ້ວປ່ອຍ. ຄຳເວົ້າຂອງເຈົ້າຈະປາກົດຢູ່ບ່ອນທີ່ເຄີເຊີຢູ່ ໃນທຸກໂປຣແກຣມຂອງ Windows.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>ດາວໂຫຼດສຳລັບ Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/lo/">kamikazi951.github.io/TinyDictation/lo/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>ດາວໂຫຼດສຳລັບ Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/lo/">⁦kamikazi951.github.io/TinyDictation/lo/⁩</a><br>
 ຟຣີ ແລະ ເປັນໂອເພນຊອດ. ⁦2.8 MB⁩, ບໍ່ຕ້ອງມີບັນຊີ.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 ພາສາ
 
-ເລືອກພາສາຂອງເຈົ້າ ຫຼື ໃຫ້ “ອັດຕະໂນມັດ” ຟັງເອງວ່າແມ່ນພາສາໃດໃນບັນດາພາສາທີ່ເຈົ້າມີ. ພາສາແຕ່ລະກຸ່ມດາວໂຫຼດເທື່ອດຽວ ຂະໜາດ 30 ຫາ 40 MB, ຈາກນັ້ນກໍໃຊ້ໄດ້ໂດຍບໍ່ຕ້ອງມີອິນເຕີເນັດ.
+ເລືອກພາສາຂອງເຈົ້າ ຫຼື ໃຫ້ “ອັດຕະໂນມັດ” ຟັງເອງວ່າແມ່ນພາສາໃດໃນບັນດາພາສາທີ່ເຈົ້າມີ. ພາສາແຕ່ລະກຸ່ມດາວໂຫຼດເທື່ອດຽວ ຂະໜາດ 30 ຫາ ⁦40 MB⁩, ຈາກນັ້ນກໍໃຊ້ໄດ້ໂດຍບໍ່ຕ້ອງມີອິນເຕີເນັດ.
 
 ## ສຽງຂອງເຈົ້າຢູ່ກັບເຈົ້າ
 
@@ -41,7 +41,7 @@
 - ກົດປຸ່ມລັດຄ້າງໄວ້, ເວົ້າ, ແລ້ວປ່ອຍ: ຂໍ້ຄວາມຈະຖືກພິມ
 - ກົດເທື່ອໜຶ່ງ, ເວົ້າ, ແລ້ວກົດອີກ: ໄດ້ຜົນຄືກັນ ໂດຍທີ່ມືຫວ່າງ
 - ຄລິກຂໍ້ຄວາມສົດ: ຂໍ້ຄວາມຈະຢຸດ ແລ້ວເຈົ້າແກ້ໄດ້
-- Esc: ບໍ່ພິມຫຍັງເລີຍ
+- ⁦Esc / Ctrl+Shift+Backspace⁩: ບໍ່ພິມຫຍັງເລີຍ
 
 ## ສາມຂັ້ນຕອນ
 

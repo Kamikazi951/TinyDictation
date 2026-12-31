@@ -5,7 +5,7 @@
 <p align="center"><b>ပြောလိုက်ပါ။ စာဖြစ်သွားမည်။</b><br>
 ခလုတ်ကို ဖိထားပါ၊ ပြောပါ၊ လွှတ်ပါ။ မည်သည့် Windows ပရိုဂရမ်တွင်မဆို ကာဆာရှိရာနေရာ၌ သင့်စကားများ ပေါ်လာမည်။</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows အတွက် ဒေါင်းလုဒ်</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/my/">kamikazi951.github.io/TinyDictation/my/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows အတွက် ဒေါင်းလုဒ်</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/my/">⁦kamikazi951.github.io/TinyDictation/my/⁩</a><br>
 အခမဲ့ဖြစ်ပြီး အိုးပင်းဆို့စ်ဖြစ်သည်။ ⁦2.8 MB⁩၊ အကောင့်မလိုပါ။</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## ဘာသာစကား 73 မျိုး
 
-သင့်ဘာသာစကားကို ရွေးပါ၊ သို့မဟုတ် သင့်တွင်ရှိသော ဘာသာစကားများထဲမှ “အော်တို” ကို ရှာခိုင်းပါ။ ဘာသာစကားအုပ်စုတစ်ခုစီကို 30 မှ 40 MB အထိ တစ်ကြိမ်သာ ဒေါင်းရပြီး နောက်ပိုင်း အင်တာနက်မလိုဘဲ အလုပ်လုပ်သည်။
+သင့်ဘာသာစကားကို ရွေးပါ၊ သို့မဟုတ် သင့်တွင်ရှိသော ဘာသာစကားများထဲမှ “အော်တို” ကို ရှာခိုင်းပါ။ ဘာသာစကားအုပ်စုတစ်ခုစီကို 30 မှ ⁦40 MB⁩ အထိ တစ်ကြိမ်သာ ဒေါင်းရပြီး နောက်ပိုင်း အင်တာနက်မလိုဘဲ အလုပ်လုပ်သည်။
 
 ## သင့်အသံသည် သင့်ထံ၌သာ ရှိသည်
 
@@ -41,7 +41,7 @@
 - ဖြတ်လမ်းခလုတ်ကို ဖိထား၊ ပြော၊ လွှတ်- စာသားကို ရိုက်ပေးသည်
 - တစ်ချက်နှိပ်၊ ပြော၊ ထပ်နှိပ်- အတူတူပင်ဖြစ်ပြီး လက်အားနေသည်
 - တိုက်ရိုက်စာသားကို နှိပ်- ရပ်သွားပြီး ပြင်နိုင်သည်
-- Esc - ဘာမှ မရိုက်ပါ
+- ⁦Esc / Ctrl+Shift+Backspace⁩ - ဘာမှ မရိုက်ပါ
 
 ## အဆင့်သုံးဆင့်
 

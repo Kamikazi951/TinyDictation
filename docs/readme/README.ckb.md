@@ -5,7 +5,7 @@
 <p align="center"><b>بیڵێ. دەنووسرێت.</b><br>
 کلیلێک ڕابگرە، قسە بکە، بەری بدە. وشەکانت لەو شوێنە دەردەکەون کە نیشاندەرەکەی لێیە، لە هەر بەرنامەیەکی Windowsدا.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>داگرتن بۆ Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ckb/">kamikazi951.github.io/TinyDictation/ckb/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>داگرتن بۆ Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ckb/">⁦kamikazi951.github.io/TinyDictation/ckb/⁩</a><br>
 بێبەرامبەر و سەرچاوەکراوە. ⁦2.8 MB⁩، بەبێ هەژمار.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 زمان
 
-زمانی خۆت هەڵبژێرە، یان با «خۆکار» لەنێو ئەو زمانانەی هەتن بیدۆزێتەوە. هەر کۆمەڵە زمانێک یەک داگرتنی 30 بۆ 40 MBـە، و دواتر بەبێ ئینتەرنێت کار دەکات.
+زمانی خۆت هەڵبژێرە، یان با «خۆکار» لەنێو ئەو زمانانەی هەتن بیدۆزێتەوە. هەر کۆمەڵە زمانێک یەک داگرتنی 30 بۆ ⁦40 MB⁩ـە، و دواتر بەبێ ئینتەرنێت کار دەکات.
 
 ## دەنگت لای خۆت دەمێنێتەوە
 
@@ -41,7 +41,7 @@
 - کورتەڕێکە ڕابگرە، قسە بکە، بەری بدە: دەقەکە دەنووسرێت
 - جارێک دایبگرە، قسە بکە، دووبارە دایبگرەوە: هەمان شت، بە دەستی ئازاد
 - کرتە لە دەقی ڕاستەوخۆ بکە: دەوەستێت، و دەتوانیت بیگۆڕیت
-- Esc: هیچ نانووسرێت
+- ⁦Esc / Ctrl+Shift+Backspace⁩: هیچ نانووسرێت
 
 ## سێ هەنگاو
 

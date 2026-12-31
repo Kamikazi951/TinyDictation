@@ -5,7 +5,7 @@
 <p align="center"><b>Bạn nói. Chữ hiện ra.</b><br>
 Giữ một phím, nói, rồi thả ra. Lời của bạn xuất hiện ngay tại con trỏ, trong mọi chương trình Windows.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Tải xuống cho Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/vi/">kamikazi951.github.io/TinyDictation/vi/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Tải xuống cho Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/vi/">⁦kamikazi951.github.io/TinyDictation/vi/⁩</a><br>
 Miễn phí và mã nguồn mở. ⁦2.8 MB⁩, không cần tài khoản.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@ Chữ hiện dần phía trên một thanh nhỏ. Bấm vào chữ để dừng 
 
 ## 73 ngôn ngữ
 
-Chọn ngôn ngữ của bạn, hoặc để “Tự động” nhận ra trong số những ngôn ngữ bạn đã có. Mỗi nhóm ngôn ngữ chỉ cần tải một lần, từ 30 đến 40 MB, sau đó hoạt động không cần internet.
+Chọn ngôn ngữ của bạn, hoặc để “Tự động” nhận ra trong số những ngôn ngữ bạn đã có. Mỗi nhóm ngôn ngữ chỉ cần tải một lần, từ 30 đến ⁦40 MB⁩, sau đó hoạt động không cần internet.
 
 ## Giọng nói của bạn ở lại với bạn
 
@@ -41,7 +41,7 @@ Chủ đề tối và sáng, phím tắt của riêng bạn, một nút cho Stre
 - Giữ phím tắt, nói, thả ra: chữ được gõ vào
 - Nhấn một lần, nói, nhấn lần nữa: kết quả như vậy mà tay được rảnh
 - Bấm vào chữ trực tiếp: chữ dừng lại và bạn có thể sửa
-- Esc: không gõ gì cả
+- ⁦Esc / Ctrl+Shift+Backspace⁩: không gõ gì cả
 
 ## Ba bước
 

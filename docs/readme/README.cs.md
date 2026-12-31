@@ -5,7 +5,7 @@
 <p align="center"><b>Řekněte to. A je to napsané.</b><br>
 Podržte klávesu, mluvte, pusťte. Slova se objeví tam, kde máte kurzor, v kterémkoli programu ve Windows.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Stáhnout pro Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/cs/">kamikazi951.github.io/TinyDictation/cs/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Stáhnout pro Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/cs/">⁦kamikazi951.github.io/TinyDictation/cs/⁩</a><br>
 Zdarma a s otevřeným kódem. ⁦2.8 MB⁩, bez účtu.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@ Text přibývá nad malou bublinou. Kliknutím na něj diktování zastavíte a 
 
 ## 73 jazyků
 
-Vyberte si svůj, nebo nechte „Auto“, ať ho pozná mezi těmi, které máte. Každá skupina jazyků je jedno stažení o velikosti 30 až 40 MB a pak vše funguje bez internetu.
+Vyberte si svůj, nebo nechte „Auto“, ať ho pozná mezi těmi, které máte. Každá skupina jazyků je jedno stažení o velikosti 30 až ⁦40 MB⁩ a pak vše funguje bez internetu.
 
 ## Váš hlas zůstává u vás
 
@@ -41,7 +41,7 @@ Tmavý a světlý motiv, vlastní klávesová zkratka, tlačítko pro Stream Dec
 - Podržte zkratku, mluvte, pusťte: text je napsaný
 - Stiskněte ji jednou, mluvte, stiskněte znovu: totéž, ale s volnýma rukama
 - Klikněte na přibývající text: zastaví se a můžete ho upravit
-- Esc: nic se nenapíše
+- ⁦Esc / Ctrl+Shift+Backspace⁩: nic se nenapíše
 
 ## Tři kroky
 

@@ -5,7 +5,7 @@
 <p align="center"><b>Bibêjin. Tê nivîsandin.</b><br>
 Bişkokekê pêlkirî bihêlin, biaxivin, berdin. Peyvên we li cihê ku nîşanker lê ye xuya dibin, di her bernameya Windows de.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Ji bo Windows daxin</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ku/">kamikazi951.github.io/TinyDictation/ku/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Ji bo Windows daxin</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ku/">⁦kamikazi951.github.io/TinyDictation/ku/⁩</a><br>
 Belaş û çavkanî-vekirî. ⁦2.8 MB⁩, bê hesab.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@ Nivîs li ser şerîteke biçûk mezin dibe. Ji bo rawestandinê û guhertina pe
 
 ## 73 ziman
 
-Zimanê xwe hilbijêrin, an bihêlin “Xweber” wî di nav zimanên we de bibîne. Her koma zimanan daxistineke 30 heta 40 MB ye, û paşê bê înternet dixebite.
+Zimanê xwe hilbijêrin, an bihêlin “Xweber” wî di nav zimanên we de bibîne. Her koma zimanan daxistineke 30 heta ⁦40 MB⁩ ye, û paşê bê înternet dixebite.
 
 ## Dengê we li cem we dimîne
 
@@ -41,7 +41,7 @@ Temaya tarî û ronî, kurterêya we bi xwe, bişkokek ji bo Stream Deck û Open
 - Kurterêyê pêlkirî bihêlin, biaxivin, berdin: nivîs tê nivîsandin
 - Carekê pêl bikin, biaxivin, dîsa pêl bikin: heman tişt, bi destên azad
 - Li nivîsa zindî bitikînin: ew radiweste, û hûn dikarin wê biguherînin
-- Esc: tiştek nayê nivîsandin
+- ⁦Esc / Ctrl+Shift+Backspace⁩: tiştek nayê nivîsandin
 
 ## Sê gav
 

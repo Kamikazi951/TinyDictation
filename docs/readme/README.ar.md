@@ -5,7 +5,7 @@
 <p align="center"><b>قلها، فتُكتب.</b><br>
 اضغط باستمرار على مفتاح وتحدث ثم ارفع يدك. تظهر كلماتك عند مؤشر الكتابة، في أي برنامج على Windows.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>تنزيل لنظام Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ar/">kamikazi951.github.io/TinyDictation/ar/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>تنزيل لنظام Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ar/">⁦kamikazi951.github.io/TinyDictation/ar/⁩</a><br>
 مجاني ومفتوح المصدر. ⁦2.8 MB⁩، دون حساب.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 لغة
 
-اختر لغتك، أو دع الوضع «تلقائي» يتعرف عليها من بين اللغات الموجودة لديك. كل مجموعة لغات تنزيل واحد من 30 إلى 40 MB، ثم تعمل دون إنترنت.
+اختر لغتك، أو دع الوضع «تلقائي» يتعرف عليها من بين اللغات الموجودة لديك. كل مجموعة لغات تنزيل واحد من 30 إلى ⁦40 MB⁩، ثم تعمل دون إنترنت.
 
 ## صوتك يبقى عندك
 
@@ -41,7 +41,7 @@
 - اضغط الاختصار باستمرار وتحدث ثم ارفع يدك: يُكتب النص
 - اضغطه مرة وتحدث ثم اضغطه ثانية: النتيجة نفسها ويداك حرتان
 - انقر على النص المباشر: يتوقف، ويمكنك تعديله
-- Esc: لا يُكتب شيء
+- ⁦Esc / Ctrl+Shift+Backspace⁩: لا يُكتب شيء
 
 ## ثلاث خطوات
 

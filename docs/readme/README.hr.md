@@ -5,7 +5,7 @@
 <p align="center"><b>Recite. I već je napisano.</b><br>
 Držite tipku, govorite, pustite. Vaše se riječi pojavljuju ondje gdje je kursor, u bilo kojem programu za Windows.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Preuzmi za Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/hr/">kamikazi951.github.io/TinyDictation/hr/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Preuzmi za Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/hr/">⁦kamikazi951.github.io/TinyDictation/hr/⁩</a><br>
 Besplatno i otvorenog koda. ⁦2.8 MB⁩, bez računa.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@ Tekst raste iznad male trakice. Kliknite ga da biste stali i promijenili riječ 
 
 ## 73 jezika
 
-Odaberite svoj ili pustite da ga Auto prepozna među onima koje imate. Svaka skupina jezika jedno je preuzimanje od 30 do 40 MB, a zatim radi bez interneta.
+Odaberite svoj ili pustite da ga Auto prepozna među onima koje imate. Svaka skupina jezika jedno je preuzimanje od 30 do ⁦40 MB⁩, a zatim radi bez interneta.
 
 ## Vaš glas ostaje kod vas
 
@@ -41,7 +41,7 @@ Tamna i svijetla tema, vlastiti prečac, gumb za Stream Deck i OpenDeck te među
 - Držite prečac, govorite, pustite: tekst je napisan
 - Pritisnite ga jednom, govorite, pritisnite opet: isto, ali slobodnih ruku
 - Kliknite tekst uživo: zaustavlja se i možete ga promijeniti
-- Esc: ništa se ne upisuje
+- ⁦Esc / Ctrl+Shift+Backspace⁩: ništa se ne upisuje
 
 ## Tri koraka
 

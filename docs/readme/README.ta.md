@@ -5,7 +5,7 @@
 <p align="center"><b>சொல்லுங்கள். எழுதப்படும்.</b><br>
 ஒரு விசையைப் பிடித்துப் பேசவும், பிறகு விடவும். எந்த Windows நிரலிலும், கர்சர் இருக்கும் இடத்தில் உங்கள் சொற்கள் தோன்றும்.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows-க்குப் பதிவிறக்கு</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ta/">kamikazi951.github.io/TinyDictation/ta/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows-க்குப் பதிவிறக்கு</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ta/">⁦kamikazi951.github.io/TinyDictation/ta/⁩</a><br>
 இலவசம், திறந்த மூலம். ⁦2.8 MB⁩, கணக்கு தேவையில்லை.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 மொழிகள்
 
-உங்கள் மொழியைத் தேர்ந்தெடுக்கவும், அல்லது உங்களிடம் உள்ளவற்றில் எது என்பதைத் “தானியங்கு” கண்டறியட்டும். ஒவ்வொரு மொழிக் குழுவும் 30 முதல் 40 MB அளவுள்ள ஒரே பதிவிறக்கம்; பிறகு அது இணையம் இல்லாமல் செயல்படும்.
+உங்கள் மொழியைத் தேர்ந்தெடுக்கவும், அல்லது உங்களிடம் உள்ளவற்றில் எது என்பதைத் “தானியங்கு” கண்டறியட்டும். ஒவ்வொரு மொழிக் குழுவும் 30 முதல் ⁦40 MB⁩ அளவுள்ள ஒரே பதிவிறக்கம்; பிறகு அது இணையம் இல்லாமல் செயல்படும்.
 
 ## உங்கள் குரல் உங்களிடமே இருக்கும்
 
@@ -41,7 +41,7 @@
 - குறுக்குவழியைப் பிடித்துப் பேசி விடவும்: உரை எழுதப்படும்
 - ஒருமுறை தட்டி, பேசி, மீண்டும் தட்டவும்: அதே பலன், கைகளுக்கு ஓய்வு
 - நேரடி உரையைக் கிளிக் செய்யவும்: அது நிற்கும், நீங்கள் அதை மாற்றலாம்
-- Esc: எதுவும் எழுதப்படாது
+- ⁦Esc / Ctrl+Shift+Backspace⁩: எதுவும் எழுதப்படாது
 
 ## மூன்று படிகள்
 

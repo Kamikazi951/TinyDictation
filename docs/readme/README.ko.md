@@ -5,7 +5,7 @@
 <p align="center"><b>말하면, 입력돼요.</b><br>
 키를 누르고, 말하고, 놓으세요. 어떤 Windows 프로그램에서든 커서가 있는 곳에 말한 내용이 나타나요.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows용 다운로드</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ko/">kamikazi951.github.io/TinyDictation/ko/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows용 다운로드</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ko/">⁦kamikazi951.github.io/TinyDictation/ko/⁩</a><br>
 무료 오픈 소스. ⁦2.8 MB⁩, 계정이 필요 없어요.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73개 언어
 
-내 언어를 고르거나, ‘자동’이 받아 둔 언어 중에서 알아내게 하세요. 언어 묶음마다 30~40 MB를 한 번만 다운로드하면 그다음엔 인터넷 없이 작동해요.
+내 언어를 고르거나, ‘자동’이 받아 둔 언어 중에서 알아내게 하세요. 언어 묶음마다 30~⁦40 MB⁩를 한 번만 다운로드하면 그다음엔 인터넷 없이 작동해요.
 
 ## 목소리는 내 곁에만
 
@@ -41,7 +41,7 @@
 - 바로 가기 키를 누른 채 말하고 놓기: 텍스트가 입력돼요
 - 한 번 누르고, 말하고, 다시 누르기: 똑같이 되고 두 손은 자유로워요
 - 실시간 텍스트 클릭: 멈추고, 고칠 수 있어요
-- Esc: 아무것도 입력하지 않아요
+- ⁦Esc / Ctrl+Shift+Backspace⁩: 아무것도 입력하지 않아요
 
 ## 세 단계
 

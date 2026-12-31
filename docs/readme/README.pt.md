@@ -5,7 +5,7 @@
 <p align="center"><b>Fale. Está digitado.</b><br>
 Segure uma tecla, fale e solte. Suas palavras aparecem onde está o cursor, em qualquer programa do Windows.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Baixar para Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/pt/">kamikazi951.github.io/TinyDictation/pt/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Baixar para Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/pt/">⁦kamikazi951.github.io/TinyDictation/pt/⁩</a><br>
 Gratuito e de código aberto. ⁦2.8 MB⁩, sem conta.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@ O texto vai crescendo acima de uma pequena barra. Clique nele para parar e mudar
 
 ## 73 idiomas
 
-Escolha o seu, ou deixe o Auto descobrir entre os que você tem. Cada grupo de idiomas é um único download de 30 a 40 MB, e depois funciona sem internet.
+Escolha o seu, ou deixe o Auto descobrir entre os que você tem. Cada grupo de idiomas é um único download de 30 a ⁦40 MB⁩, e depois funciona sem internet.
 
 ## Sua voz fica com você
 
@@ -41,7 +41,7 @@ Tema escuro e claro, seu próprio atalho, um botão para Stream Deck e OpenDeck,
 - Segure o atalho, fale e solte: o texto é digitado
 - Toque uma vez, fale e toque de novo: o mesmo, com as mãos livres
 - Clique no texto ao vivo: ele para, e você pode mudá-lo
-- Esc: nada é digitado
+- ⁦Esc / Ctrl+Shift+Backspace⁩: nada é digitado
 
 ## Três passos
 

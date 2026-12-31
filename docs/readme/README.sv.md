@@ -5,7 +5,7 @@
 <p align="center"><b>Säg det. Så skrivs det.</b><br>
 Håll ned en tangent, tala, släpp. Orden dyker upp där markören står, i vilket Windows-program som helst.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Ladda ned för Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/sv/">kamikazi951.github.io/TinyDictation/sv/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Ladda ned för Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/sv/">⁦kamikazi951.github.io/TinyDictation/sv/⁩</a><br>
 Gratis och öppen källkod. ⁦2.8 MB⁩, inget konto.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@ Texten växer fram ovanför en liten bubbla. Klicka på texten för att stoppa o
 
 ## 73 språk
 
-Välj ditt, eller låt Auto lista ut vilket av dina språk det är. Varje grupp av språk är en nedladdning på 30 till 40 MB, och sedan fungerar det utan internet.
+Välj ditt, eller låt Auto lista ut vilket av dina språk det är. Varje grupp av språk är en nedladdning på 30 till ⁦40 MB⁩, och sedan fungerar det utan internet.
 
 ## Din röst stannar hos dig
 
@@ -41,7 +41,7 @@ Mörkt och ljust tema, ditt eget kortkommando, en knapp för Stream Deck och Ope
 - Håll ned kortkommandot, tala, släpp: texten skrivs
 - Tryck en gång, tala, tryck igen: samma sak, med händerna fria
 - Klicka på texten medan den växer: den stannar och du kan ändra den
-- Esc: ingenting skrivs
+- ⁦Esc / Ctrl+Shift+Backspace⁩: ingenting skrivs
 
 ## Tre steg
 

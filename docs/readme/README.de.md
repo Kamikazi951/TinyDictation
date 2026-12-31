@@ -5,7 +5,7 @@
 <p align="center"><b>Gesagt. Geschrieben.</b><br>
 Taste halten, sprechen, loslassen. Ihre Worte erscheinen dort, wo Ihr Cursor steht, in jedem Windows-Programm.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Für Windows herunterladen</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/de/">kamikazi951.github.io/TinyDictation/de/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Für Windows herunterladen</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/de/">⁦kamikazi951.github.io/TinyDictation/de/⁩</a><br>
 Kostenlos und Open Source. ⁦2.8 MB⁩, kein Konto.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@ Der Text wächst über einer kleinen Leiste. Klicken Sie auf den Text, um anzuha
 
 ## 73 Sprachen
 
-Wählen Sie Ihre Sprache, oder lassen Sie „Auto“ sie unter Ihren geladenen Sprachen erkennen. Jede Sprachgruppe ist ein einziger Download von 30 bis 40 MB, danach funktioniert sie ohne Internet.
+Wählen Sie Ihre Sprache, oder lassen Sie „Auto“ sie unter Ihren geladenen Sprachen erkennen. Jede Sprachgruppe ist ein einziger Download von 30 bis ⁦40 MB⁩, danach funktioniert sie ohne Internet.
 
 ## Ihre Stimme bleibt bei Ihnen
 
@@ -41,7 +41,7 @@ Dunkles und helles Design, Ihr eigenes Tastenkürzel, eine Taste für Stream Dec
 - Tastenkürzel halten, sprechen, loslassen: Der Text wird geschrieben
 - Einmal drücken, sprechen, noch einmal drücken: dasselbe, mit freien Händen
 - Auf den Live-Text klicken: Er hält an, und Sie können ihn ändern
-- Esc: Es wird nichts geschrieben
+- ⁦Esc / Ctrl+Shift+Backspace⁩: Es wird nichts geschrieben
 
 ## Drei Schritte
 

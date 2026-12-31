@@ -5,7 +5,7 @@
 <p align="center"><b>Thojeni. U shkrua.</b><br>
 Mbani shtypur një tast, flisni, lëshojeni. Fjalët tuaja shfaqen aty ku është kursori, në çdo program të Windows.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Shkarko për Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/sq/">kamikazi951.github.io/TinyDictation/sq/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Shkarko për Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/sq/">⁦kamikazi951.github.io/TinyDictation/sq/⁩</a><br>
 Falas dhe me kod të hapur. ⁦2.8 MB⁩, pa llogari.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@ Teksti rritet mbi një shirit të vogël. Klikoni mbi tekst për të ndaluar dhe
 
 ## 73 gjuhë
 
-Zgjidhni tuajën, ose lëreni Auto ta gjejë mes atyre që keni. Çdo grup gjuhësh është një shkarkim i vetëm prej 30 deri në 40 MB, dhe pastaj funksionon pa internet.
+Zgjidhni tuajën, ose lëreni Auto ta gjejë mes atyre që keni. Çdo grup gjuhësh është një shkarkim i vetëm prej 30 deri në ⁦40 MB⁩, dhe pastaj funksionon pa internet.
 
 ## Zëri juaj mbetet te ju
 
@@ -41,7 +41,7 @@ Temë e errët dhe e çelët, shkurtorja juaj, një buton për Stream Deck dhe O
 - Mbani shtypur shkurtoren, flisni, lëshojeni: teksti shkruhet
 - Shtypeni një herë, flisni, shtypeni përsëri: e njëjta gjë, me duar të lira
 - Klikoni mbi tekstin live: ai ndalon dhe mund ta ndryshoni
-- Esc: nuk shkruhet asgjë
+- ⁦Esc / Ctrl+Shift+Backspace⁩: nuk shkruhet asgjë
 
 ## Tre hapa
 

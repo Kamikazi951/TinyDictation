@@ -5,7 +5,7 @@
 <p align="center"><b>แค่พูด ก็พิมพ์ให้แล้ว</b><br>
 กดปุ่มค้างไว้ พูด แล้วปล่อย คำพูดของคุณจะปรากฏตรงที่เคอร์เซอร์อยู่ ในทุกโปรแกรมของ Windows</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>ดาวน์โหลดสำหรับ Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/th/">kamikazi951.github.io/TinyDictation/th/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>ดาวน์โหลดสำหรับ Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/th/">⁦kamikazi951.github.io/TinyDictation/th/⁩</a><br>
 ฟรีและเป็นโอเพนซอร์ส ⁦2.8 MB⁩ ไม่ต้องมีบัญชี</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 ภาษา
 
-เลือกภาษาของคุณ หรือให้ “อัตโนมัติ” ฟังเองว่าเป็นภาษาไหนในบรรดาภาษาที่คุณมี ภาษาแต่ละกลุ่มดาวน์โหลดเพียงครั้งเดียว ขนาด 30 ถึง 40 MB จากนั้นก็ใช้ได้โดยไม่ต้องต่ออินเทอร์เน็ต
+เลือกภาษาของคุณ หรือให้ “อัตโนมัติ” ฟังเองว่าเป็นภาษาไหนในบรรดาภาษาที่คุณมี ภาษาแต่ละกลุ่มดาวน์โหลดเพียงครั้งเดียว ขนาด 30 ถึง ⁦40 MB⁩ จากนั้นก็ใช้ได้โดยไม่ต้องต่ออินเทอร์เน็ต
 
 ## เสียงของคุณอยู่กับคุณ
 
@@ -41,7 +41,7 @@
 - กดปุ่มลัดค้างไว้ พูด แล้วปล่อย: ข้อความจะถูกพิมพ์
 - กดหนึ่งครั้ง พูด แล้วกดอีกครั้ง: ได้ผลเหมือนกัน โดยที่มือว่าง
 - คลิกข้อความสด: ข้อความจะหยุด แล้วคุณแก้ไขได้
-- Esc: ไม่พิมพ์อะไรเลย
+- ⁦Esc / Ctrl+Shift+Backspace⁩: ไม่พิมพ์อะไรเลย
 
 ## สามขั้นตอน
 

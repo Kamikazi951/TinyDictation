@@ -1,5 +1,5 @@
 //! A list of choices that opens under a row of the settings window. Drawn by us, because Windows' own menus neither move nor scroll nicely.
-use crate::{fetch, gfx::{Canvas, Rect, Spring, see}, panel::{Look, Row}, settings::{Settings, THEMES}, words::{self, t}};
+use crate::{overlay::right_to_left, fetch, gfx::{Canvas, Rect, Spring, see}, panel::{Look, Row}, settings::{Settings, THEMES}, words::{self, t}};
 use dictation_core::langs::{self, AUTO, LANGS};
 use windows::core::Result;
 
@@ -30,7 +30,7 @@ fn fits(name: &str, find: &str) -> bool { let (n, f) = (name.to_lowercase(), fin
 fn language(code: &str) -> Option<&'static str> { langs::find(code).map(|l| l.language()) }
 /// The languages of the program's own texts.
 fn displays(s: &Settings, find: &str) -> Vec<Item> {
-    let mut all: Vec<Item> = words::all().filter(|w| fits(w.1, find) || langs::find(w.0).is_some_and(|l| fits(l.name, find))).map(|w| Item { key: w.0.into(), name: w.1.into(), note: String::new(), kind: Kind::Pick, on: s.display == w.0 }).collect();
+    let mut all: Vec<Item> = words::all().filter(|w| fits(w.1, find) || fits(words::english_name(w.0), find)).map(|w| Item { key: w.0.into(), name: w.1.into(), note: String::new(), kind: Kind::Pick, on: s.display == w.0 }).collect();
     all.sort_by_key(|i| i.name.to_lowercase());
     if find.is_empty() { all.insert(0, Item { key: String::new(), name: t("theme_windows").into(), note: String::new(), kind: Kind::Pick, on: s.display.is_empty() }); }
     if all.is_empty() { all.push(head(t("not_found"))); }
@@ -169,7 +169,7 @@ impl List {
                     c.line((r.x + 23.5, y + 3.5), (r.x + 26.5, y + 6.5), 1.6, see(l.quiet, k));
                     c.edge(Rect::middle(r.x + 19.5, y - 0.5, 11.0, 11.0), 5.5, 1.5, see(l.quiet, k));
                     let w = if self.find.is_empty() { c.say_in(t("search"), 13.5, 400, r.x + 38.0, y, r.w - 54.0, see(l.quiet, k * 0.8))?; 0.0 } else { c.say(&self.find, 13.5, 400, r.x + 36.0, y, see(l.text, k))? };
-                    c.fill(Rect::middle(r.x + 34.8 + w, y, 1.5, 16.0), 0.7, see(l.on, k));
+                    c.fill(Rect::middle(r.x + 34.8 + if right_to_left(&self.find) == words::rtl() { w } else { 0.0 }, y, 1.5, 16.0), 0.7, see(l.on, k));
                 }
                 c.line((r.x + 1.0, r.y + BAR), (r.x + r.w - 1.0, r.y + BAR), 1.0, see(l.line, k));
             }

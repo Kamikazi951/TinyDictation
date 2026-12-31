@@ -122,7 +122,7 @@ impl Panel {
         l.at(self.row(l.row), HEIGHT, x, y)
     }
 
-    /// Draws it all. True while something still moves. `trouble` is said under the shortcut.
+    /// Draws it all. True while something still moves. `trouble` is the key of what is said under the shortcut.
     pub fn show(&mut self, s: &Settings, startup: bool, trouble: Option<&str>, smooth: bool) -> Result<bool> {
         let now = Instant::now();
         let dt = now.duration_since(self.last).as_secs_f32().min(0.05);
@@ -256,7 +256,7 @@ impl Panel {
             if self.ring && self.focus == r { c.edge(b.grow(-3.0), 10.0, 2.0, l.on); }
             let choosing = self.choosing.filter(|_| r == Row::Key);
             let (title, about) = match r {
-                Row::Key => (t("shortcut"), if choosing.is_some() { t("shortcut_press") } else { trouble.unwrap_or(t("shortcut_about")) }),
+                Row::Key => (t("shortcut"), if choosing.is_some() { t("shortcut_press") } else { t(trouble.unwrap_or("shortcut_about")) }),
                 Row::Mic => (t("mic"), t("mic_about")),
                 Row::Language => (t("speech"), language.as_str()),
                 Row::Live => (t("live"), t("live_about")),
@@ -327,13 +327,13 @@ impl Panel {
 }
 impl Drop for Panel { fn drop(&mut self) { unsafe { let _ = DestroyWindow(self.window); } } }
 
-fn getting(code: &str) -> String { langs::find(code).map_or_else(|| t("getting_ready").into(), |l| fill("getting", &[("language", words::language_of(l))])) }
+fn getting(code: &str) -> String { langs::find(code).map_or_else(|| t("getting_ready").into(), |l| fill("getting", &[("language", &words::apart(words::language_of(l)))])) }
 /// One line on what the language choice means now.
 fn about_language(s: &Settings) -> String {
     if let Some((l, p)) = LANGS.iter().find_map(|l| Some((l, fetch::progress(l.code)?))) { return format!("{} · {:.0}%", getting(l.code), p * 100.0); }
     if let Some(p) = fetch::progress(AUTO) { return format!("{} · {:.0}%", t("getting_ready"), p * 100.0); }
     if s.lang != AUTO { return t(if fetch::missing(&s.lang).is_empty() { "offline" } else { "needs_download" }).into(); }
-    let here: Vec<_> = s.candidates().into_iter().filter(|l| fetch::path(l.model).is_some()).map(words::language_of).collect();
+    let here: Vec<_> = s.candidates().into_iter().filter(|l| fetch::path(l.model).is_some()).map(|l| words::apart(words::language_of(l))).collect();
     if here.is_empty() || !fetch::missing(AUTO).is_empty() { return t("no_language").into(); }
     let more = if here.len() > 3 { format!(" +{}", here.len() - 3) } else { String::new() };
     fill("hears", &[("list", &(here[..here.len().min(3)].join(", ") + &more))])

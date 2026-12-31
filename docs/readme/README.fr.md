@@ -5,7 +5,7 @@
 <p align="center"><b>Dites-le. C’est écrit.</b><br>
 Maintenez une touche, parlez, relâchez. Vos mots apparaissent là où se trouve votre curseur, dans n’importe quel programme Windows.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Télécharger pour Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/fr/">kamikazi951.github.io/TinyDictation/fr/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Télécharger pour Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/fr/">⁦kamikazi951.github.io/TinyDictation/fr/⁩</a><br>
 Gratuit et open source. ⁦2.8 MB⁩, sans compte.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@ Le texte s’affiche peu à peu au-dessus d’une petite barre. Cliquez dessus p
 
 ## 73 langues
 
-Choisissez la vôtre, ou laissez Auto la trouver parmi celles que vous avez. Chaque groupe de langues demande un seul téléchargement de 30 à 40 MB, puis fonctionne sans Internet.
+Choisissez la vôtre, ou laissez Auto la trouver parmi celles que vous avez. Chaque groupe de langues demande un seul téléchargement de 30 à ⁦40 MB⁩, puis fonctionne sans Internet.
 
 ## Votre voix reste chez vous
 
@@ -41,7 +41,7 @@ Un thème sombre et un thème clair, votre propre raccourci, un bouton pour Stre
 - Maintenez le raccourci, parlez, relâchez : le texte est écrit
 - Appuyez une fois, parlez, appuyez de nouveau : même résultat, les mains libres
 - Cliquez sur le texte en direct : il s’arrête, et vous pouvez le modifier
-- Esc : rien n’est écrit
+- ⁦Esc / Ctrl+Shift+Backspace⁩ : rien n’est écrit
 
 ## Trois étapes
 

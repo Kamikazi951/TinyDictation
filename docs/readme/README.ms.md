@@ -5,7 +5,7 @@
 <p align="center"><b>Sebut sahaja. Ia ditaip.</b><br>
 Tahan kekunci, bercakap, lepaskan. Kata-kata anda muncul di tempat kursor berada, dalam mana-mana program Windows.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Muat turun untuk Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ms/">kamikazi951.github.io/TinyDictation/ms/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Muat turun untuk Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ms/">⁦kamikazi951.github.io/TinyDictation/ms/⁩</a><br>
 Percuma dan sumber terbuka. ⁦2.8 MB⁩, tanpa akaun.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@ Teks bertambah di atas sebuah bar kecil. Klik teks itu untuk berhenti dan menuka
 
 ## 73 bahasa
 
-Pilih bahasa anda, atau biarkan Auto mengenal pasti antara bahasa yang anda ada. Setiap kumpulan bahasa ialah satu muat turun sebesar 30 hingga 40 MB, dan selepas itu ia berfungsi tanpa internet.
+Pilih bahasa anda, atau biarkan Auto mengenal pasti antara bahasa yang anda ada. Setiap kumpulan bahasa ialah satu muat turun sebesar 30 hingga ⁦40 MB⁩, dan selepas itu ia berfungsi tanpa internet.
 
 ## Suara anda kekal dengan anda
 
@@ -41,7 +41,7 @@ Tema gelap dan cerah, pintasan anda sendiri, butang untuk Stream Deck dan OpenDe
 - Tahan pintasan, bercakap, lepaskan: teks ditaip
 - Tekan sekali, bercakap, tekan lagi: hasil yang sama, tangan anda bebas
 - Klik teks langsung: ia berhenti, dan anda boleh mengubahnya
-- Esc: tiada apa-apa ditaip
+- ⁦Esc / Ctrl+Shift+Backspace⁩: tiada apa-apa ditaip
 
 ## Tiga langkah
 

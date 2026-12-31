@@ -5,7 +5,7 @@
 <p align="center"><b>Aýdyň. Ýazylýar.</b><br>
 Düwmä basyp saklaň, gürläň, goýberiň. Sözleriňiz islendik Windows programmasynda kursoryň duran ýerinde peýda bolýar.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows üçin ýükläň</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/tk/">kamikazi951.github.io/TinyDictation/tk/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows üçin ýükläň</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/tk/">⁦kamikazi951.github.io/TinyDictation/tk/⁩</a><br>
 Mugt we açyk kodly. ⁦2.8 MB⁩, hasap gerek däl.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@ Tekst kiçijik zolagyň üstünde artyp barýar. Durmak we bir sözi üýtgetmek
 
 ## 73 dil
 
-Öz diliňizi saýlaň ýa-da goý, “Awtomatik” ony sizdäki dilleriň arasyndan tapsyn. Her dil topary 30-dan 40 MB-a çenli bir ýüklemedir, soňra internetsiz işleýär.
+Öz diliňizi saýlaň ýa-da goý, “Awtomatik” ony sizdäki dilleriň arasyndan tapsyn. Her dil topary 30-dan ⁦40 MB⁩-a çenli bir ýüklemedir, soňra internetsiz işleýär.
 
 ## Sesiňiz özüňizde galýar
 
@@ -41,7 +41,7 @@ Garaňky we ýagty tema, öz gysga ýoluňyz, Stream Deck we OpenDeck üçin dü
 - Gysga ýola basyp saklaň, gürläň, goýberiň: tekst ýazylýar
 - Bir gezek basyň, gürläň, ýene basyň: şol bir netije, elleriňiz boş
 - Janly tekste basyň: ol durýar we ony üýtgedip bilersiňiz
-- Esc: hiç zat ýazylmaýar
+- ⁦Esc / Ctrl+Shift+Backspace⁩: hiç zat ýazylmaýar
 
 ## Üç ädim
 

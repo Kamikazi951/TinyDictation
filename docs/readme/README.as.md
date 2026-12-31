@@ -5,7 +5,7 @@
 <p align="center"><b>মুখেৰে কওক। লিখা হৈ যাব।</b><br>
 এটা কী টিপি ধৰক, কওক, এৰি দিয়ক। Windows-ৰ যিকোনো প্ৰগ্ৰামত, য'ত আপোনাৰ কাৰ্ছৰ আছে, তাতেই আপোনাৰ কথাবোৰ ওলায়।</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows-ৰ বাবে ডাউনল'ড কৰক</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/as/">kamikazi951.github.io/TinyDictation/as/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows-ৰ বাবে ডাউনল'ড কৰক</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/as/">⁦kamikazi951.github.io/TinyDictation/as/⁩</a><br>
 বিনামূলীয়া আৰু মুক্ত উৎস। ⁦2.8 MB⁩, একাউণ্ট নালাগে।</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73টা ভাষা
 
-আপোনাৰ ভাষা বাছক, নাইবা আপোনাৰ লগত থকা ভাষাবোৰৰ মাজৰ পৰা “নিজে নিজে” বিকল্পটোক চিনিবলৈ দিয়ক। ভাষাৰ প্ৰতিটো গোট 30ৰ পৰা 40 MB-ৰ এটা ডাউনল'ড, তাৰ পিছত ই ইণ্টাৰনেট নোহোৱাকৈ চলে।
+আপোনাৰ ভাষা বাছক, নাইবা আপোনাৰ লগত থকা ভাষাবোৰৰ মাজৰ পৰা “নিজে নিজে” বিকল্পটোক চিনিবলৈ দিয়ক। ভাষাৰ প্ৰতিটো গোট 30ৰ পৰা ⁦40 MB⁩-ৰ এটা ডাউনল'ড, তাৰ পিছত ই ইণ্টাৰনেট নোহোৱাকৈ চলে।
 
 ## আপোনাৰ মাত আপোনাৰ লগতেই থাকে
 
@@ -41,7 +41,7 @@
 - শ্বৰ্টকাট টিপি ধৰক, কওক, এৰি দিয়ক: লিখা হৈ যায়
 - এবাৰ টিপক, কওক, আকৌ টিপক: একেটা কাম, হাত মুকলি
 - লাইভ পাঠত ক্লিক কৰক: ই ৰৈ যায়, আৰু আপুনি সলাব পাৰে
-- Esc: একো লিখা নহয়
+- ⁦Esc / Ctrl+Shift+Backspace⁩: একো লিখা নহয়
 
 ## তিনিটা পদক্ষেপ
 

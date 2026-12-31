@@ -5,7 +5,7 @@
 <p align="center"><b>Si det. Så er det skrevet.</b><br>
 Hold inne en tast, snakk, slipp. Ordene dukker opp der markøren står, i alle Windows-programmer.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Last ned for Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/no/">kamikazi951.github.io/TinyDictation/no/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Last ned for Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/no/">⁦kamikazi951.github.io/TinyDictation/no/⁩</a><br>
 Gratis og åpen kildekode. ⁦2.8 MB⁩, ingen konto.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@ Teksten vokser fram over en liten boble. Klikk på teksten for å stoppe og endr
 
 ## 73 språk
 
-Velg ditt, eller la Auto finne ut hvilket av språkene dine det er. Hver gruppe av språk er én nedlasting på 30 til 40 MB, og deretter virker det uten internett.
+Velg ditt, eller la Auto finne ut hvilket av språkene dine det er. Hver gruppe av språk er én nedlasting på 30 til ⁦40 MB⁩, og deretter virker det uten internett.
 
 ## Stemmen din blir hos deg
 
@@ -41,7 +41,7 @@ Mørkt og lyst tema, din egen hurtigtast, en knapp for Stream Deck og OpenDeck, 
 - Hold inne hurtigtasten, snakk, slipp: Teksten blir skrevet
 - Trykk én gang, snakk, trykk igjen: det samme, med hendene fri
 - Klikk på teksten mens den vokser: Den stopper, og du kan endre den
-- Esc: Ingenting blir skrevet
+- ⁦Esc / Ctrl+Shift+Backspace⁩: Ingenting blir skrevet
 
 ## Tre trinn
 

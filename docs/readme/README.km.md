@@ -5,7 +5,7 @@
 <p align="center"><b>គ្រាន់តែនិយាយ អក្សរក៏ចេញមក។</b><br>
 សង្កត់គ្រាប់ចុច និយាយ រួចលែងវិញ។ ពាក្យរបស់អ្នកនឹងបង្ហាញនៅត្រង់ទស្សន៍ទ្រនិច ក្នុងគ្រប់កម្មវិធី Windows។</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>ទាញយកសម្រាប់ Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/km/">kamikazi951.github.io/TinyDictation/km/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>ទាញយកសម្រាប់ Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/km/">⁦kamikazi951.github.io/TinyDictation/km/⁩</a><br>
 ឥតគិតថ្លៃ និងប្រភពកូដបើកចំហ។ ⁦2.8 MB⁩ មិនបាច់មានគណនី។</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 ភាសា
 
-ជ្រើសរើសភាសារបស់អ្នក ឬឱ្យ “អូតូ” ស្គាល់ដោយខ្លួនឯងក្នុងចំណោមភាសាដែលអ្នកមាន។ ភាសាមួយក្រុមៗត្រូវទាញយកតែម្ដង ទំហំពី 30 ទៅ 40 MB បន្ទាប់មកប្រើបានដោយមិនបាច់មានអ៊ីនធឺណិត។
+ជ្រើសរើសភាសារបស់អ្នក ឬឱ្យ “អូតូ” ស្គាល់ដោយខ្លួនឯងក្នុងចំណោមភាសាដែលអ្នកមាន។ ភាសាមួយក្រុមៗត្រូវទាញយកតែម្ដង ទំហំពី 30 ទៅ ⁦40 MB⁩ បន្ទាប់មកប្រើបានដោយមិនបាច់មានអ៊ីនធឺណិត។
 
 ## សំឡេងរបស់អ្នកនៅជាមួយអ្នក
 
@@ -41,7 +41,7 @@
 - សង្កត់ផ្លូវកាត់ និយាយ រួចលែង៖ អត្ថបទត្រូវបានវាយ
 - ចុចម្ដង និយាយ រួចចុចម្ដងទៀត៖ ដូចគ្នា ហើយដៃអ្នកនៅទំនេរ
 - ចុចលើអក្សរផ្ទាល់៖ វាឈប់ ហើយអ្នកអាចកែបាន
-- Esc៖ គ្មានអ្វីត្រូវបានវាយទេ
+- ⁦Esc / Ctrl+Shift+Backspace⁩៖ គ្មានអ្វីត្រូវបានវាយទេ
 
 ## បីជំហាន
 

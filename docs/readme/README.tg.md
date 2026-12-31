@@ -5,7 +5,7 @@
 <p align="center"><b>Гӯед. Навишта шуд.</b><br>
 Тугмаро нигоҳ доред, гап занед, раҳо кунед. Суханони шумо дар ҳамон ҷое пайдо мешаванд, ки курсор ҳаст, дар ҳар барномаи Windows.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Боргирӣ барои Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/tg/">kamikazi951.github.io/TinyDictation/tg/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Боргирӣ барои Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/tg/">⁦kamikazi951.github.io/TinyDictation/tg/⁩</a><br>
 Ройгон ва бо рамзи кушода. ⁦2.8 MB⁩, бе ҳисоб.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 забон
 
-Забони худро интихоб кунед ё гузоред, ки «Худкор» онро аз байни забонҳои доштаатон ёбад. Ҳар гурӯҳи забонҳо як боргирии 30 то 40 MB аст ва баъд бе интернет кор мекунад.
+Забони худро интихоб кунед ё гузоред, ки «Худкор» онро аз байни забонҳои доштаатон ёбад. Ҳар гурӯҳи забонҳо як боргирии 30 то ⁦40 MB⁩ аст ва баъд бе интернет кор мекунад.
 
 ## Овози шумо бо шумо мемонад
 
@@ -41,7 +41,7 @@
 - Миёнбурро нигоҳ доред, гап занед, раҳо кунед: матн навишта мешавад
 - Онро як бор пахш кунед, гап занед, боз пахш кунед: ҳамон натиҷа, вале дастонатон озоданд
 - Матни зиндаро клик кунед: он меистад ва шумо онро иваз карда метавонед
-- Esc: ҳеҷ чиз навишта намешавад
+- ⁦Esc / Ctrl+Shift+Backspace⁩: ҳеҷ чиз навишта намешавад
 
 ## Се қадам
 

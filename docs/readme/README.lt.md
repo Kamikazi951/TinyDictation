@@ -5,7 +5,7 @@
 <p align="center"><b>Pasakykite. Ir jau parašyta.</b><br>
 Laikykite nuspaudę klavišą, kalbėkite, atleiskite. Jūsų žodžiai atsiranda ten, kur yra žymeklis, bet kurioje Windows programoje.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Atsisiųsti Windows sistemai</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/lt/">kamikazi951.github.io/TinyDictation/lt/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Atsisiųsti Windows sistemai</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/lt/">⁦kamikazi951.github.io/TinyDictation/lt/⁩</a><br>
 Nemokama ir atvirojo kodo. ⁦2.8 MB⁩, be paskyros.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@ Tekstas auga virš mažos juostelės. Spustelėkite tekstą, kad sustabdytumėte
 
 ## 73 kalbos
 
-Pasirinkite savo kalbą arba leiskite parinkčiai „Automatinė“ atpažinti, kuri iš jūsų turimų kalbų tai yra. Kiekviena kalbų grupė yra vienas 30–40 MB atsisiuntimas, o paskui viskas veikia be interneto.
+Pasirinkite savo kalbą arba leiskite parinkčiai „Automatinė“ atpažinti, kuri iš jūsų turimų kalbų tai yra. Kiekviena kalbų grupė yra vienas 30–⁦40 MB⁩ atsisiuntimas, o paskui viskas veikia be interneto.
 
 ## Jūsų balsas lieka su jumis
 
@@ -41,7 +41,7 @@ Tamsi ir šviesi tema, jūsų pačių klavišų derinys, mygtukas programoms Str
 - Laikykite klavišų derinį, kalbėkite, atleiskite: tekstas parašomas
 - Paspauskite kartą, kalbėkite, paspauskite vėl: tas pats, bet rankos laisvos
 - Spustelėkite augantį tekstą: jis sustoja ir galite jį pakeisti
-- Esc: niekas neparašoma
+- ⁦Esc / Ctrl+Shift+Backspace⁩: niekas neparašoma
 
 ## Trys žingsniai
 

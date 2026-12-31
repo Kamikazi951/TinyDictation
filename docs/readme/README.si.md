@@ -5,7 +5,7 @@
 <p align="center"><b>කියන්න. එය ලියැවේ.</b><br>
 යතුරක් ඔබාගෙන, කතා කර, අතහරින්න. ඕනෑම Windows වැඩසටහනක, ඔබේ කර්සරය ඇති තැන ඔබේ වචන දිස් වේ.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows සඳහා බාගන්න</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/si/">kamikazi951.github.io/TinyDictation/si/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows සඳහා බාගන්න</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/si/">⁦kamikazi951.github.io/TinyDictation/si/⁩</a><br>
 නොමිලේ සහ විවෘත මූලාශ්‍ර. ⁦2.8 MB⁩, ගිණුමක් නැත.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## භාෂා 73ක්
 
-ඔබේ භාෂාව තෝරන්න, නැතිනම් ඔබ සතු භාෂා අතරින් හඳුනා ගැනීමට “ස්වයං” වෙත ඉඩ දෙන්න. සෑම භාෂා සමූහයක්ම 30 සිට 40 MB දක්වා වන එක් බාගැනීමකි, ඉන්පසු එය අන්තර්ජාලය නැතිව ක්‍රියා කරයි.
+ඔබේ භාෂාව තෝරන්න, නැතිනම් ඔබ සතු භාෂා අතරින් හඳුනා ගැනීමට “ස්වයං” වෙත ඉඩ දෙන්න. සෑම භාෂා සමූහයක්ම 30 සිට ⁦40 MB⁩ දක්වා වන එක් බාගැනීමකි, ඉන්පසු එය අන්තර්ජාලය නැතිව ක්‍රියා කරයි.
 
 ## ඔබේ හඬ ඔබ ළඟම රැඳේ
 
@@ -41,7 +41,7 @@
 - කෙටිමඟ ඔබාගෙන, කතා කර, අතහරින්න: පෙළ ලියැවේ
 - එක් වරක් ඔබා, කතා කර, නැවත ඔබන්න: එයම, දෑත් නිදහස්ව
 - සජීවී පෙළ ක්ලික් කරන්න: එය නවතී, ඔබට එය වෙනස් කළ හැක
-- Esc: කිසිවක් ලියැවෙන්නේ නැත
+- ⁦Esc / Ctrl+Shift+Backspace⁩: කිසිවක් ලියැවෙන්නේ නැත
 
 ## පියවර තුනයි
 

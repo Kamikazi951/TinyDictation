@@ -5,7 +5,7 @@
 <p align="center"><b>બસ બોલો. લખાઈ જશે.</b><br>
 કી દબાવી રાખો, બોલો, છોડી દો. Windows ના કોઈપણ પ્રોગ્રામમાં, જ્યાં તમારું કર્સર હોય ત્યાં તમારા શબ્દો આવી જાય છે.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows માટે ડાઉનલોડ કરો</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/gu/">kamikazi951.github.io/TinyDictation/gu/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows માટે ડાઉનલોડ કરો</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/gu/">⁦kamikazi951.github.io/TinyDictation/gu/⁩</a><br>
 મફત અને ઓપન સોર્સ. ⁦2.8 MB⁩, કોઈ ખાતું નહીં.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 ભાષાઓ
 
-તમારી ભાષા પસંદ કરો, અથવા તમારી પાસે હોય તે ભાષાઓમાંથી “આપમેળે” ને ઓળખવા દો. ભાષાઓનો દરેક સમૂહ 30 થી 40 MB નું એક ડાઉનલોડ છે, અને પછી તે ઇન્ટરનેટ વિના કામ કરે છે.
+તમારી ભાષા પસંદ કરો, અથવા તમારી પાસે હોય તે ભાષાઓમાંથી “આપમેળે” ને ઓળખવા દો. ભાષાઓનો દરેક સમૂહ 30 થી ⁦40 MB⁩ નું એક ડાઉનલોડ છે, અને પછી તે ઇન્ટરનેટ વિના કામ કરે છે.
 
 ## તમારો અવાજ તમારી પાસે જ રહે છે
 
@@ -41,7 +41,7 @@
 - શૉર્ટકટ દબાવી રાખો, બોલો, છોડી દો: લખાઈ જાય છે
 - એક વાર દબાવો, બોલો, ફરી દબાવો: એ જ કામ, હાથ છૂટા
 - લાઇવ લખાણ પર ક્લિક કરો: તે અટકે છે અને તમે તેને બદલી શકો છો
-- Esc: કંઈ લખાતું નથી
+- ⁦Esc / Ctrl+Shift+Backspace⁩: કંઈ લખાતું નથી
 
 ## ત્રણ પગલાં
 

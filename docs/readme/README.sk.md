@@ -5,7 +5,7 @@
 <p align="center"><b>Povedzte to. A je to napísané.</b><br>
 Podržte kláves, hovorte, pustite. Slová sa objavia tam, kde máte kurzor, v ktoromkoľvek programe vo Windows.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Stiahnuť pre Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/sk/">kamikazi951.github.io/TinyDictation/sk/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Stiahnuť pre Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/sk/">⁦kamikazi951.github.io/TinyDictation/sk/⁩</a><br>
 Zadarmo a s otvoreným kódom. ⁦2.8 MB⁩, bez účtu.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@ Text pribúda nad malou bublinou. Kliknutím naň diktovanie zastavíte a môže
 
 ## 73 jazykov
 
-Vyberte si svoj alebo nechajte „Auto“, nech ho spozná medzi tými, ktoré máte. Každá skupina jazykov je jedno stiahnutie s veľkosťou 30 až 40 MB a potom všetko funguje bez internetu.
+Vyberte si svoj alebo nechajte „Auto“, nech ho spozná medzi tými, ktoré máte. Každá skupina jazykov je jedno stiahnutie s veľkosťou 30 až ⁦40 MB⁩ a potom všetko funguje bez internetu.
 
 ## Váš hlas zostáva u vás
 
@@ -41,7 +41,7 @@ Tmavý a svetlý motív, vlastná klávesová skratka, tlačidlo pre Stream Deck
 - Podržte skratku, hovorte, pustite: text je napísaný
 - Stlačte ju raz, hovorte, stlačte znova: to isté, ale s voľnými rukami
 - Kliknite na pribúdajúci text: zastaví sa a môžete ho upraviť
-- Esc: nič sa nenapíše
+- ⁦Esc / Ctrl+Shift+Backspace⁩: nič sa nenapíše
 
 ## Tri kroky
 

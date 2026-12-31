@@ -5,7 +5,7 @@
 <p align="center"><b>说出来，就输入好了。</b><br>
 按住按键，说话，松开。在任何 Windows 程序中，你说的话都会出现在光标所在的位置。</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>下载 Windows 版</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/zh-Hans/">kamikazi951.github.io/TinyDictation/zh-Hans/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>下载 Windows 版</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/zh-Hans/">⁦kamikazi951.github.io/TinyDictation/zh-Hans/⁩</a><br>
 免费且开源。⁦2.8 MB⁩，无需账号。</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 种语言
 
-选择你的语言，或者让“自动”从你已有的语言中识别。每组语言只需下载一次，大小为 30 到 40 MB，之后无需联网即可使用。
+选择你的语言，或者让“自动”从你已有的语言中识别。每组语言只需下载一次，大小为 30 到 ⁦40 MB⁩，之后无需联网即可使用。
 
 ## 你的声音只留在你这里
 
@@ -41,7 +41,7 @@
 - 按住快捷键，说话，松开：文字就输入好了
 - 按一下，说话，再按一下：效果相同，还能腾出双手
 - 点击实时文字：它会停下来，你可以修改
-- Esc：不输入任何内容
+- ⁦Esc / Ctrl+Shift+Backspace⁩：不输入任何内容
 
 ## 三个步骤
 

@@ -5,7 +5,7 @@
 <p align="center"><b>फक्त बोला. टाइप होईल.</b><br>
 की दाबून ठेवा, बोला, सोडा. Windows च्या कोणत्याही प्रोग्राममध्ये, जिथे तुमचा कर्सर आहे तिथे तुमचे शब्द उमटतात.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows साठी डाउनलोड करा</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/mr/">kamikazi951.github.io/TinyDictation/mr/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows साठी डाउनलोड करा</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/mr/">⁦kamikazi951.github.io/TinyDictation/mr/⁩</a><br>
 मोफत आणि मुक्त स्रोत. ⁦2.8 MB⁩, खात्याची गरज नाही.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@
 
 ## 73 भाषा
 
-तुमची भाषा निवडा, किंवा तुमच्याकडे असलेल्या भाषांमधून “आपोआप” ला ओळखू द्या. भाषांचा प्रत्येक गट म्हणजे 30 ते 40 MB चे एक डाउनलोड, आणि त्यानंतर तो इंटरनेटशिवाय चालतो.
+तुमची भाषा निवडा, किंवा तुमच्याकडे असलेल्या भाषांमधून “आपोआप” ला ओळखू द्या. भाषांचा प्रत्येक गट म्हणजे 30 ते ⁦40 MB⁩ चे एक डाउनलोड, आणि त्यानंतर तो इंटरनेटशिवाय चालतो.
 
 ## तुमचा आवाज तुमच्याकडेच राहतो
 
@@ -41,7 +41,7 @@
 - शॉर्टकट दाबून ठेवा, बोला, सोडा: मजकूर टाइप होतो
 - एकदा दाबा, बोला, पुन्हा दाबा: तेच काम, हात मोकळे ठेवून
 - थेट मजकुरावर क्लिक करा: तो थांबतो आणि तुम्ही तो बदलू शकता
-- Esc: काहीही टाइप होत नाही
+- ⁦Esc / Ctrl+Shift+Backspace⁩: काहीही टाइप होत नाही
 
 ## तीन पायऱ्या
 

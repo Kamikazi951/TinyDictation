@@ -5,7 +5,7 @@
 <p align="center"><b>Sei det. Så er det skrive.</b><br>
 Hald inne ein tast, snakk, slepp. Orda dukkar opp der markøren står, i alle Windows-program.</p>
 
-<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Last ned for Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/nn/">kamikazi951.github.io/TinyDictation/nn/</a><br>
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Last ned for Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/nn/">⁦kamikazi951.github.io/TinyDictation/nn/⁩</a><br>
 Gratis og open kjeldekode. ⁦2.8 MB⁩, ingen konto.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
@@ -22,7 +22,7 @@ Teksten veks fram over ei lita boble. Klikk på teksten for å stoppe og endre e
 
 ## 73 språk
 
-Vel ditt, eller lat Auto finne ut kva for eit av språka dine det er. Kvar gruppe av språk er éi nedlasting på 30 til 40 MB, og etterpå verkar det utan internett.
+Vel ditt, eller lat Auto finne ut kva for eit av språka dine det er. Kvar gruppe av språk er éi nedlasting på 30 til ⁦40 MB⁩, og etterpå verkar det utan internett.
 
 ## Stemma di blir hos deg
 
@@ -41,7 +41,7 @@ Mørkt og lyst tema, din eigen snøggtast, ein knapp for Stream Deck og OpenDeck
 - Hald inne snøggtasten, snakk, slepp: Teksten blir skriven
 - Trykk éin gong, snakk, trykk igjen: det same, med hendene fri
 - Klikk på teksten medan han veks: Han stoppar, og du kan endre han
-- Esc: Ingenting blir skrive
+- ⁦Esc / Ctrl+Shift+Backspace⁩: Ingenting blir skrive
 
 ## Tre steg
 
