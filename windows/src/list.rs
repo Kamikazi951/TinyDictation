@@ -1,5 +1,5 @@
 //! A list of choices that opens under a row of the settings window. Drawn by us, because Windows' own menus neither move nor scroll nicely.
-use crate::{fetch, gfx::{Canvas, Rect, Spring, see}, panel::{Look, Row}, settings::{Settings, THEMES}};
+use crate::{fetch, gfx::{Canvas, Rect, Spring, see}, panel::{Look, Row}, settings::{Settings, THEMES}, words::{self, t}};
 use dictation_core::langs::{self, AUTO, LANGS};
 use windows::core::Result;
 
@@ -26,24 +26,35 @@ fn mb(m: &langs::Model) -> String { format!("{} MB", (m.size as f32 / 1e6).round
 /// What the search box finds: the beginning of any word of the name.
 fn fits(name: &str, find: &str) -> bool { let (n, f) = (name.to_lowercase(), find.trim().to_lowercase()); f.is_empty() || n.split([' ', '(']).any(|w| w.starts_with(&f)) || n.starts_with(&f) }
 
+/// The English name of its language, which stays the same whatever the user reads.
+fn language(code: &str) -> Option<&'static str> { langs::find(code).map(|l| l.language()) }
+/// The languages of the program's own texts.
+fn displays(s: &Settings, find: &str) -> Vec<Item> {
+    let mut all: Vec<Item> = words::all().filter(|w| fits(w.1, find) || langs::find(w.0).is_some_and(|l| fits(l.name, find))).map(|w| Item { key: w.0.into(), name: w.1.into(), note: String::new(), kind: Kind::Pick, on: s.display == w.0 }).collect();
+    all.sort_by_key(|i| i.name.to_lowercase());
+    if find.is_empty() { all.insert(0, Item { key: String::new(), name: t("theme_windows").into(), note: String::new(), kind: Kind::Pick, on: s.display.is_empty() }); }
+    if all.is_empty() { all.push(head(t("not_found"))); }
+    all
+}
 fn languages(s: &Settings, find: &str, of: Option<&str>) -> Vec<Item> {
     let here = |l: &langs::Lang| fetch::path(l.model).is_some();
-    if let Some(of) = of { return LANGS.iter().filter(|l| l.language() == of).map(|l| Item { key: l.code.into(), name: l.kind().into(), note: if here(l) { String::new() } else { mb(l.model) }, kind: Kind::Pick, on: s.lang == l.code }).collect(); }
+    if let Some(of) = of { return LANGS.iter().filter(|l| l.language() == of).map(|l| Item { key: l.code.into(), name: words::kind_of(l).into(), note: if here(l) { String::new() } else { mb(l.model) }, kind: Kind::Pick, on: s.lang == l.code }).collect(); }
     let mut all = Vec::new();
     // With no language here yet there is nothing to choose among.
-    if fits("Auto", find) && LANGS.iter().any(here) { all.push(Item { key: AUTO.into(), name: "Auto".into(), note: "hears which one".into(), kind: Kind::Pick, on: s.lang == AUTO }); }
+    if fits(t("auto"), find) && LANGS.iter().any(here) { all.push(Item { key: AUTO.into(), name: t("auto").into(), note: t("auto_about").into(), kind: Kind::Pick, on: s.lang == AUTO }); }
     let now = langs::find(&s.lang).map(|l| l.language());
     for ready in [true, false] {
         let mut some: Vec<Item> = Vec::new();
         for l in LANGS.iter().filter(|l| here(l) == ready) {
-            if some.last().is_some_and(|i| i.name == l.language()) || !LANGS.iter().any(|k| k.language() == l.language() && fits(k.name, find)) { continue; }
+            if some.last().is_some_and(|i| language(&i.key) == Some(l.language())) || !LANGS.iter().any(|k| k.language() == l.language() && (fits(k.name, find) || fits(k.own, find))) { continue; }
             let on = now == Some(l.language());
-            let kind = if l.kind().is_empty() { "" } else if on { langs::find(&s.lang).map_or("", |l| l.kind()) } else { "" };
-            some.push(Item { key: l.code.into(), name: l.language().into(), note: if ready { kind.into() } else { mb(l.model) }, kind: if l.kind().is_empty() { Kind::Pick } else { Kind::More }, on });
+            let kind = if l.kind().is_empty() { "" } else if on { langs::find(&s.lang).map_or("", words::kind_of) } else { "" };
+            some.push(Item { key: l.code.into(), name: words::language_of(l).into(), note: if ready { kind.into() } else { mb(l.model) }, kind: if l.kind().is_empty() { Kind::Pick } else { Kind::More }, on });
         }
-        if !some.is_empty() { all.push(head(if ready { "On this PC" } else { "One download, then it works offline" })); all.append(&mut some); }
+        if !words::english() { some.sort_by_key(|i| i.name.to_lowercase()); }
+        if !some.is_empty() { all.push(head(t(if ready { "on_pc" } else { "one_download" }))); all.append(&mut some); }
     }
-    if all.is_empty() { all.push(head("No language of that name")); }
+    if all.is_empty() { all.push(head(t("not_found"))); }
     all
 }
 
@@ -61,7 +72,8 @@ impl List {
         let item = |key: &str, name: &str, on: bool| Item { key: key.into(), name: name.into(), note: String::new(), kind: Kind::Pick, on };
         self.items = match self.row {
             Row::Language => languages(s, &self.find, self.of),
-            Row::Theme => THEMES.iter().map(|t| item(t.0, t.1, t.0 == s.theme)).collect(),
+            Row::Theme => THEMES.iter().map(|x| item(x.0, t(x.1), x.0 == s.theme)).collect(),
+            Row::Display => displays(s, &self.find),
             _ => self.mics.iter().map(|m| item(&m.0, &m.1, m.0 == s.mic)).collect(),
         };
         // The same item, wherever it is now.
@@ -75,7 +87,8 @@ impl List {
         self.to = (y - 80.0).clamp(0.0, self.over());
         (self.scroll, self.glow) = (Spring::at(self.to), Spring::at(y));
     }
-    fn bar(&self) -> f32 { if self.row == Row::Language { BAR } else { 0.0 } }
+    pub fn searches(&self) -> bool { matches!(self.row, Row::Language | Row::Display) }
+    fn bar(&self) -> f32 { if self.searches() { BAR } else { 0.0 } }
     fn all(&self) -> f32 { self.items.iter().map(Item::h).sum() }
     fn top(&self, i: usize) -> f32 { self.items[..i].iter().map(Item::h).sum() }
     fn wants(&self) -> f32 { (self.all() + self.bar() + 12.0).min(MOST) }
@@ -109,7 +122,7 @@ impl List {
         self.to = self.to.min(y - HEAD).max(y + ITEM - seen).clamp(0.0, self.over());
     }
     pub fn search(&mut self, s: &Settings, find: String) {
-        if self.row != Row::Language { return; }
+        if !self.searches() { return; }
         (self.find, self.of, self.to) = (find, None, 0.0);
         self.fill(s);
         self.lit = self.items.iter().position(|i| i.kind != Kind::Head);
@@ -121,7 +134,7 @@ impl List {
         self.turn = Spring::at(if of.is_some() { 1.0 } else { -1.0 });
         self.fill(s);
         self.show_chosen();
-        if let Some(i) = back.filter(|_| of.is_none()).and_then(|b| self.items.iter().position(|i| i.name == b)) {
+        if let Some(i) = back.filter(|_| of.is_none()).and_then(|b| self.items.iter().position(|i| language(&i.key) == Some(b))) {
             self.lit = Some(i);
             self.to = (self.top(i) - 80.0).clamp(0.0, self.over());
             (self.scroll, self.glow) = (Spring::at(self.to), Spring::at(self.top(i)));
@@ -151,11 +164,11 @@ impl List {
                 let y = r.y + BAR / 2.0 + 1.0;
                 if let Some(of) = self.of {
                     for d in [-1.0, 1.0] { c.line((r.x + 16.0, y), (r.x + 20.5, y + 4.5 * d), 1.6, see(l.quiet, k)); }
-                    c.say(of, 13.5, 600, r.x + 32.0 + slide, y, see(l.text, shown))?;
+                    c.say(LANGS.iter().find(|l| l.language() == of).map_or(of, words::language_of), 13.5, 600, r.x + 32.0 + slide, y, see(l.text, shown))?;
                 } else {
                     c.line((r.x + 23.5, y + 3.5), (r.x + 26.5, y + 6.5), 1.6, see(l.quiet, k));
                     c.edge(Rect::middle(r.x + 19.5, y - 0.5, 11.0, 11.0), 5.5, 1.5, see(l.quiet, k));
-                    let w = if self.find.is_empty() { c.say("Type to search", 13.5, 400, r.x + 38.0, y, see(l.quiet, k * 0.8))?; 0.0 } else { c.say(&self.find, 13.5, 400, r.x + 36.0, y, see(l.text, k))? };
+                    let w = if self.find.is_empty() { c.say_in(t("search"), 13.5, 400, r.x + 38.0, y, r.w - 54.0, see(l.quiet, k * 0.8))?; 0.0 } else { c.say(&self.find, 13.5, 400, r.x + 36.0, y, see(l.text, k))? };
                     c.fill(Rect::middle(r.x + 34.8 + w, y, 1.5, 16.0), 0.7, see(l.on, k));
                 }
                 c.line((r.x + 1.0, r.y + BAR), (r.x + r.w - 1.0, r.y + BAR), 1.0, see(l.line, k));
@@ -187,21 +200,18 @@ impl List {
     }
     fn item(&self, c: &Canvas, l: &Look, i: &Item, b: Rect, a: f32) -> Result<()> {
         let y = b.y + b.h / 2.0;
-        if i.kind == Kind::Head { return c.say(&i.name, 11.5, 500, b.x + 16.0, y + 2.0, see(l.quiet, a)).map(drop); }
-        let on_way = if self.row != Row::Language { None } else if i.kind == Kind::More { LANGS.iter().filter(|k| k.language() == i.name).find_map(|k| fetch::progress(k.code)) } else { fetch::progress(&i.key) };
+        if i.kind == Kind::Head { return c.say_in(&i.name, 11.5, 500, b.x + 16.0, y + 2.0, b.w - 32.0, see(l.quiet, a)).map(drop); }
+        let on_way = if self.row != Row::Language { None } else if i.kind == Kind::More { LANGS.iter().filter(|k| Some(k.language()) == language(&i.key)).find_map(|k| fetch::progress(k.code)) } else { fetch::progress(&i.key) };
         let mut right = b.x + b.w - 16.0;
         if i.kind == Kind::More { for d in [-1.0, 1.0] { c.line((right, y), (right - 4.0, y + 4.0 * d), 1.5, see(l.quiet, a)); } right -= 14.0; }
-        if i.on { c.line((right - 10.0, y + 0.3), (right - 6.8, y + 3.5), 1.8, see(l.on, a)); c.line((right - 6.8, y + 3.5), (right, y - 3.6), 1.8, see(l.on, a)); right -= 18.0; }
+        if i.on { c.check((right - 5.0, y), 10.4, (1.0, 1.0), 1.8, see(l.on, a)); right -= 18.0; }
         let note = on_way.map_or_else(|| i.note.clone(), |p| format!("{:.0}%", p * 100.0));
         if !note.is_empty() {
-            let t = c.text(&note, 12.0, if on_way.is_some() { 600 } else { 400 }, 1000.0, false)?;
+            let t = c.fit(&note, 12.0, if on_way.is_some() { 600 } else { 400 }, 130.0)?;
             right -= t.w;
-            c.draw(&t, right, y - t.h / 2.0, see(if on_way.is_some() { l.on } else { l.quiet }, a));
+            c.put(&t, right, y - t.h / 2.0, see(if on_way.is_some() { l.on } else { l.quiet }, a));
         }
-        let mut name = i.name.clone();
-        let mut t = c.text(&name, 13.5, if i.on { 600 } else { 400 }, 1000.0, false)?;
-        while t.w > right - b.x - 26.0 && name.pop().is_some() { t = c.text(&format!("{}…", name.trim_end()), 13.5, if i.on { 600 } else { 400 }, 1000.0, false)?; }
-        c.draw(&t, b.x + 16.0, y - t.h / 2.0, see(l.text, a));
+        c.say_in(&i.name, 13.5, if i.on { 600 } else { 400 }, b.x + 16.0, y, right - b.x - 26.0, see(l.text, a))?;
         if let Some(p) = on_way {
             let bar = Rect { x: b.x + 16.0, y: b.y + b.h - 5.0, w: b.w - 32.0, h: 2.5 };
             c.fill(bar, 1.2, see(l.line, a));
@@ -216,6 +226,7 @@ mod tests {
     use super::*;
     #[test]
     fn languages_are_found_by_name_or_kind_and_headings_are_skipped() {
+        words::choose("en");
         let s = Settings { lang: "ar-MA".into(), ..Default::default() };
         let mut l = List::new(Row::Language, &s, Vec::new());
         let names = |l: &List| l.items.iter().filter(|i| i.kind != Kind::Head).map(|i| i.name.clone()).collect::<Vec<_>>();

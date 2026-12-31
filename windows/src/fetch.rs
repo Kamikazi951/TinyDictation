@@ -1,5 +1,6 @@
 //! Gets the speech models from TinyASR's own page on GitHub, when the user asks for a language. The only part that goes online.
 use dictation_core::langs::{self, AUTO, LID, Model, VAD};
+use crate::words::{fill, t};
 use std::{ffi::c_void, fs, io::Read, path::PathBuf, sync::Mutex};
 use windows::{Win32::{Networking::WinHttp::*, Security::Cryptography::{BCRYPT_SHA1_ALG_HANDLE, BCryptHash}}, core::{HSTRING, PCWSTR, w}};
 
@@ -51,13 +52,13 @@ pub fn begin(code: &str, auto: bool, done: impl FnOnce(Result<(), String>) + Sen
 
 fn load(m: &Model, progress: impl FnMut(u32)) -> Result<(), String> {
     if path(m).is_some() { return Ok(()); } // came with another language meanwhile
-    let to = home().ok_or("Windows did not say where to keep the download")?;
+    let to = home().ok_or(t("no_place"))?;
     let file = unpack(m, &get(m, progress)?)?;
     let part = to.join(format!("{}.{:?}.part", m.name, std::thread::current().id()));
     // Under its own name only once it is whole.
     let kept = fs::create_dir_all(&to).and_then(|_| fs::write(&part, file)).and_then(|_| fs::rename(&part, to.join(m.name)));
     if kept.is_err() { let _ = fs::remove_file(&part); }
-    kept.map_err(|e| format!("Could not save the download: {e}"))
+    kept.map_err(|e| fill("save_failed", &[("why", &e.to_string())]))
 }
 /// Only exactly the file we know is opened at all.
 fn unpack(m: &Model, packed: &[u8]) -> Result<Vec<u8>, String> {
@@ -66,10 +67,10 @@ fn unpack(m: &Model, packed: &[u8]) -> Result<Vec<u8>, String> {
     let mut h = [0u8; 20];
     // SAFETY: a built-in algorithm and an output buffer of its exact size.
     let hashed = unsafe { BCryptHash(BCRYPT_SHA1_ALG_HANDLE, None, &all, &mut h) }.is_ok();
-    if !hashed || h.iter().map(|b| format!("{b:02x}")).collect::<String>() != m.git { return Err("The download was damaged. Try again.".into()); }
+    if !hashed || h.iter().map(|b| format!("{b:02x}")).collect::<String>() != m.git { return Err(t("damaged").into()); }
     drop(all);
     let mut out = Vec::new();
-    flate2::read::GzDecoder::new(packed).read_to_end(&mut out).map_err(|_| "The download could not be unpacked")?;
+    flate2::read::GzDecoder::new(packed).read_to_end(&mut out).map_err(|_| t("damaged"))?;
     Ok(out)
 }
 
@@ -77,7 +78,7 @@ struct Handle(*mut c_void);
 impl Handle { fn new(h: *mut c_void) -> Result<Self, String> { if h.is_null() { Err(offline()) } else { Ok(Self(h)) } } }
 // SAFETY: closed once, by its only owner.
 impl Drop for Handle { fn drop(&mut self) { unsafe { let _ = WinHttpCloseHandle(self.0); } } }
-fn offline() -> String { "GitHub did not answer. Check your internet and try again.".into() }
+fn offline() -> String { t("github_silent").into() }
 /// Windows' own HTTPS, which checks certificates and uses the PC's proxy. A redirect away from HTTPS is refused.
 fn get(m: &Model, mut progress: impl FnMut(u32)) -> Result<Vec<u8>, String> {
     let url = m.url();
@@ -92,7 +93,7 @@ fn get(m: &Model, mut progress: impl FnMut(u32)) -> Result<Vec<u8>, String> {
         WinHttpReceiveResponse(request.0, std::ptr::null_mut()).map_err(|_| offline())?;
         let (mut status, mut len) = (0u32, 4u32);
         WinHttpQueryHeaders(request.0, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER, PCWSTR::null(), Some((&raw mut status).cast()), &mut len, std::ptr::null_mut()).map_err(|_| offline())?;
-        if status != 200 { return Err(format!("GitHub answered with error {status}. Try again later.")); }
+        if status != 200 { return Err(fill("github_error", &[("number", &status.to_string())])); }
         let mut all = Vec::with_capacity(m.size as usize);
         let mut part = vec![0u8; 64 << 10];
         loop {
@@ -100,7 +101,7 @@ fn get(m: &Model, mut progress: impl FnMut(u32)) -> Result<Vec<u8>, String> {
             WinHttpReadData(request.0, part.as_mut_ptr().cast(), part.len() as u32, &mut n).map_err(|_| offline())?;
             if n == 0 { return Ok(all); }
             all.extend_from_slice(&part[..n as usize]);
-            if all.len() > m.size as usize { return Err("The download is too big to be right.".into()); }
+            if all.len() > m.size as usize { return Err(t("damaged").into()); }
             progress(all.len() as u32);
         }
     }
@@ -110,7 +111,7 @@ fn get(m: &Model, mut progress: impl FnMut(u32)) -> Result<Vec<u8>, String> {
 mod tests {
     use super::*;
     #[test]
-    fn a_wrong_file_is_never_opened() { assert!(unpack(&VAD, b"something else").unwrap_err().contains("damaged")); }
+    fn a_wrong_file_is_never_opened() { assert!(unpack(&VAD, b"something else").unwrap_err() == t("damaged")); }
     /// Goes online: gets the smallest model file (1.9 MB) from TinyASR's page.
     #[test]
     #[ignore]

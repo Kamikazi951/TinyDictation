@@ -1,13 +1,15 @@
 //! What the user chose, kept in a small text file, and the names of keys.
 use dictation_core::langs::{self, AUTO, LANGS, Lang};
+use crate::words::{self, fill, t};
 use std::{fs, path::PathBuf};
-use windows::{Win32::{Foundation::ERROR_SUCCESS, Globalization::{GetUserDefaultUILanguage, LCIDToLocaleName}, System::Registry::{HKEY_CURRENT_USER, REG_SZ, RRF_RT_REG_BINARY, RRF_RT_REG_DWORD, RRF_RT_REG_SZ, RegDeleteKeyValueW, RegGetValueW, RegSetKeyValueW}, UI::Input::KeyboardAndMouse::{GetKeyNameTextW, MAPVK_VK_TO_VSC_EX, MapVirtualKeyW}}, core::{PCWSTR, w}};
+use windows::{Win32::{Foundation::ERROR_SUCCESS, System::Registry::{HKEY_CURRENT_USER, REG_SZ, RRF_RT_REG_BINARY, RRF_RT_REG_DWORD, RRF_RT_REG_SZ, RegDeleteKeyValueW, RegGetValueW, RegSetKeyValueW}, UI::Input::KeyboardAndMouse::{GetKeyNameTextW, MAPVK_VK_TO_VSC_EX, MapVirtualKeyW}}, core::{PCWSTR, w}};
 
 pub const ALT: u32 = 1;
 pub const CTRL: u32 = 2;
 pub const SHIFT: u32 = 4;
 pub const WIN: u32 = 8;
-pub const THEMES: [(&str, &str); 3] = [("windows", "Same as Windows"), ("dark", "Dark"), ("light", "Light")];
+/// Their names in the settings file, and the keys of their texts.
+pub const THEMES: [(&str, &str); 3] = [("windows", "theme_windows"), ("dark", "theme_dark"), ("light", "theme_light")];
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Settings {
@@ -27,8 +29,10 @@ pub struct Settings {
     /// Every text also goes to the clipboard.
     pub copy: bool,
     pub theme: String,
+    /// The language of the program's own texts, see `words`; empty for that of Windows.
+    pub display: String,
 }
-impl Default for Settings { fn default() -> Self { Settings { mods: CTRL | SHIFT, key: 0x20, mic: String::new(), mic_name: String::new(), lang: AUTO.into(), kinds: Vec::new(), heard: String::new(), live: true, copy: false, theme: THEMES[0].0.into() } } }
+impl Default for Settings { fn default() -> Self { Settings { mods: CTRL | SHIFT, key: 0x20, mic: String::new(), mic_name: String::new(), lang: AUTO.into(), kinds: Vec::new(), heard: String::new(), live: true, copy: false, theme: THEMES[0].0.into(), display: String::new() } } }
 
 fn file() -> Option<PathBuf> { Some(PathBuf::from(std::env::var_os("APPDATA")?).join("TinyDictation").join("settings.txt")) }
 
@@ -37,7 +41,7 @@ impl Settings {
     pub fn save(&self) -> bool { file().is_some_and(|f| f.parent().is_some_and(|d| fs::create_dir_all(d).is_ok()) && fs::write(f, self.write()).is_ok()) }
     fn write(&self) -> String {
         let one = |s: &str| s.replace(['\r', '\n'], " ");
-        format!("key={},{}\nmicrophone={}\nmicrophone name={}\nlanguage={}\nkinds={}\nheard={}\nlive text={}\nclipboard={}\ntheme={}\n", self.mods, self.key, one(&self.mic), one(&self.mic_name), self.lang, self.kinds.join(","), self.heard, self.live, self.copy, self.theme)
+        format!("key={},{}\nmicrophone={}\nmicrophone name={}\nlanguage={}\nkinds={}\nheard={}\nlive text={}\nclipboard={}\ntheme={}\ndisplay language={}\n", self.mods, self.key, one(&self.mic), one(&self.mic_name), self.lang, self.kinds.join(","), self.heard, self.live, self.copy, self.theme, self.display)
     }
     /// Lines it does not understand keep their default, so a damaged file never stops the program.
     fn read(text: &str) -> Settings {
@@ -52,13 +56,15 @@ impl Settings {
                 "heard" => if langs::find(v).is_some() { s.heard = v.into(); },
                 "clipboard" => s.copy = v == "true",
                 "theme" => if THEMES.iter().any(|t| t.0 == v) { s.theme = v.into(); },
+                "display language" => if words::all().any(|w| w.0 == v) { s.display = v.into(); },
                 "live text" => s.live = v != "false",
                 _ => {}
             }
         }
         s
     }
-    pub fn language(&self) -> &'static str { if self.lang == AUTO { "Auto" } else { langs::find(&self.lang).map_or("", |l| l.name) } }
+    pub fn language(&self) -> &'static str { langs::find(&self.lang).map_or_else(|| t("auto"), words::name_of) }
+    pub fn display_name(&self) -> &'static str { words::all().find(|w| w.0 == self.display).map_or_else(|| t("theme_windows"), |w| w.1) }
     pub fn choose_language(&mut self, code: &str) { self.keep_kind(code); self.lang = code.into(); }
     /// Of a language with several kinds, this is the one to write.
     pub fn keep_kind(&mut self, code: &str) {
@@ -75,11 +81,11 @@ impl Settings {
         all.sort_by_key(|l| Some(l.language()) != heard);
         all
     }
-    pub fn theme_name(&self) -> &'static str { THEMES.iter().find(|t| t.0 == self.theme).map_or("", |t| t.1) }
+    pub fn theme_name(&self) -> &'static str { THEMES.iter().find(|t| t.0 == self.theme).map_or("", |n| t(n.1)) }
     pub fn light(&self) -> bool { match self.theme.as_str() { "light" => true, "dark" => false, _ => light_theme() } }
     /// One word for each key to press.
     pub fn keys(&self) -> Vec<String> { mod_names(self.mods).chain([key_name(self.key)]).collect() }
-    pub fn hint(&self) -> String { format!("Hold {} and speak", self.keys().join("+")) }
+    pub fn hint(&self) -> String { fill("hold", &[("keys", &self.keys().join("+"))]) }
 }
 
 pub fn mod_names(mods: u32) -> impl Iterator<Item = String> { [(CTRL, "Ctrl"), (ALT, "Alt"), (SHIFT, "Shift"), (WIN, "Win")].into_iter().filter(move |m| mods & m.0 != 0).map(|m| m.1.to_string()) }
@@ -93,11 +99,11 @@ fn key_name(key: u32) -> String {
 }
 /// Why this key cannot be used, if so. A letter alone could no longer be typed anywhere.
 pub fn refused(mods: u32, key: u32) -> Option<&'static str> {
-    if key == 0x7b { return Some("Windows keeps F12 for itself"); }
-    if matches!(key, 0x08 | 0x1b) || mods & ALT != 0 && matches!(key, 0x09 | 0x73) { return Some("That key is needed for something else"); } // Backspace and Esc cancel; Alt+Tab, Alt+F4
-    if key == 0x13 { return Some("This key cannot be held"); } // Pause goes up at once
+    if key == 0x7b { return Some(t("key_f12")); }
+    if matches!(key, 0x08 | 0x1b) || mods & ALT != 0 && matches!(key, 0x09 | 0x73) { return Some(t("key_needed")); } // Backspace and Esc cancel; Alt+Tab, Alt+F4
+    if key == 0x13 { return Some(t("key_pause")); } // Pause goes up at once
     let special = matches!(key, 0x2d | 0x60..=0x87 | 0x91 | 0xa6..=0xb7);
-    (key == 0 || mods & !SHIFT == 0 && !special).then_some("Hold Ctrl or Alt with it")
+    (key == 0 || mods & !SHIFT == 0 && !special).then(|| t("key_alone"))
 }
 
 const RUN: PCWSTR = w!("Software\\Microsoft\\Windows\\CurrentVersion\\Run");
@@ -124,12 +130,7 @@ pub fn start_with_windows(on: bool) -> bool {
     unsafe { let _ = RegDeleteKeyValueW(HKEY_CURRENT_USER, APPROVED, NAME); (if on { RegSetKeyValueW(HKEY_CURRENT_USER, RUN, NAME, REG_SZ.0, Some(line.as_ptr().cast()), line.len() as u32 * 2) } else { RegDeleteKeyValueW(HKEY_CURRENT_USER, RUN, NAME) }) == ERROR_SUCCESS }
 }
 /// The language of Windows, as a code of `langs`: a first guess at what the user speaks.
-pub fn spoken() -> &'static str {
-    let mut b = [0; 85];
-    // SAFETY: the buffer is given with its length.
-    let n = unsafe { LCIDToLocaleName(GetUserDefaultUILanguage() as u32, Some(&mut b), 0) };
-    spoken_as(&String::from_utf16_lossy(&b[..(n - 1).max(0) as usize]))
-}
+pub fn spoken() -> &'static str { spoken_as(&words::windows_language()) }
 fn spoken_as(locale: &str) -> &'static str {
     let first = |s: &str| s.split(['-', '_']).next().unwrap_or("").to_lowercase();
     let here = first(locale);
@@ -147,7 +148,7 @@ mod tests {
     use super::*;
     #[test]
     fn settings_come_back_and_damage_is_survived() {
-        let s = Settings { mods: ALT, key: 0x51, mic: "{0.0.1}.{ab=c}".into(), mic_name: "Mic = (USB)".into(), lang: "ar-EG".into(), kinds: vec!["ar-EG".into(), "sr_latn".into()], heard: "en".into(), live: false, copy: true, theme: "light".into() };
+        let s = Settings { mods: ALT, key: 0x51, mic: "{0.0.1}.{ab=c}".into(), mic_name: "Mic = (USB)".into(), lang: "ar-EG".into(), kinds: vec!["ar-EG".into(), "sr_latn".into()], heard: "en".into(), live: false, copy: true, theme: "light".into(), display: "ar".into() };
         assert_eq!(Settings::read(&s.write()), s);
         for bad in ["", "key=", "key=0,65\nlanguage=xx", "key=99,32", "\u{0}\u{1}=="] { assert_eq!(Settings::read(bad), Settings::default(), "{bad:?}"); }
     }
@@ -157,7 +158,7 @@ mod tests {
         s.choose_language("ar-EG");
         s.choose_language("ar-DZ");
         s.choose_language("no-Bokmål");
-        assert_eq!((s.kinds.as_slice(), s.language()), (["ar-DZ".to_string(), "no-Bokmål".into()].as_slice(), "Norwegian (Bokmål)"));
+        assert_eq!((s.kinds.as_slice(), langs::find(&s.lang).unwrap().name), (["ar-DZ".to_string(), "no-Bokmål".into()].as_slice(), "Norwegian (Bokmål)"));
         let c: Vec<_> = s.candidates().iter().map(|l| l.code).collect();
         assert!(c[0] == "fr" && c.contains(&"ar-DZ") && !c.contains(&"ar-MA") && c.contains(&"uz-Latn") && !c.contains(&"uz-Cyrl"));
         assert_eq!(s.candidates().len(), 73);

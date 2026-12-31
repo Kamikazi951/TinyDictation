@@ -1,0 +1,90 @@
+/* The colours are those of the program; see windows/src/gfx.rs. */
+:root {
+  --page: #f8f6f1; --card: #fff; --text: #1a1a1a; --quiet: #5c5a55; --line: #1a1a1a22; --green: #0d7a5e; --on-green: #fff;
+  --mint: #6ee7be; --ink: #1a1a1a; --cream: #eeebe3; --out: cubic-bezier(.16, 1, .3, 1);
+  font: 1.0625rem/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color: var(--text); background: var(--page); accent-color: var(--green);
+}
+@media (prefers-color-scheme: dark) { :root { --page: #131313; --card: #1a1a1a; --text: #eeebe3; --quiet: #a9a69f; --line: #eeebe322; --green: #6ee7be; --on-green: #1a1a1a; } }
+* { box-sizing: border-box; margin: 0; }
+::selection { background: #6ee7be88; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 8px; }
+body { overflow-wrap: break-word; }
+header, main, footer { max-width: 76rem; margin-inline: auto; padding-inline: clamp(1.1rem, 4vw, 3rem); }
+a { color: inherit; text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: .25em; }
+a:hover { color: var(--green); }
+.small { font-size: .9375rem; color: var(--quiet); }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.top { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; justify-content: space-between; padding-block: 1.1rem; }
+.top nav { display: flex; gap: 1.25rem; align-items: center; }
+.name { display: flex; gap: .6rem; align-items: center; font-weight: 650; text-decoration: none; }
+select { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .35rem .6rem; max-width: 12rem; min-height: 2.5rem; cursor: pointer; }
+
+h1, h2 { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; text-wrap: balance; font-weight: 650; line-height: 1.12; }
+h1 { font-size: clamp(2.5rem, 5.4vw, 4.75rem); letter-spacing: -.03em; }
+h1 span { display: inline-block; }
+h2 { font-size: clamp(1.6rem, 2.6vw, 2.25rem); letter-spacing: -.015em; }
+/* Joined letters must not be moved, and tall ones need room. */
+:is(:lang(ar), :lang(fa), :lang(ur), :lang(he), :lang(ckb), :lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(or), :lang(pa), :lang(gu), :lang(si), :lang(ta), :lang(te), :lang(kn), :lang(ml), :lang(th), :lang(lo), :lang(km), :lang(my), :lang(am)) :is(h1, h2) { letter-spacing: 0; line-height: 1.4; }
+:is(:lang(si), :lang(ta), :lang(te), :lang(kn), :lang(ml), :lang(km), :lang(my)) h1 { font-size: clamp(2rem, 4vw, 3.4rem); }
+
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(1.75rem, 4vw, 4rem); align-items: center; padding-block: clamp(1rem, 3vw, 2.5rem) clamp(4rem, 9vw, 8rem); }
+.pitch p { max-width: 34rem; }
+.pitch > p:not(.small) { font-size: 1.25rem; line-height: 1.5; margin-block: 1.4rem 2rem; }
+.get { display: inline-block; background: var(--green); color: var(--on-green); font-weight: 650; font-size: 1.1875rem; text-decoration: none; padding: .95rem 1.75rem; border-radius: 999px; transition: transform .35s var(--out), filter .2s; }
+.get:hover { color: var(--on-green); filter: brightness(1.1); transform: translateY(-2px); }
+.get:active { transform: scale(.98); }
+.get + .small { margin-top: .9rem; }
+
+/* The demonstration: always in the program's dark look, on mint. */
+.stage { --rise: 0; background: var(--mint); color: var(--ink); border-radius: 28px; padding: clamp(1.1rem, 3vw, 2.25rem); display: grid; justify-items: center; }
+.window { width: 100%; background: #fff; border-radius: 16px; padding: 1.1rem 1.3rem 1.3rem; box-shadow: 0 12px 30px -12px #0b3d2f66; }
+.to { font-size: .875rem; font-weight: 600; color: #57544e; margin-bottom: .55rem; }
+.field { display: grid; font-size: 1.125rem; line-height: 1.55; border: 1.5px solid #1a1a1a38; border-radius: 10px; padding: .7rem .9rem; }
+.field > * { grid-area: 1 / 1; }
+.size { visibility: hidden; }
+#typed::after { content: ""; display: inline-block; width: 2px; height: 1.1em; vertical-align: -.2em; margin-inline-start: 2px; background: var(--green); background: #0d7a5e; }
+.talk { width: 100%; height: 11rem; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: .7rem; padding-top: 1rem; }
+.live { background: var(--ink); color: var(--cream); border-radius: 15px; padding: .65rem 1rem; max-width: 27rem; font-size: 1rem; line-height: 1.5; opacity: 0; transform: translateY(8px) scale(.97); transition: opacity .2s, transform .35s var(--out); }
+.live span { animation: word .22s var(--out) both; transition: opacity .3s; }
+.live span.unsure { opacity: .62; }
+@keyframes word { from { opacity: 0; filter: blur(3px); } }
+.on .live:not(:empty) { opacity: 1; transform: none; }
+.pill { flex: none; width: 32px; height: 9px; border-radius: 16px; background: var(--ink); border: 1px solid #eeebe333; display: flex; gap: 2.4px; align-items: center; justify-content: center; overflow: hidden; transition: width .45s var(--out), height .45s var(--out); }
+.on .pill, .ends .pill { width: 76px; height: 34px; }
+.pill i { width: 2.6px; height: 3px; border-radius: 2px; background: var(--cream); opacity: 0; transition: height .11s, background .2s, opacity .2s; }
+.on .pill i, .ends .pill i { opacity: .8; }
+.on .pill i { background: var(--mint); opacity: 1; }
+.keys { margin-top: 1.5rem; display: flex; gap: .5rem; border: 0; background: none; padding: .5rem; font: inherit; color: inherit; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.keys:focus-visible { outline-color: var(--ink); }
+kbd { font: 600 .9375rem/1 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; white-space: nowrap; }
+.keys kbd { background: var(--cream); color: var(--ink); border: 1px solid #1a1a1a55; border-bottom-width: 4px; border-radius: 9px; padding: .75rem .95rem; transition: transform .12s, border-width .12s, margin .12s, background .12s; }
+.keys .wide { padding-inline: 2.2rem; }
+.keys:hover kbd { background: #fff; }
+.on .keys kbd { transform: translateY(3px); border-bottom-width: 1px; margin-bottom: 3px; background: #fff; }
+
+.facts > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: .6rem clamp(1.75rem, 4vw, 4rem); padding-block: 2rem; border-top: 1px solid var(--line); }
+.facts p { font-size: 1.1875rem; max-width: 36rem; }
+.languages, .use, .install { padding-top: clamp(4rem, 9vw, 8rem); }
+.languages > p { max-width: 42rem; margin-block: 1rem 2rem; font-size: 1.1875rem; }
+.languages ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .1em .75em; font-size: clamp(1.25rem, 2.5vw, 2rem); line-height: 1.5; font-weight: 600; }
+.languages li.yours { color: var(--green); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .22em; }
+.use { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1rem clamp(1.75rem, 4vw, 4rem); }
+.use ul { list-style: none; padding: 0; }
+.use li { padding-block: .9rem; border-top: 1px solid var(--line); }
+.use li:first-child { border-top: 0; padding-top: .2rem; }
+.install ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem clamp(1.5rem, 3vw, 3rem); padding: 0; margin-block: 2rem 2.5rem; list-style: none; counter-reset: step; }
+.install li { counter-increment: step; font-size: 1.125rem; }
+.install li::before { content: counter(step); display: block; font-size: 2.75rem; font-weight: 650; line-height: 1.2; color: var(--green); }
+.install kbd { font-size: .95em; font-weight: 650; }
+.install > p { max-width: 44rem; margin-top: 1.4rem; }
+footer { margin-top: clamp(4rem, 9vw, 7rem); padding-block: 2rem 3rem; }
+footer p:first-child { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin-bottom: 1rem; }
+footer .small { max-width: 46rem; }
+
+@media (max-width: 56rem) {
+  .hero, .use, .facts > div { grid-template-columns: minmax(0, 1fr); }
+  .install ol { grid-template-columns: minmax(0, 1fr); }
+  .talk { height: 13.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }

@@ -9,6 +9,7 @@ mod overlay;
 mod panel;
 mod settings;
 mod target;
+mod words;
 use dictation_core::{Engine, Job, Update, langs::{self, AUTO, LID, VAD}};
 use doc::Doc;
 use list::{Kind, List};
@@ -16,8 +17,9 @@ use mic::Mic;
 use overlay::{Ear, INPUT, Mode, Move, Overlay, Part, Scene};
 use panel::{First, Panel, Row};
 use settings::{ALT, CTRL, SHIFT, Settings, WIN};
+use words::{fill, t};
 use std::{cell::RefCell, path::PathBuf, sync::{Mutex, atomic::{AtomicU32, Ordering::Relaxed}}, time::{Duration, Instant}};
-use windows::{Win32::{Graphics::Gdi::ScreenToClient, Foundation::{ERROR_ALREADY_EXISTS, GetLastError, HINSTANCE, HWND, LPARAM, LRESULT, POINT, RECT, WAIT_OBJECT_0, WPARAM}, System::{LibraryLoader::GetModuleHandleW, RemoteDesktop::{NOTIFY_FOR_THIS_SESSION, WTSRegisterSessionNotification}, Threading::{CreateMutexW, OpenProcess, PROCESS_SYNCHRONIZE, WaitForSingleObject}}, UI::{HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext}, Input::KeyboardAndMouse::{HOT_KEY_MODIFIERS, MOD_NOREPEAT, RegisterHotKey, TME_LEAVE, TRACKMOUSEEVENT, TrackMouseEvent, UnregisterHotKey, VIRTUAL_KEY, VK_BACK, VK_ESCAPE, VK_F4, VK_LBUTTON, VK_RETURN}, Shell::{NIF_ICON, NIF_INFO, NIF_MESSAGE, NIF_TIP, NIM_ADD, NIM_DELETE, NIM_MODIFY, NOTIFYICONDATAW, Shell_NotifyIconW}, WindowsAndMessaging::*}}, core::{PCWSTR, w}};
+use windows::{Win32::{Graphics::Gdi::ScreenToClient, Foundation::{ERROR_ALREADY_EXISTS, GetLastError, HINSTANCE, HWND, LPARAM, LRESULT, POINT, RECT, WAIT_OBJECT_0, WPARAM}, System::{LibraryLoader::GetModuleHandleW, RemoteDesktop::{NOTIFY_FOR_THIS_SESSION, WTSRegisterSessionNotification}, Threading::{CreateMutexW, OpenProcess, PROCESS_SYNCHRONIZE, WaitForSingleObject}}, UI::{HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext}, Input::KeyboardAndMouse::{HOT_KEY_MODIFIERS, MOD_NOREPEAT, RegisterHotKey, TME_LEAVE, TRACKMOUSEEVENT, TrackMouseEvent, UnregisterHotKey, VIRTUAL_KEY, VK_BACK, VK_ESCAPE, VK_F4, VK_LBUTTON, VK_RETURN}, Shell::{NIF_ICON, NIF_INFO, NIF_MESSAGE, NIF_TIP, NIM_ADD, NIM_DELETE, NIM_MODIFY, NOTIFYICONDATAW, Shell_NotifyIconW}, WindowsAndMessaging::*}}, core::{HSTRING, PCWSTR, w}};
 
 const TRAY: u32 = WM_APP + 1;
 /// The engine said something: see `MAIL`.
@@ -62,7 +64,6 @@ const ANSWER: Duration = Duration::from_millis(1500);
 /// The drawing objects stay this long after the last use.
 const KEEP: Duration = Duration::from_secs(60);
 const FRAME: u32 = 15;
-const TAKEN: &str = "Another program has these. Choose others.";
 const PANEL_CLASS: PCWSTR = w!("TinyDictationSettings");
 
 static MAIL: Mutex<Vec<(u32, Update)>> = Mutex::new(Vec::new());
@@ -138,9 +139,9 @@ impl App {
             (self.scene, self.doc, self.editing, self.kept) = (Scene::default(), Doc::default(), false, false);
             self.capsule(self.target);
             // There we could neither type nor see that the key is up, and the microphone would stay open.
-            if target::out_of_reach(self.target) { return self.notice("This program runs as administrator, I cannot type here"); }
+            if target::out_of_reach(self.target) { return self.notice(t("admin")); }
         }
-        let Some(job) = self.job() else { if on { return say(self.window, "Get a language in the settings first."); } return self.notice("Get a language in the settings first"); };
+        let Some(job) = self.job() else { if on { return say(self.window, t("get_language")); } return self.notice(t("get_language")); };
         self.scene.mode = Mode::Opening;
         self.hold_keys();
         self.beat(FRAME);
@@ -209,7 +210,7 @@ impl App {
     fn engine_said(&mut self, id: u32, u: Update) {
         match u {
             Update::Language(code) => { if self.settings.heard != code { self.settings.heard = code; self.settings.save(); } return; }
-            Update::Missing(l) => return say(self.window, &format!("That sounded like {}. You can add it in the settings, under Language.", l.language())),
+            Update::Missing(l) => return say(self.window, &fill("sounded_like", &[("language", words::language_of(l))])),
             _ if !self.doc.has(id) || !matches!(self.phase, Phase::Listening { .. } | Phase::Paused | Phase::Finishing) => return,
             Update::Live { sure, unsure } => {
                 self.doc.say(id, &sure, &unsure);
@@ -225,7 +226,7 @@ impl App {
     fn settle(&mut self) {
         if !matches!(self.phase, Phase::Finishing) || self.doc.waits() { return; }
         let text = self.doc.text().trim();
-        if text.is_empty() { return self.notice("I heard nothing"); }
+        if text.is_empty() { return self.notice(t("heard_nothing")); }
         self.last = text.into();
         self.scene.mode = Mode::Working;
         self.phase = Phase::Typing { since: Instant::now(), asked: false, clear: false };
@@ -437,7 +438,7 @@ impl App {
     fn stuck(&mut self) {
         self.no_escape();
         self.editing = false;
-        self.scene = Scene { mode: Mode::Label, text: self.last.clone(), label: "Click to copy".into(), warning: true, ..Default::default() };
+        self.scene = Scene { mode: Mode::Label, text: self.last.clone(), label: t("click_copy").into(), warning: true, ..Default::default() };
         self.phase = Phase::Stuck { since: Instant::now() };
     }
     fn copy_last(&mut self) {
@@ -447,7 +448,7 @@ impl App {
             let near = unsafe { let _ = GetCursorPos(&mut p); WindowFromPoint(p) };
             self.capsule(near);
         }
-        if target::copy(self.window, &self.last) { self.notice("Copied"); self.scene.warning = false; } else { self.notice("The clipboard is busy. Try again."); }
+        if target::copy(self.window, &self.last) { self.notice(t("copied")); self.scene.warning = false; } else { self.notice(t("clipboard_busy")); }
     }
     fn clicked(&mut self, part: Part) {
         match (&self.phase, part) {
@@ -476,7 +477,7 @@ impl App {
             // Without a language there is nothing to set yet: first get one.
             let code = || fetch::coming().or_else(|| Some(self.settings.lang.clone()).filter(|l| l != AUTO)).unwrap_or_else(|| settings::spoken().into());
             let first = self.job().is_none().then(|| First::new(code()));
-            match Panel::new(PANEL_CLASS, &self.settings, settings::starts_with_windows(), first) { Ok(p) => self.panel = Some(p), Err(e) => { say(self.window, &format!("The settings did not open: {}", e.message())); return; } }
+            match Panel::new(PANEL_CLASS, &self.settings, settings::starts_with_windows(), first) { Ok(p) => self.panel = Some(p), Err(e) => { say(self.window, &fill("not_opened", &[("why", &e.message())])); return; } }
             self.show_panel();
         }
         if let Some(p) = &self.panel { unsafe { let _ = ShowWindow(p.window, if p.minimised() { SW_RESTORE } else { SW_SHOW }); let _ = SetForegroundWindow(p.window); } }
@@ -507,7 +508,7 @@ impl App {
     fn keep_key(&mut self) {
         if !self.choosing() { return; }
         if let Some(p) = &mut self.panel { p.choosing = None; }
-        if !self.bind() { self.trouble = Some(TAKEN.into()); }
+        if !self.bind() { self.trouble = Some(t("shortcut_taken").into()); }
         self.show_panel();
     }
     /// A refused choice is forgotten; a shortcut that does not work is not.
@@ -515,7 +516,7 @@ impl App {
         self.keep_key();
         self.panel = None;
         self.unbind();
-        self.trouble = (!self.bind()).then(|| TAKEN.into());
+        self.trouble = (!self.bind()).then(|| t("shortcut_taken").into());
     }
     fn new_key(&mut self, mods: u32, key: u32) {
         if let Some(why) = settings::refused(mods, key) { self.keep_key(); self.trouble.get_or_insert(why.into()); return self.show_panel(); }
@@ -528,11 +529,11 @@ impl App {
         }
         (self.settings.mods, self.settings.key) = old;
         self.keep_key();
-        self.trouble.get_or_insert("Another program uses those keys".into());
+        self.trouble.get_or_insert(t("shortcut_taken").into());
         self.show_panel();
     }
     fn save(&mut self) {
-        if !self.settings.save() { say(self.window, "The settings could not be saved."); }
+        if !self.settings.save() { say(self.window, t("not_saved")); }
         self.show_panel();
     }
 
@@ -553,6 +554,7 @@ impl App {
             (_, Kind::More) => { self.list(|l, s| l.enter(s, langs::find(&item.key).map(|x| x.language()))); return; }
             _ if let Some(f) = self.panel.as_mut().and_then(|p| p.first.as_mut()) => { (f.code, f.trouble) = (item.key, None); return self.close_list(); }
             (Row::Theme, _) => self.settings.theme = item.key,
+            (Row::Display, _) => { self.settings.display = item.key; words::choose(&self.settings.display); tip(self.window, &self.settings); }
             (Row::Mic, _) => (self.settings.mic, self.settings.mic_name) = (item.key, item.name),
             _ => {
                 if !fetch::missing(&item.key).is_empty() { self.fetch(&item.key); return self.show_panel(); }
@@ -578,7 +580,7 @@ impl App {
         if let Some(f) = first { match &r { Ok(()) => f.done = Some(Instant::now()), Err(why) => f.trouble = Some(why.clone()) } }
         match &r {
             Err(why) => if !shown { say(self.window, why) },
-            Ok(()) => if away && let Some(l) = langs::find(&code) { say(self.window, &format!("{} is ready. {}.", l.language(), self.settings.hint())) },
+            Ok(()) => if away && let Some(l) = langs::find(&code) { say(self.window, &format!("{}\n{}", fill("language_ready", &[("language", words::language_of(l))]), self.settings.hint())) },
         }
         match r {
             Err(_) => {}
@@ -641,15 +643,16 @@ fn menu(h: HWND) {
     // SAFETY: plain calls with our own window and menu. No borrow of the app is held while the menu is open.
     unsafe {
         let Ok(m) = CreatePopupMenu() else { return };
-        let _ = AppendMenuW(m, MF_STRING | MF_GRAYED, 0, &windows::core::HSTRING::from(hint));
+        let words = |key| HSTRING::from(t(key));
+        let _ = AppendMenuW(m, MF_STRING | MF_GRAYED, 0, &HSTRING::from(hint));
         let _ = AppendMenuW(m, MF_SEPARATOR, 0, PCWSTR::null());
-        let _ = AppendMenuW(m, if has_last { MF_STRING } else { MF_STRING | MF_GRAYED }, COPY_LAST, w!("Copy last text"));
-        let _ = AppendMenuW(m, MF_STRING, OPEN, w!("Settings"));
-        let _ = AppendMenuW(m, MF_STRING, QUIT, w!("Quit"));
+        let _ = AppendMenuW(m, if has_last { MF_STRING } else { MF_STRING | MF_GRAYED }, COPY_LAST, &words("menu_copy"));
+        let _ = AppendMenuW(m, MF_STRING, OPEN, &words("menu_settings"));
+        let _ = AppendMenuW(m, MF_STRING, QUIT, &words("menu_quit"));
         let mut p = POINT::default();
         let _ = GetCursorPos(&mut p);
         let _ = SetForegroundWindow(h); // or the menu would not close on a click elsewhere
-        let _ = TrackPopupMenu(m, TPM_RIGHTBUTTON, p.x, p.y, None, h, None);
+        let _ = TrackPopupMenu(m, if words::rtl() { TPM_RIGHTBUTTON | TPM_LAYOUTRTL } else { TPM_RIGHTBUTTON }, p.x, p.y, None, h, None);
         let _ = DestroyMenu(m);
     }
 }
@@ -674,10 +677,10 @@ unsafe extern "system" fn proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRE
         WM_TIMER if wp.0 == TICK => { with(App::tick); }
         WM_TIMER => add_tray(h),
         ENGINE => { let mail = std::mem::take(&mut *MAIL.lock().unwrap()); with(|a| for (id, u) in mail { a.engine_said(id, u); }); }
-        NO_MIC => { with(|a| if a.id == id { a.failed(id, "No sound from the microphone") }); }
+        NO_MIC => { with(|a| if a.id == id { a.failed(id, t("no_sound")) }); }
         MIC_GONE => { with(|a| if a.id == id { a.listening_ends() }); }
         CLEAR => { with(|a| if a.id == id && let Phase::Typing { clear, .. } = &mut a.phase { *clear = true; if a.settings.copy { target::copy(a.window, &a.last); } }); }
-        PASSWORD => { with(|a| if a.id == id && !matches!(a.phase, Phase::Idle) { if matches!(a.phase, Phase::Typing { .. }) { a.last.clear(); } a.idle(); a.notice("Password field: I am not listening"); }); }
+        PASSWORD => { with(|a| if a.id == id && !matches!(a.phase, Phase::Idle) { if matches!(a.phase, Phase::Typing { .. }) { a.last.clear(); } a.idle(); a.notice(t("password")); }); }
         LEAVE => if with(|a| matches!(a.phase, Phase::Idle | Phase::Notice { .. })) == Some(true) { unsafe { PostQuitMessage(0) } },
         GOT => { let all = std::mem::take(&mut *FETCHED.lock().unwrap()); with(|a| for (code, r) in all { a.fetched(code, r); }); }
         m if (INPUT..INPUT + 0x400).contains(&m) => { with(|a| a.input(m - INPUT, wp.0 as u32, lp)); }
@@ -696,12 +699,12 @@ fn act(row: Row) {
         Row::Key => { with(App::choose_key); }
         Row::Live => { with(|a| { a.settings.live = !a.settings.live; a.sync(); a.save(); }); }
         Row::Copy => { with(|a| { a.settings.copy = !a.settings.copy; a.save(); }); }
-        Row::Startup => { with(|a| { if !settings::start_with_windows(!settings::starts_with_windows()) { say(a.window, "Windows did not accept the change."); } a.show_panel(); }); }
+        Row::Startup => { with(|a| { if !settings::start_with_windows(!settings::starts_with_windows()) { say(a.window, t("startup_refused")); } a.show_panel(); }); }
         Row::Close => { with(App::close_panel); }
         Row::Minimise => if let Some(Some(w)) = with(|a| a.panel.as_ref().map(|p| p.window)) { unsafe { let _ = ShowWindow(w, SW_MINIMIZE); } },
         Row::Get => { with(|a| if let Some(f) = a.panel.as_mut().and_then(|p| p.first.as_mut()) { f.trouble = None; let code = f.code.clone(); a.fetch(&code); a.show_panel(); }); }
-        Row::Language | Row::Theme | Row::Mic => {
-            let mut mics = vec![(String::new(), "Windows default".to_string())];
+        Row::Language | Row::Theme | Row::Display | Row::Mic => {
+            let mut mics = vec![(String::new(), t("mic_default").to_string())];
             if row == Row::Mic { mics.extend(mic::list()); }
             with(|a| { if let Some(p) = &mut a.panel { p.list = Some(List::new(row, &p.seen(&a.settings), mics)); } a.show_panel(); });
         }
@@ -734,7 +737,7 @@ unsafe extern "system" fn panel_proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
         WM_KEYDOWN if with(|a| a.panel.as_ref().is_some_and(|p| p.list.as_ref().is_some_and(|l| !l.closing))) == Some(true) => { with(|a| match key {
             0x26 | 0x28 => { a.list(|l, _| l.step(if key == 0x26 { -1 } else { 1 })); }
             0x0d => if let Some(Some(i)) = a.list(|l, _| l.lit()) { a.pick(i) },
-            0x20 if a.list(|l, _| l.row != Row::Language) == Some(true) => if let Some(Some(i)) = a.list(|l, _| l.lit()) { a.pick(i) },
+            0x20 if a.list(|l, _| !l.searches()) == Some(true) => if let Some(Some(i)) = a.list(|l, _| l.lit()) { a.pick(i) },
             0x08 => { a.list(|l, s| if l.of.is_some() { l.enter(s, None) } else { let mut find = l.find.clone(); find.pop(); l.search(s, find) }); }
             0x1b => if a.list(|l, s| { let inside = l.of.is_some(); if inside { l.enter(s, None) } inside }) != Some(true) { a.close_list() },
             _ => {}
@@ -806,12 +809,14 @@ fn main() -> windows::core::Result<()> {
         let window = CreateWindowExW(WINDOW_EX_STYLE(0), w!("TinyDictation"), w!("TinyDictation"), WS_POPUP, 0, 0, 0, 0, None, None, Some(me.into()), None)?;
         let to = window.0 as isize;
         let engine = Engine::new(move |id, u| { MAIL.lock().unwrap().push((id, u)); post(to, ENGINE, id); });
-        APP.set(Some(App { window, engine, wav, overlay: None, phase: Phase::Idle, id: 0, doc: Doc::default(), editing: false, kept: false, touched: Instant::now(), pressed: None, half: None, ear: Ear::default(), tock: Instant::now(), eating: false, target: HWND::default(), scene: Scene::default(), last: String::new(), used: Instant::now(), smooth: true, settings: Settings::load(), wish: None, panel: None, trouble: None, beat: 0, deck: None }));
+        let settings = Settings::load();
+        words::choose(&settings.display);
+        APP.set(Some(App { window, engine, wav, overlay: None, phase: Phase::Idle, id: 0, doc: Doc::default(), editing: false, kept: false, touched: Instant::now(), pressed: None, half: None, ear: Ear::default(), tock: Instant::now(), eating: false, target: HWND::default(), scene: Scene::default(), last: String::new(), used: Instant::now(), smooth: true, settings, wish: None, panel: None, trouble: None, beat: 0, deck: None }));
         add_tray(window);
         let _ = WTSRegisterSessionNotification(window, NOTIFY_FOR_THIS_SESSION);
         with(|a| if !a.bind() {
-            let why = format!("Another program uses {}. Choose other keys in the settings.", a.settings.keys().join("+"));
-            a.trouble = Some(TAKEN.into());
+            let why = fill("keys_taken", &[("keys", &a.settings.keys().join("+"))]);
+            a.trouble = Some(t("shortcut_taken").into());
             say(window, &why);
         });
         if !hidden { with(App::open_panel); }

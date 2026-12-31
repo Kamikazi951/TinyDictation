@@ -1,5 +1,6 @@
 //! Drawing for both windows: a see-through surface with shapes and text, drawn by the processor.
 use windows::{Win32::{Foundation::{HMODULE, HWND}, Graphics::{Direct2D::{Common::{D2D_RECT_F, D2D1_ALPHA_MODE_PREMULTIPLIED, D2D1_COLOR_F, D2D1_PIXEL_FORMAT}, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1_BITMAP_OPTIONS_CANNOT_DRAW, D2D1_BITMAP_OPTIONS_TARGET, D2D1_BITMAP_PROPERTIES1, D2D1_CAP_STYLE_ROUND, D2D1_DEVICE_CONTEXT_OPTIONS_NONE, D2D1_DRAW_TEXT_OPTIONS_ENABLE_COLOR_FONT, D2D1_ROUNDED_RECT, D2D1_STROKE_STYLE_PROPERTIES, D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE, D2D1CreateDevice, ID2D1DeviceContext, ID2D1SolidColorBrush, ID2D1StrokeStyle}, Direct3D::D3D_DRIVER_TYPE_WARP, Direct3D11::{D3D11_CREATE_DEVICE_BGRA_SUPPORT, D3D11_SDK_VERSION, D3D11CreateDevice}, DirectComposition::{DCompositionCreateDevice, IDCompositionDevice, IDCompositionTarget}, DirectWrite::*, Dxgi::{Common::{DXGI_ALPHA_MODE_PREMULTIPLIED, DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_SAMPLE_DESC}, DXGI_PRESENT, DXGI_SWAP_CHAIN_DESC1, DXGI_SWAP_CHAIN_FLAG, DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL, DXGI_USAGE_RENDER_TARGET_OUTPUT, IDXGIAdapter, IDXGIDevice, IDXGIFactory2, IDXGISurface, IDXGISwapChain1}}}, core::{Interface, PCWSTR, Result, w}};
+use std::cell::Cell;
 use windows_numerics::{Matrix3x2, Vector2};
 
 /// Red, green, blue, opacity, 0 to 1.
@@ -25,8 +26,10 @@ impl Rect {
     fn d2d(self) -> D2D_RECT_F { D2D_RECT_F { left: self.x, top: self.y, right: self.x + self.w, bottom: self.y + self.h } }
 }
 
+const FINE: PCWSTR = w!("thmanyah sans");
 /// Text that is laid out, with its size.
-pub struct Text { pub layout: IDWriteTextLayout, pub w: f32, pub h: f32, pub lines: u32 }
+pub struct Text { pub layout: IDWriteTextLayout, /// Where it begins in the space it was given, which is not 0 when it runs from the right.
+    left: f32, pub w: f32, pub h: f32, pub lines: u32 }
 
 impl Text {
     /// The character nearest to this point, in UTF-16 units: before or behind it, whichever is closer.
@@ -63,7 +66,9 @@ impl Text {
     }
 }
 
-pub struct Canvas { pub dpi: f32, chain: IDXGISwapChain1, pub context: ID2D1DeviceContext, _composition: (IDCompositionDevice, IDCompositionTarget), write: IDWriteFactory, font: PCWSTR, brush: ID2D1SolidColorBrush, round: ID2D1StrokeStyle }
+pub struct Canvas { pub dpi: f32, /// The width of a window that is drawn as in a mirror, for languages that run from the right.
+    pub mirror: Option<f32>, chain: IDXGISwapChain1, pub context: ID2D1DeviceContext, _composition: (IDCompositionDevice, IDCompositionTarget), write: IDWriteFactory, font: PCWSTR, /// Thmanyah's, if it is there, and whether it has all letters of the program's language.
+    fine: Option<IDWriteFont>, suits: Cell<(&'static str, bool)>, brush: ID2D1SolidColorBrush, round: ID2D1StrokeStyle }
 
 impl Canvas {
     /// For a window made with WS_EX_NOREDIRECTIONBITMAP. Used on the window's own thread only.
@@ -91,10 +96,15 @@ impl Canvas {
             let mut fonts = None;
             write.GetSystemFontCollection(&mut fonts, false)?;
             let there = |name: &PCWSTR| { let (mut at, mut there) = (0, Default::default()); fonts.as_ref().is_some_and(|f| f.FindFamilyName(*name, &mut at, &mut there).is_ok()) && there.as_bool() };
-            let font = [w!("thmanyah sans"), w!("Segoe UI Variable Text")].into_iter().find(there).unwrap_or(w!("Segoe UI"));
+            let font = Some(w!("Segoe UI Variable Text")).filter(there).unwrap_or(w!("Segoe UI"));
+            let fine = Some(FINE).filter(there).and_then(|name| {
+                let (all, mut at, mut ok) = (fonts.as_ref()?, 0, Default::default());
+                all.FindFamilyName(name, &mut at, &mut ok).ok()?;
+                all.GetFontFamily(at).ok()?.GetFirstMatchingFont(DWRITE_FONT_WEIGHT(400), DWRITE_FONT_STRETCH_NORMAL, DWRITE_FONT_STYLE_NORMAL).ok()
+            });
             let brush = context.CreateSolidColorBrush(&D2D1_COLOR_F::default(), None)?;
             let round = device.GetFactory()?.CreateStrokeStyle(&D2D1_STROKE_STYLE_PROPERTIES { startCap: D2D1_CAP_STYLE_ROUND, endCap: D2D1_CAP_STYLE_ROUND, dashCap: D2D1_CAP_STYLE_ROUND, miterLimit: 1.0, ..Default::default() }, None)?;
-            Ok(Canvas { dpi: 96.0, chain, context, _composition: (composition, target), write, font, brush, round })
+            Ok(Canvas { dpi: 96.0, mirror: None, chain, context, _composition: (composition, target), write, font, fine, suits: Cell::new(("", false)), brush, round })
         }
     }
     /// In pixels of the screen.
@@ -124,20 +134,23 @@ impl Canvas {
         }
     }
     fn with(&self, c: Colour) -> &ID2D1SolidColorBrush { unsafe { self.brush.SetColor(&colour(c)); } &self.brush }
+    fn seen(&self, r: Rect) -> Rect { self.mirror.map_or(r, |w| Rect { x: w - r.x - r.w, ..r }) }
     pub fn fill(&self, r: Rect, radius: f32, c: Colour) {
         if c[3] <= 0.0 { return; }
+        let r = self.seen(r);
         unsafe { self.context.FillRoundedRectangle(&rounded(r, radius), self.with(c)); }
     }
     /// A line of `width` along the inside of the edge.
     pub fn edge(&self, r: Rect, radius: f32, width: f32, c: Colour) {
         if c[3] <= 0.0 { return; }
+        let r = self.seen(r);
         unsafe { self.context.DrawRoundedRectangle(&rounded(r.grow(-width / 2.0), radius - width / 2.0), self.with(c), width, None); }
     }
     /// Draws only inside `r`.
     pub fn inside(&self, r: Rect, f: impl FnOnce() -> Result<()>) -> Result<()> {
         // SAFETY: the clip ends whatever `f` answers.
         unsafe {
-            self.context.PushAxisAlignedClip(&r.d2d(), D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+            self.context.PushAxisAlignedClip(&self.seen(r).d2d(), D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
             let done = f();
             self.context.PopAxisAlignedClip();
             done
@@ -154,31 +167,62 @@ impl Canvas {
         }
     }
     pub fn line(&self, from: (f32, f32), to: (f32, f32), width: f32, c: Colour) {
-        unsafe { self.context.DrawLine(Vector2 { X: from.0, Y: from.1 }, Vector2 { X: to.0, Y: to.1 }, self.with(c), width, &self.round); }
+        let x = |x: f32| self.mirror.map_or(x, |w| w - x);
+        unsafe { self.context.DrawLine(Vector2 { X: x(from.0), Y: from.1 }, Vector2 { X: x(to.0), Y: to.1 }, self.with(c), width, &self.round); }
+    }
+    /// The two strokes of a check mark around `at`, each a part from 0 to 1 of its length. It looks the same in a mirror.
+    pub fn check(&self, at: (f32, f32), size: f32, (short, long): (f32, f32), width: f32, c: Colour) {
+        let side = if self.mirror.is_some() { -size } else { size };
+        let p = |x: f32, y: f32| (at.0 + x * side, at.1 + y * size);
+        if short > 0.0 { self.line(p(-0.44, 0.04), p(-0.44 + 0.32 * short, 0.04 + 0.32 * short), width, c); }
+        if long > 0.0 { self.line(p(-0.12, 0.36), p(-0.12 + 0.6 * long, 0.36 - 0.68 * long), width, c); }
     }
     pub fn shade(&self, r: Rect, radius: f32, a: f32) {
         for i in 1..=5 { let i = i as f32; self.fill(Rect { y: r.y + 1.5, ..r }.grow(i * 1.4), radius + i * 1.4, [0.0, 0.0, 0.0, 0.05 * a]); }
     }
+    /// Persian or Vietnamese would get some letters from another font, and Arabic letters from two fonts do not join.
+    fn font(&self, s: &str) -> PCWSTR {
+        let Some(fine) = &self.fine else { return self.font };
+        let has = |s: &str| s.chars().filter(|c| c.is_alphabetic()).all(|c| unsafe { fine.HasCharacter(c as u32) }.is_ok_and(|b| b.as_bool()));
+        let (code, all) = crate::words::letters();
+        if self.suits.get().0 != code { self.suits.set((code, has(all))); }
+        if self.suits.get().1 && has(s) { FINE } else { self.font }
+    }
     /// `weight` is 400 for text, 600 for titles.
     pub fn text(&self, s: &str, size: f32, weight: i32, width: f32, rtl: bool) -> Result<Text> {
+        let font = self.font(s);
         let s: Vec<u16> = s.encode_utf16().collect();
         // SAFETY: static names and a text with its length.
         unsafe {
-            let f = self.write.CreateTextFormat(self.font, None, DWRITE_FONT_WEIGHT(weight), DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL, size, w!("en-us"))?;
+            let f = self.write.CreateTextFormat(font, None, DWRITE_FONT_WEIGHT(weight), DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL, size, w!("en-us"))?;
             f.SetReadingDirection(if rtl { DWRITE_READING_DIRECTION_RIGHT_TO_LEFT } else { DWRITE_READING_DIRECTION_LEFT_TO_RIGHT })?;
             let layout = self.write.CreateTextLayout(&s, &f, width, 100_000.0)?;
             let mut m = DWRITE_TEXT_METRICS::default();
             layout.GetMetrics(&mut m)?;
-            Ok(Text { layout, w: m.width.ceil(), h: m.height, lines: m.lineCount.max(1) })
+            Ok(Text { layout, left: m.left, w: m.width.ceil(), h: m.height, lines: m.lineCount.max(1) })
         }
     }
     pub fn draw(&self, t: &Text, x: f32, y: f32, c: Colour) {
         unsafe { self.context.DrawTextLayout(Vector2 { X: x, Y: y }, &t.layout, self.with(c), D2D1_DRAW_TEXT_OPTIONS_ENABLE_COLOR_FONT); }
     }
-    /// One line of left-to-right text with its middle at `y`. Gives back its width.
-    pub fn say(&self, s: &str, size: f32, weight: i32, x: f32, y: f32, c: Colour) -> Result<f32> {
-        let t = self.text(s, size, weight, 10_000.0, false)?;
-        self.draw(&t, x, y - t.h / 2.0, c);
+    /// One line in its own direction, smaller or cut short where it is wider than `most`.
+    pub fn fit(&self, s: &str, size: f32, weight: i32, most: f32) -> Result<Text> {
+        let rtl = crate::overlay::right_to_left(s);
+        let mut t = self.text(s, size, weight, 10_000.0, rtl)?;
+        if t.w <= most { return Ok(t); }
+        let size = size * (most / t.w).max(0.82);
+        t = self.text(s, size, weight, 10_000.0, rtl)?;
+        let mut s = s.to_string();
+        while t.w > most + 1.0 && s.pop().is_some() { t = self.text(&format!("{}…", s.trim_end()), size, weight, 10_000.0, rtl)?; }
+        Ok(t)
+    }
+    /// Draws it with its left side at `x`, or in a mirror its right side.
+    pub fn put(&self, t: &Text, x: f32, y: f32, c: Colour) { self.draw(t, self.mirror.map_or(x, |w| w - x - t.w) - t.left, y, c); }
+    /// One line with its middle at `y`. Gives back its width.
+    pub fn say(&self, s: &str, size: f32, weight: i32, x: f32, y: f32, c: Colour) -> Result<f32> { self.say_in(s, size, weight, x, y, f32::MAX, c) }
+    pub fn say_in(&self, s: &str, size: f32, weight: i32, x: f32, y: f32, most: f32, c: Colour) -> Result<f32> {
+        let t = self.fit(s, size, weight, most)?;
+        self.put(&t, x, y - t.h / 2.0, c);
         Ok(t.w)
     }
     /// This part of `t`, in UTF-16 units, gets a colour of its own.

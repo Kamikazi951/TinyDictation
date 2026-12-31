@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="[[code]]" dir="[[dir]]">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[[title]]</title>
+<meta name="description" content="[[intro]]">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f8f6f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131313" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="[[title]]">
+<meta property="og:description" content="[[intro]]">
+<meta property="og:type" content="website">
+<meta property="og:url" content="[[url]]">
+<meta property="og:image" content="[[base]]share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="[[url]]">
+[[alternates]]
+<link rel="icon" href="[[up]]icon.png">
+<link rel="stylesheet" href="[[up]]page.css">
+<script src="[[up]]page.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="name" href="[[url]]"><img src="[[up]]icon.png" width="32" height="32" alt="">TinyDictation</a>
+  <nav>
+    <label><span class="hidden">[[display]]</span><select id="language" translate="no">[[options]]</select></label>
+    <a href="[[repo]]">GitHub</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="pitch">
+    <h1>[[headline]]</h1>
+    <p>[[intro]]</p>
+    <a class="get" href="[[get]]">[[download]]</a>
+    <p class="small">[[free]]</p>
+  </div>
+  <div class="stage" id="stage">
+    <div class="window">
+      <p class="to">[[demo_to]]</p>
+      <p class="field"><span class="size" aria-hidden="true">[[demo]]</span><span id="typed">[[demo]]</span></p>
+    </div>
+    <div class="talk" aria-hidden="true">
+      <p class="live" id="live"></p>
+      <div class="pill" id="pill"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <button class="keys" id="keys" type="button" aria-label="[[keys_hold]]"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd class="wide">Space</kbd></button>
+  </div>
+</section>
+
+<section class="facts">
+  <div><h2>[[live_title]]</h2><p>[[live]]</p></div>
+  <div><h2>[[private_title]]</h2><p>[[private]]</p></div>
+  <div><h2>[[light_title]]</h2><p>[[light]]</p></div>
+  <div><h2>[[small_title]]</h2><p>[[small]]</p></div>
+</section>
+
+<section class="languages">
+  <h2>[[languages_title]]</h2>
+  <p>[[languages]]</p>
+  <ul translate="no">[[wall]]</ul>
+</section>
+
+<section class="use">
+  <h2>[[keys_title]]</h2>
+  <ul>
+    <li>[[keys_hold]]</li>
+    <li>[[keys_tap]]</li>
+    <li>[[keys_click]]</li>
+    <li>[[keys_escape]]</li>
+  </ul>
+</section>
+
+<section class="install" id="install">
+  <h2>[[install_title]]</h2>
+  <ol>
+    <li>[[install_1]]</li>
+    <li>[[install_2]]</li>
+    <li>[[install_3]]</li>
+  </ol>
+  <a class="get" href="[[get]]">[[download]]</a>
+  <p>[[warning]]</p>
+  <p class="small">[[system]] [[early]]</p>
+</section>
+</main>
+
+<footer>
+  <p><a href="[[repo]]">[[code_link]]</a> <a href="[[repo]]/releases">[[all_versions]]</a> <a href="[[repo]]/issues">[[report]]</a></p>
+  <p class="small">[[credit]]</p>
+</footer>
+</body>
+</html>

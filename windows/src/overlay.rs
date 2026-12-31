@@ -184,11 +184,11 @@ impl Overlay {
         let dt = now.duration_since(before).as_secs_f32().min(0.1);
         let open = s.mode != Mode::Closed;
         if !open && !self.visible { return Ok(false); }
-        if s.mode == Mode::Label { self.label = if s.label.chars().count() > 60 { s.label.chars().take(59).chain(['…']).collect() } else { s.label.clone() }; }
+        if s.mode == Mode::Label { self.label = if s.label.chars().count() > 90 { s.label.chars().take(89).chain(['…']).collect() } else { s.label.clone() }; }
         let editing = s.caret.is_some();
         let has_text = open && (editing || !s.text.trim().is_empty());
         if has_text { self.read(s, now)?; } else if open && self.card_shown <= 0.0 { self.words = None; }
-        let label = if s.mode == Mode::Label { Some(self.canvas.text(&self.label, 13.0, 500, 10_000.0, false)?) } else { None };
+        let label = if s.mode == Mode::Label { Some(self.canvas.fit(&self.label, 13.0, 500, WIDTH - 60.0)?) } else { None };
 
         // Where everything should be.
         let near = |v: &mut f32, to: f32, time: f32| *v = if smooth { let n = *v + (to - *v) * (1.0 - (-dt / time).exp()); if (to - n).abs() < 0.004 { to } else { n } } else { to };
@@ -262,7 +262,7 @@ impl Overlay {
             if let Some(t) = label {
                 let left = x - (t.w + 14.0) / 2.0;
                 c.fill(Rect::middle(left + 3.0, y, 6.0, 6.0), 3.0, see(match (s.warning, self.light) { (true, false) => AMBER, (true, true) => RUST, _ => live }, a));
-                c.draw(t, left + 14.0, y - t.h / 2.0 - 0.5, see(pen, a));
+                c.put(t, left + 14.0, y - t.h / 2.0 - 0.5, see(pen, a));
                 return Ok(());
             }
             let quiet = match s.mode { Mode::Opening => 0.35, Mode::Closed | Mode::Paused => 0.0, Mode::Working if !smooth => 0.45, _ => 0.7 };
@@ -273,8 +273,8 @@ impl Overlay {
             }
             let b = a * self.buttons;
             if s.mode == Mode::Paused {
-                let t = c.text("Speak", 12.5, 500, 1000.0, false)?;
-                c.draw(&t, x - t.w / 2.0, y - t.h / 2.0 - 0.5, see(live, b * if self.over == Some(Part::Rest) { 1.0 } else { 0.85 }));
+                let t = c.fit(crate::words::t("speak"), 12.5, 500, self.pill[0].now - 58.0)?;
+                c.put(&t, x - t.w / 2.0, y - t.h / 2.0 - 0.5, see(live, b * if self.over == Some(Part::Rest) { 1.0 } else { 0.85 }));
             }
             if b > 0.01 {
                 let (no, yes) = (self.button(Part::Cancel), self.button(Part::Done));
@@ -282,8 +282,7 @@ impl Overlay {
                 c.fill(no, 11.0, see(pen, b * if self.over == Some(Part::Cancel) { 0.34 } else { 0.18 }));
                 for d in [-1.0, 1.0] { c.line((nx - 3.2, ny - 3.2 * d), (nx + 3.2, ny + 3.2 * d), 1.6, see(pen, b)); }
                 c.fill(yes, 11.0, see(pen, b * if self.over == Some(Part::Done) { 1.0 } else { 0.88 }));
-                c.line((yx - 4.0, ny + 0.2), (yx - 1.2, ny + 3.0), 1.7, see(paper, b));
-                c.line((yx - 1.2, ny + 3.0), (yx + 4.2, ny - 2.9), 1.7, see(paper, b));
+                c.check((yx, ny), 8.8, (1.0, 1.0), 1.7, see(paper, b));
             }
             Ok(())
         })?;

@@ -1,0 +1,161 @@
+name=English
+# Every text of TinyDictation, one file for each language. key=text, one line each. {things in braces} are filled in by the program.
+# [40] in front of a key's note is the most characters that fit. Keys that begin with web. are for the web page and the README.
+
+# --- The program: settings window
+# After "Hold" and "speak" the keys are drawn as pictures: Ctrl Shift Space
+hold_go=Hold {keys} speak, and let go.
+hold=Hold {keys} and speak.
+# [16]
+shortcut=Shortcut
+# [44]
+shortcut_about=Hold it, or tap once to start and once to end
+# [44]
+shortcut_press=Press the new keys. Esc keeps the old ones.
+# [42]
+shortcut_taken=Another program has these. Choose others.
+# [42] The four reasons why a key cannot be the shortcut
+key_f12=Windows keeps F12 for itself
+key_needed=That key is needed for something else
+key_pause=This key cannot be held
+key_alone=Hold Ctrl or Alt with it
+# [18]
+mic=Microphone
+# [32]
+mic_about=Open only while you dictate
+# [22] The microphone that Windows uses
+mic_default=Windows default
+# [18] The language that you speak
+speech=Language
+# [18]
+live=Live text
+# [50] The pill is the small rounded bar that shows on the screen while you speak
+live_about=Shows your words above the pill as you speak
+# [28]
+copy=Copy to clipboard
+# [50]
+copy_about=Every text also stays ready for Ctrl+V
+# [18]
+theme=Theme
+# [40]
+theme_about=For the pill, the text and this window
+# [22]
+theme_windows=Same as Windows
+theme_dark=Dark
+theme_light=Light
+# [28] The language of the program's own texts, not the one you speak
+display=Display language
+# [36]
+display_about=For the texts of this program
+# [32]
+startup=Start with Windows
+# [50]
+startup_about=Waits quietly beside the clock
+# [44]
+private=Your voice never leaves this PC.
+version=Version {number}
+
+# --- The program: languages
+# [10] The program finds out by itself which language you speak
+auto=Auto
+# [18] Stands beside "Auto"
+auto_about=hears which one
+# [30] {list} is up to three language names, each in its own language
+hears=Hears by itself: {list}
+# [44]
+offline=Works without internet
+needs_download=Needs one download: open this list
+no_language=Open this list and choose your languages
+# [34] {language} is a name in its own language and never changes its ending, so use a wording that allows this
+getting=Getting: {language}
+getting_ready=Getting ready
+# [34] Titles in the list of languages
+on_pc=On this PC
+one_download=One download, then it works offline
+not_found=No language of that name
+search=Type to search
+
+# --- The program: the first start
+# [26]
+what_speak=What do you speak?
+# [54]
+first_about=One download, then it works without internet.
+first_wait=Only this once. After it, no internet is needed.
+# [24]
+ready=Ready
+# [34]
+more_later=You can add more later
+# [22] Buttons. The size in MB follows after the first two
+download=Download
+try_again=Try again
+use_this=Use this language
+
+# --- The program: short notices on the pill, as if it speaks about itself
+# [14] Button: go on speaking
+speak=Speak
+# [46]
+click_copy=Click to copy
+copied=Copied
+clipboard_busy=The clipboard is busy. Try again.
+heard_nothing=I heard nothing
+no_sound=No sound from the microphone
+password=Password field: I am not listening
+admin=This program runs as administrator, I cannot type here
+get_language=Get a language in the settings first
+
+# --- The program: messages beside the clock, and its menu
+sounded_like=That sounded like: {language}. You can add it in the settings, under Language.
+language_ready=Ready: {language}
+keys_taken=Another program uses {keys}. Choose other keys in the settings.
+not_saved=The settings could not be saved.
+not_opened=The settings did not open: {why}
+startup_refused=Windows did not accept the change.
+menu_copy=Copy last text
+menu_settings=Settings
+menu_quit=Quit
+
+# --- The program: when a download fails
+no_place=Windows did not say where to keep the download.
+save_failed=Could not save the download: {why}
+damaged=The download was damaged. Try again.
+github_silent=GitHub did not answer. Check your internet and try again.
+github_error=GitHub answered with error {number}. Try again later.
+
+# --- The web page and the README
+web.title=TinyDictation: hold a key, speak, and it is typed
+web.headline=Say it. It is typed.
+web.intro=Hold a key, speak, let go. Your words appear where your cursor is, in any Windows program.
+web.download=Download for Windows
+# {size} is 2.8 MB
+web.free=Free and open source. {size}, no account.
+web.code=See the code
+web.all_versions=All versions
+# What the visitor sees "spoken" in the demonstration: a friendly everyday message, natural in the language
+web.demo=Can you send me the photos from Saturday? I want to print two of them for grandma.
+web.demo_to=Message
+web.live_title=See your words while you speak
+web.live=The text grows above a small pill. Click it to stop and change a word, or put the cursor anywhere and go on speaking.
+web.languages_title=73 languages
+web.languages=Choose yours, or let Auto find out among the ones you have. Each group of languages is one download of 30 to 40 MB, and then it works without internet.
+web.private_title=Your voice stays with you
+web.private=Speech is recognized on your own PC. Nothing is sent, nothing is recorded to disk, and there is no account.
+web.light_title=Light enough to forget
+# {idle} is 2.3 MB, {busy} is 83 MB
+web.light=It waits with {idle} of memory and 0 % of the processor, and uses {busy} while you speak. No graphics card is needed.
+web.small_title=Made for every day
+web.small=Dark and light theme, your own shortcut, a button for Stream Deck and OpenDeck, and a clipboard that is left alone.
+web.install_title=Three steps
+web.install_1=Download the installer and open it. It asks for no administrator rights.
+web.install_2=Choose the language you speak. It is downloaded once.
+web.install_3=Hold Ctrl+Shift+Space in any program, and speak.
+web.warning=Windows may say "Windows protected your PC", because the installer has no paid signature yet. If you downloaded it from here, choose "More info" and then "Run anyway".
+web.system=For 64-bit Windows 11. Windows 10 should work but has not been tested. Android is planned.
+web.early=This is an early version, and speech recognition makes mistakes. Tell us what goes wrong on GitHub.
+web.report=Report a problem
+web.credit=The speech engine is TinyASR, under Apache 2.0. TinyDictation is under the MIT licence and is not connected to Telegram.
+web.keys_title=The keys
+web.keys_hold=Hold the shortcut, speak, let go: the text is typed
+web.keys_tap=Tap it once, speak, tap again: the same, with your hands free
+web.keys_click=Click the live text: it stops, and you can change it
+web.keys_escape=Esc: nothing is typed
+web.full=The full description is in English

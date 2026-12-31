@@ -3,6 +3,12 @@
 <p align="center">Hold a key, speak, let go. Your words are typed where your cursor is.<br>
 Private dictation for Windows in 73 languages, recognized on your own PC. <b>About 2 MB of RAM</b> while it waits.</p>
 
+<p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Download for Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/">Web page</a></p>
+
+<!-- languages -->
+<p align="center"><b>English</b> · <a href="docs/readme/README.af.md">Afrikaans</a> · <a href="docs/readme/README.az.md">Azərbaycan dili</a> · <a href="docs/readme/README.id.md">Bahasa Indonesia</a> · <a href="docs/readme/README.ms.md">Bahasa Melayu</a> · <a href="docs/readme/README.bs.md">Bosanski</a> · <a href="docs/readme/README.da.md">Dansk</a> · <a href="docs/readme/README.de.md">Deutsch</a> · <a href="docs/readme/README.et.md">Eesti</a> · <a href="docs/readme/README.es.md">Español</a> · <a href="docs/readme/README.fr.md">Français</a> · <a href="docs/readme/README.hr.md">Hrvatski</a> · <a href="docs/readme/README.it.md">Italiano</a> · <a href="docs/readme/README.ku.md">Kurdî (Kurmancî)</a> · <a href="docs/readme/README.lv.md">Latviešu</a> · <a href="docs/readme/README.lt.md">Lietuvių</a> · <a href="docs/readme/README.hu.md">Magyar</a> · <a href="docs/readme/README.nl.md">Nederlands</a> · <a href="docs/readme/README.no.md">Norsk bokmål</a> · <a href="docs/readme/README.nn.md">Norsk nynorsk</a> · <a href="docs/readme/README.uz.md">O‘zbekcha</a> · <a href="docs/readme/README.pl.md">Polski</a> · <a href="docs/readme/README.pt.md">Português</a> · <a href="docs/readme/README.ro.md">Română</a> · <a href="docs/readme/README.sq.md">Shqip</a> · <a href="docs/readme/README.sk.md">Slovenčina</a> · <a href="docs/readme/README.sl.md">Slovenščina</a> · <a href="docs/readme/README.sr-Latn.md">Srpski (latinica)</a> · <a href="docs/readme/README.fi.md">Suomi</a> · <a href="docs/readme/README.sv.md">Svenska</a> · <a href="docs/readme/README.vi.md">Tiếng Việt</a> · <a href="docs/readme/README.tk.md">Türkmençe</a> · <a href="docs/readme/README.tr.md">Türkçe</a> · <a href="docs/readme/README.is.md">Íslenska</a> · <a href="docs/readme/README.cs.md">Čeština</a> · <a href="docs/readme/README.el.md">Ελληνικά</a> · <a href="docs/readme/README.ba.md">Башҡортса</a> · <a href="docs/readme/README.be.md">Беларуская</a> · <a href="docs/readme/README.bg.md">Български</a> · <a href="docs/readme/README.ky.md">Кыргызча</a> · <a href="docs/readme/README.mk.md">Македонски</a> · <a href="docs/readme/README.mn.md">Монгол</a> · <a href="docs/readme/README.ru.md">Русский</a> · <a href="docs/readme/README.sr.md">Српски (ћирилица)</a> · <a href="docs/readme/README.tt.md">Татарча</a> · <a href="docs/readme/README.tg.md">Тоҷикӣ</a> · <a href="docs/readme/README.uk.md">Українська</a> · <a href="docs/readme/README.uz-Cyrl.md">Ўзбекча</a> · <a href="docs/readme/README.kk.md">Қазақша</a> · <a href="docs/readme/README.hy.md">Հայերեն</a> · <a href="docs/readme/README.he.md">עברית</a> · <a href="docs/readme/README.ur.md">اردو</a> · <a href="docs/readme/README.ar.md">العربية</a> · <a href="docs/readme/README.fa.md">فارسی</a> · <a href="docs/readme/README.ckb.md">کوردی (سۆرانی)</a> · <a href="docs/readme/README.mr.md">मराठी</a> · <a href="docs/readme/README.hi.md">हिन्दी</a> · <a href="docs/readme/README.as.md">অসমীয়া</a> · <a href="docs/readme/README.bn.md">বাংলা</a> · <a href="docs/readme/README.pa.md">ਪੰਜਾਬੀ</a> · <a href="docs/readme/README.gu.md">ગુજરાતી</a> · <a href="docs/readme/README.or.md">ଓଡ଼ିଆ</a> · <a href="docs/readme/README.ta.md">தமிழ்</a> · <a href="docs/readme/README.te.md">తెలుగు</a> · <a href="docs/readme/README.kn.md">ಕನ್ನಡ</a> · <a href="docs/readme/README.ml.md">മലയാളം</a> · <a href="docs/readme/README.si.md">සිංහල</a> · <a href="docs/readme/README.th.md">ไทย</a> · <a href="docs/readme/README.lo.md">ລາວ</a> · <a href="docs/readme/README.my.md">မြန်မာ</a> · <a href="docs/readme/README.ka.md">ქართული</a> · <a href="docs/readme/README.am.md">አማርኛ</a> · <a href="docs/readme/README.km.md">ខ្មែរ</a> · <a href="docs/readme/README.ja.md">日本語</a> · <a href="docs/readme/README.zh-Hans.md">简体中文</a> · <a href="docs/readme/README.zh-Hant.md">繁體中文</a> · <a href="docs/readme/README.ko.md">한국어</a></p>
+<!-- /languages -->
+
 <p align="center"><img src="docs/screens/1-demo.gif" width="880" alt="The words appear above a small pill as they are spoken, then are typed into a message"></p>
 
 > **Early version.** Tested on one Windows 11 PC so far.
@@ -15,22 +21,23 @@ Private dictation for Windows in 73 languages, recognized on your own PC. <b>Abo
 - **73 languages, or Auto.** Some come in several kinds, such as 12 of Arabic. Auto listens and picks among the languages you have on your PC.
 - **Bars that hear you.** They stay still in silence and turn green with your voice, so you see at once that your microphone works.
 - **Leaves your clipboard alone.** Switch on *Copy to clipboard* if you want every text there too.
+- **Speaks your language too.** The program is in 77 languages, and Arabic, Persian, Urdu, Hebrew and Kurdish run from right to left. It follows Windows, or choose *Display language* in the settings. These texts were translated by AI, so [tell us](https://github.com/Kamikazi951/TinyDictation/issues) if one sounds wrong.
 - **Light, dark, or the same as Windows.**
 - **Stream Deck and OpenDeck.** One small plugin for both, with a key that moves with your voice. [How to add it](#a-button-on-a-stream-deck-or-opendeck)
 - **Stays out of the way.** It waits beside the clock and can start with Windows.
 
 <p align="center"><img src="docs/screens/2-edit.png" width="880" alt="The live text stopped for a change, with the cursor inside it and a Speak button below"></p>
 
-| Settings | Languages | The kinds of Arabic, in the dark theme |
+| Settings | Languages | In Arabic, in the dark theme |
 |---|---|---|
-| ![Settings](docs/screens/3-settings.png) | ![The list of languages, with a search and the size of each download](docs/screens/4-languages.png) | ![The kinds of Arabic, from Morocco to Iraq](docs/screens/5-arabic.png) |
+| ![Settings](docs/screens/3-settings.png) | ![The list of languages, with a search and the size of each download](docs/screens/4-languages.png) | ![The settings in Arabic, from right to left](docs/screens/5-arabic.png) |
 
 The demo is the real program, listening to a computer voice.
 
 ## Install
 
-1. Download `TinyDictation-Setup` from [Releases](../../releases/latest) and open it. It installs for your user only and never asks for administrator rights.
-2. Windows may say **"Windows protected your PC"**, because the installer has no paid signature yet. If you downloaded it from this page, choose *More info*, then *Run anyway*. You can check the file against `SHA256SUMS.txt` with `Get-FileHash`.
+1. [Download the installer](https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe) and open it. It installs for your user only and never asks for administrator rights.
+2. Windows may say **"Windows protected your PC"**, because the installer has no paid signature yet. If you downloaded it from here, choose *More info*, then *Run anyway*. You can check the file against `SHA256SUMS.txt` with `Get-FileHash`.
 3. TinyDictation opens and asks what you speak. It gets that language once, and is ready.
 
 <p align="center"><img src="docs/screens/6-first.png" width="920" alt="The first start: choose a language, watch it arrive, ready"></p>
@@ -58,7 +65,7 @@ Measured on 31 December 2026 with version 0.1.0, on a Ryzen 9 5950X with Windows
 | Waiting beside the clock | **2.3 MB** | 0 % |
 | While you speak | **83 MB** | about half of one core |
 
-RAM is the program's private memory. The program is one file of 1.6 MB, and each language is a download of 30 to 40 MB that takes a little more on disk (English: 38 MB). It needs no graphics card.
+RAM is the program's private memory. The program is one file of 2.1 MB, and each language is a download of 30 to 40 MB that takes a little more on disk (English: 38 MB). It needs no graphics card.
 
 ## Privacy
 
@@ -117,6 +124,8 @@ Then open `target\release\tinydictation.exe` and choose your language. `python d
 | `windows/` | The shortcut, microphone, pill, settings and typing |
 | `deck/` | The Stream Deck and OpenDeck plugin, a separate program |
 | `installer/` | The Windows installer |
+| `words/` | Every text, one file for each language |
+| `site/` | Makes the [web page](https://kamikazi951.github.io/TinyDictation/) and the READMEs in `docs/` from `words/` |
 | `vendor/tinyasr/` | The speech engine |
 
 ## Thanks and licence
