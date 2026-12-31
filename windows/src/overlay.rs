@@ -116,6 +116,8 @@ unsafe extern "system" fn proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRE
                 if msg == WM_LBUTTONDOWN { SetCapture(h); } else if msg == WM_LBUTTONUP { let _ = ReleaseCapture(); }
                 if msg != WM_MOUSEMOVE || wp.0 & 1 == 1 { let _ = PostMessageW(Some(HWND(GetWindowLongPtrW(h, GWLP_USERDATA) as _)), INPUT + msg, wp, lp); }
             }
+            // Alt+F4 while the text is edited: like Esc.
+            WM_CLOSE => { let _ = PostMessageW(Some(HWND(GetWindowLongPtrW(h, GWLP_USERDATA) as _)), INPUT + WM_KEYDOWN, WPARAM(0x1b), LPARAM(0)); }
             WM_SETCURSOR if OVER_TEXT.load(Relaxed) => { SetCursor(LoadCursorW(None, IDC_IBEAM).ok()); return LRESULT(1); }
             _ => return DefWindowProcW(h, msg, wp, lp),
         }
@@ -342,7 +344,7 @@ impl Overlay {
             Move::Home | Move::End => {
                 let mut from = 0;
                 let line = w.text.line_lengths().into_iter().map(|n| { from += n; (from - n, from) }).find(|l| u < l.1).unwrap_or((from.saturating_sub(w.text.line_lengths().last().copied().unwrap_or(0)), from));
-                if how == Move::Home { line.0 } else if line.1 == from { line.1 } else { line.1.saturating_sub(1) } // a line that goes on ends with a space
+                if how == Move::Home { line.0 } else if line.1 >= units(&w.all, w.all.len()) { line.1 } else { line.1.saturating_sub(1) } // a line that goes on ends with a space
             }
         };
         Some(byte(&w.all, to))
@@ -375,12 +377,17 @@ impl Overlay {
         unsafe { let _ = GetCursorPos(&mut p); let _ = GetWindowRect(self.window, &mut r); }
         let k = 96.0 / self.canvas.dpi;
         let (x, y) = ((p.x - r.left) as f32 * k, (p.y - r.top) as f32 * k);
-        let on = Rect::middle(WIDTH / 2.0, HEIGHT - PILL_UP, self.pill[0].now, self.pill[1].now).has(x, y);
-        let card = self.card_shown > 0.5 && self.card_at().has(x, y);
-        self.over = if card { Some(Part::Card) } else { on.then(|| [Part::Cancel, Part::Done].into_iter().find(|b| self.buttons > 0.5 && self.button(*b).grow(3.0).has(x, y)).unwrap_or(Part::Rest)) };
-        OVER_TEXT.store(card, Relaxed);
-        self.set_clickable(on || card);
+        self.over = self.part_at(x, y);
+        OVER_TEXT.store(self.over == Some(Part::Card), Relaxed);
+        self.set_clickable(self.over.is_some());
     }
+    fn part_at(&self, x: f32, y: f32) -> Option<Part> {
+        if self.card_shown > 0.5 && self.card_at().has(x, y) { return Some(Part::Card); }
+        let on = Rect::middle(WIDTH / 2.0, HEIGHT - PILL_UP, self.pill[0].now, self.pill[1].now).has(x, y);
+        on.then(|| [Part::Cancel, Part::Done].into_iter().find(|b| self.buttons > 0.5 && self.button(*b).grow(3.0).has(x, y)).unwrap_or(Part::Rest))
+    }
+    /// What is at this point of the window, in pixels.
+    pub fn part(&self, x: i32, y: i32) -> Option<Part> { let k = 96.0 / self.canvas.dpi; self.part_at(x as f32 * k, y as f32 * k) }
     /// What the mouse is on.
     pub fn under(&self) -> Option<Part> { self.over }
     fn set_clickable(&mut self, on: bool) {

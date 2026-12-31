@@ -1,4 +1,4 @@
 - **TinyASR** (code in `vendor/tinyasr`, and the speech models): Apache License 2.0, see `vendor/tinyasr/LICENSE`. The models were trained mainly on YODAS v3 (ESPnet, CC BY 3.0).
 - **Silero VAD** (`silero_vad.onnx`): MIT.
 - In the deck plugin only: **tungstenite** and **serde_json**, with the crates they use: MIT or Apache 2.0.
-- **windows**, **windows-numerics** (Microsoft) and **wasapi**, with the crates they use: MIT or Apache 2.0.
+- **windows**, **windows-numerics** (Microsoft), **wasapi** and **flate2**, with the crates they use: MIT or Apache 2.0.

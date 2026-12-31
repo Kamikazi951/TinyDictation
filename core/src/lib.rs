@@ -146,29 +146,31 @@ impl Listener<'_> {
     fn over(&self) -> bool { self.look == LOOKS.len() }
     fn seconds(&self) -> f32 { self.m.speech_ranges(&self.kept).map_or(0, |r| r.iter().map(|r| r.1 - r.0).sum::<usize>()) as f32 / RATE as f32 }
     fn best(&self) -> Option<(usize, f32)> { self.m.detect(&self.kept, &self.codes).and_then(|(c, p)| Some((self.codes.iter().position(|x| *x == c)?, p))) }
-    /// More sound. The language, when it is sure of one.
-    fn hear(&mut self, audio: &[f32]) -> Option<usize> {
+    /// More sound. The language, when it is sure of one. `nothing` was recognized so far, so silence can be forgotten.
+    fn hear(&mut self, audio: &[f32], nothing: bool) -> Option<usize> {
         if self.over() { return None; }
         self.kept.extend_from_slice(audio);
         if self.kept.len() < self.looked + RATE / 2 || (self.kept.len() as f32) < LOOKS[self.look].0 * RATE as f32 { return None; }
         self.looked = self.kept.len();
         let spoken = self.seconds();
-        if spoken == 0.0 && self.kept.len() > 3 * RATE { self.kept.drain(..self.kept.len() - RATE); self.looked = RATE; return None; }
+        if spoken == 0.0 && nothing && self.kept.len() > 3 * RATE { self.kept.drain(..self.kept.len() - RATE); self.looked = RATE; return None; }
         let mut found = None;
-        if spoken >= LOOKS[self.look].0 {
-            found = self.best().filter(|b| b.1 >= if self.sure { CHANGE } else { LOOKS[self.look].1 });
+        // The last look takes the likeliest one, as at the end: later the beginning is no longer kept.
+        let last = spoken >= LOOKS[LOOKS.len() - 1].0 || self.kept.len() > 60 * RATE;
+        if spoken >= LOOKS[self.look].0 || last && spoken >= 0.5 {
+            found = self.best().filter(|b| b.1 >= if self.sure { CHANGE } else if last { LIKELY } else { LOOKS[self.look].1 });
             while !self.over() && LOOKS[self.look].0 <= spoken { self.look += 1; }
             self.sure |= found.is_some();
             // Sure, and with enough heard to stay so.
             if self.sure && spoken >= 5.0 { self.look = LOOKS.len(); }
         }
-        if self.kept.len() > 60 * RATE { self.look = LOOKS.len(); }
+        if last { self.look = LOOKS.len(); }
         found.map(|f| f.0)
     }
     /// The language at the end, when it was not sure before.
     fn end(&self) -> Option<usize> { if self.sure || self.over() || self.seconds() < 0.5 { None } else { self.best().filter(|b| b.1 >= LIKELY).map(|b| b.0) } }
     fn missing(&self) -> Option<&'static langs::Lang> {
-        if self.sure || self.over() || self.seconds() < 1.0 { return None; }
+        if self.sure || self.seconds() < 1.0 { return None; }
         let all: Vec<&str> = langs::LANGS.iter().map(|l| l.code).collect();
         let l = self.m.detect(&self.kept, &all).filter(|b| b.1 >= MISSING).and_then(|b| langs::find(&b.0))?;
         self.codes.iter().all(|c| langs::find(c).is_none_or(|c| c.language() != l.language())).then_some(l)
@@ -199,7 +201,7 @@ fn dictate(loaded: &mut Loaded, id: u32, job: &Job, inbox: &mut Inbox, out: &imp
             if !heard.is_empty() && let Some(u) = d.push(&heard)? { out(u); }
             let end = matches!(got, Got::Mine(Command::Finish));
             if let Some(l) = &mut listener && !ended {
-                let found = l.hear(&heard).or_else(|| if end { l.end() } else { None });
+                let found = l.hear(&heard, d.text.last().is_empty()).or_else(|| if end { l.end() } else { None });
                 if let Some(i) = found {
                     out(Update::Language(job.choices[i].0.clone()));
                     if i != now { (now, ended) = (i, end); continue 'language; }
@@ -228,9 +230,8 @@ impl<'m> Dictation<'m> {
     }
     /// The new text, when it changed.
     pub fn push(&mut self, audio: &[f32]) -> Result<Option<Update>, String> {
+        let (shown, before) = (self.text.live(), self.text.last());
         let events = self.session.push(audio);
-        let before = self.text.last();
-        let mut changed = !events.is_empty();
         self.text.take(events);
         self.deaf = if self.text.last() == before { self.deaf + audio.len() } else { 0 };
         self.recent.extend_from_slice(audio);
@@ -238,12 +239,11 @@ impl<'m> Dictation<'m> {
         if self.deaf > DEAF {
             let events = self.session.finish();
             self.text.end(events);
-            changed = true;
             self.session = Session::new(self.m, &self.lang, options())?;
             self.session.push(&self.recent);
             self.deaf = 0;
         }
-        Ok(changed.then(|| self.text.live()))
+        Ok(Some(self.text.live()).filter(|now| *now != shown))
     }
     pub fn finish(mut self) -> String {
         let events = self.session.finish();

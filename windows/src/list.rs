@@ -56,12 +56,16 @@ impl List {
     }
     /// The items as they are now: a download may have ended, or the search changed.
     pub fn fill(&mut self, s: &Settings) {
+        let was = self.lit().map(|i| self.items[i].key.clone());
         let item = |key: &str, name: &str, on: bool| Item { key: key.into(), name: name.into(), note: String::new(), kind: Kind::Pick, on };
         self.items = match self.row {
             Row::Language => languages(s, &self.find, self.of),
             Row::Theme => THEMES.iter().map(|t| item(t.0, t.1, t.0 == s.theme)).collect(),
             _ => self.mics.iter().map(|m| item(&m.0, &m.1, m.0 == s.mic)).collect(),
         };
+        // The same item, wherever it is now.
+        if let Some(i) = was.and_then(|k| self.items.iter().position(|i| i.kind != Kind::Head && i.key == k)) { self.lit = Some(i); }
+        self.pressed = None;
         self.to = self.to.clamp(0.0, self.over());
     }
     fn show_chosen(&mut self) {

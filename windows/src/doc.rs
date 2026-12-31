@@ -3,7 +3,8 @@ use std::ops::Range;
 
 /// What one press of the key said. Until it is done its words still change, and then only they are replaced.
 struct Part { id: u32, at: usize, len: usize, /// How much at its end is not sure yet.
-    unsure: Range<usize> }
+    unsure: Range<usize>, /// How many changes could be taken back when it began.
+    undo: usize }
 
 /// All places are bytes into `text`, on a character's edge.
 #[derive(Default)]
@@ -22,9 +23,10 @@ impl Doc {
 
     /// What `id` says goes to the caret, in place of what is selected.
     pub fn begin(&mut self, id: u32) {
+        let undo = self.undo.len() + 1;
         self.remember();
         self.replace(self.selection(), "");
-        self.parts.push(Part { id, at: self.caret, len: 0, unsure: 0..0 });
+        self.parts.push(Part { id, at: self.caret, len: 0, unsure: 0..0, undo });
     }
     /// All that `id` said so far.
     pub fn say(&mut self, id: u32, sure: &str, unsure: &str) {
@@ -51,8 +53,15 @@ impl Doc {
         for p in [&mut self.caret, &mut self.anchor] { if *p >= to { *p = shift(*p); } else if *p > from && !new.starts_with(&old[..*p - from]) { *p = from + new.len(); } }
         self.text.replace_range(from..to, &new);
     }
-    /// Nothing of `id` changes any more.
-    pub fn done(&mut self, id: u32) { self.parts.retain(|p| p.id != id); }
+    /// Nothing of `id` changes any more. Copies from while it was spoken lack its last words, so they cannot come back.
+    pub fn done(&mut self, id: u32) {
+        if let Some(p) = self.parts.iter().find(|p| p.id == id) { self.undo.truncate(p.undo); }
+        self.parts.retain(|p| p.id != id);
+    }
+    /// The caret or the selection is in the middle of words that still come.
+    pub fn blocked(&self) -> bool { let s = self.selection(); self.parts.iter().any(|p| s.start < p.at + p.len && s.end > p.at) }
+    /// From here on the user edits: what was said before cannot be taken back, or one key would empty the text.
+    pub fn fresh(&mut self) { self.undo.clear(); for p in &mut self.parts { p.undo = 0; } }
 
     /// The user's own change. Speech that is touched by it stays as it is now.
     fn replace(&mut self, at: Range<usize>, new: &str) {
@@ -74,10 +83,10 @@ impl Doc {
         self.remember();
         self.replace(self.selection(), &s);
     }
-    pub fn go(&mut self, to: usize, select: bool) { self.caret = to.min(self.text.len()); if !select { self.anchor = self.caret; } }
+    pub fn go(&mut self, to: usize, select: bool) { self.caret = self.text.floor_char_boundary(to); if !select { self.anchor = self.caret; } }
     pub fn select(&mut self, r: Range<usize>) { (self.anchor, self.caret) = (r.start, r.end); }
-    /// Takes back the last change. Speech that still comes then has no place any more.
-    pub fn undo(&mut self) { if let Some((t, c)) = self.undo.pop() { (self.text, self.caret, self.anchor) = (t, c, c); self.parts.clear(); } }
+    /// Takes back the last change. Not while speech still comes, whose words would be lost.
+    pub fn undo(&mut self) { if self.parts.is_empty() && let Some((t, c)) = self.undo.pop() { (self.text, self.caret, self.anchor) = (t, c, c); } }
 
     /// The beginning of the word before `at`, and the end of the one after it.
     pub fn word_back(&self, at: usize) -> usize {
@@ -97,7 +106,7 @@ impl Doc {
 }
 
 /// Windows counts text in UTF-16 units.
-pub fn units(s: &str, at: usize) -> u32 { s[..at].encode_utf16().count() as u32 }
+pub fn units(s: &str, at: usize) -> u32 { s[..s.floor_char_boundary(at)].encode_utf16().count() as u32 }
 /// The byte of UTF-16 unit `at`, or of the character it is in the middle of.
 pub fn byte(s: &str, at: u32) -> usize {
     let mut n = 0;
@@ -149,6 +158,32 @@ mod tests {
         d.undo();
         d.undo();
         assert_eq!(d.text(), "one or two");
+    }
+    #[test]
+    fn undo_never_loses_words_that_came_late() {
+        let mut d = Doc::default();
+        d.begin(1);
+        d.say(1, "one", "");
+        d.fresh();
+        d.go(1, false);
+        assert!(d.blocked());
+        d.go(3, false);
+        assert!(!d.blocked());
+        d.write("!");
+        d.undo(); // the end of the speech is still on its way
+        d.say(1, "one two", "");
+        d.done(1);
+        d.undo();
+        assert_eq!(d.text(), "one two!");
+        d.select(4..7);
+        d.begin(2);
+        d.say(2, "three", "");
+        d.done(2);
+        assert_eq!(d.text(), "one three!");
+        d.undo();
+        assert_eq!(d.text(), "one two!");
+        d.go(99, false);
+        assert_eq!((d.caret(), units("سلام", 3)), (8, 1));
     }
     #[test]
     fn two_pieces_that_wait_keep_their_order() {

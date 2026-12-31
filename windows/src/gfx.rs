@@ -34,7 +34,11 @@ impl Text {
         let (mut behind, mut inside, mut m) = (Default::default(), Default::default(), DWRITE_HIT_TEST_METRICS::default());
         // SAFETY: three locals.
         unsafe { let _ = self.layout.HitTestPoint(x, y, &mut behind, &mut inside, &mut m); }
-        m.textPosition + if behind.as_bool() { m.length } else { 0 }
+        let end = m.textPosition + m.length;
+        // Behind the space that ends a line is already the next line.
+        let (mut n, lines) = (0, self.line_lengths());
+        let wraps = lines[..lines.len().saturating_sub(1)].iter().any(|l| { n += l; n == end });
+        if behind.as_bool() && !wraps { end } else { m.textPosition }
     }
     /// Where a caret before character `at` stands, how high the line is, and where that character begins and ends.
     pub fn caret(&self, at: u32) -> (f32, f32, f32, u32, u32) {
@@ -45,9 +49,9 @@ impl Text {
     /// The areas these characters cover; several where lines or directions change.
     pub fn areas(&self, from: u32, len: u32) -> Vec<Rect> {
         let (mut all, mut n) = (vec![DWRITE_HIT_TEST_METRICS::default(); 32], 0);
-        // SAFETY: the list is given with its length; a longer answer is an error and shows nothing.
-        // shortcut: 32 areas, enough for some ten lines with both directions in them.
-        let ok = unsafe { self.layout.HitTestTextRange(from, len, 0.0, 0.0, Some(&mut all), &mut n) }.is_ok();
+        // SAFETY: the list is given with its length. When it is too short, the call says how long it must be.
+        let mut ok = unsafe { self.layout.HitTestTextRange(from, len, 0.0, 0.0, Some(&mut all), &mut n) }.is_ok();
+        if !ok && n as usize > all.len() { all.resize(n as usize, Default::default()); ok = unsafe { self.layout.HitTestTextRange(from, len, 0.0, 0.0, Some(&mut all), &mut n) }.is_ok(); }
         all.truncate(if ok { n as usize } else { 0 });
         all.iter().map(|m| Rect { x: m.left, y: m.top, w: m.width, h: m.height }).collect()
     }
