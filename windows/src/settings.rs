@@ -1,6 +1,6 @@
 //! What the user chose, kept in a small text file, and the names of keys.
 use dictation_core::langs::{self, AUTO, LANGS, Lang};
-use crate::words::{self, fill, t};
+use crate::{fetch, words::{self, fill, t}};
 use std::{fs, path::PathBuf};
 use windows::{Win32::{Foundation::ERROR_SUCCESS, System::Registry::{HKEY_CURRENT_USER, REG_SZ, RRF_RT_REG_BINARY, RRF_RT_REG_DWORD, RRF_RT_REG_SZ, RegDeleteKeyValueW, RegGetValueW, RegSetKeyValueW}, UI::Input::KeyboardAndMouse::{GetKeyNameTextW, MAPVK_VK_TO_VSC_EX, MapVirtualKeyW}}, core::{PCWSTR, w}};
 
@@ -79,6 +79,14 @@ impl Settings {
         for l in &LANGS { if all.last().is_none_or(|a| a.language() != l.language()) { all.push(self.kinds.iter().filter_map(|c| langs::find(c)).find(|c| c.language() == l.language()).unwrap_or(l)); } }
         let heard = langs::find(&self.heard).map(Lang::language);
         all.sort_by_key(|l| Some(l.language()) != heard);
+        all
+    }
+    /// For the menu beside the clock: Auto and the languages that can be used at once, with their place in `LANGS` (Auto is behind the last), name, and whether it is the one in use.
+    pub fn on_this_pc(&self) -> Vec<(usize, &'static str, bool)> {
+        let now = langs::find(&self.lang).map(Lang::language);
+        let mut all: Vec<_> = self.candidates().into_iter().filter(|l| fetch::missing(l.code).is_empty()).filter_map(|l| Some((LANGS.iter().position(|x| x.code == l.code)?, words::name_of(l), now == Some(l.language())))).collect();
+        all.sort_by_key(|l| l.1.to_lowercase());
+        if !all.is_empty() && fetch::missing(AUTO).is_empty() { all.insert(0, (LANGS.len(), t("auto"), self.lang == AUTO)); }
         all
     }
     pub fn theme_name(&self) -> &'static str { THEMES.iter().find(|t| t.0 == self.theme).map_or("", |n| t(n.1)) }

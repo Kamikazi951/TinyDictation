@@ -11,7 +11,7 @@ mod settings;
 mod target;
 mod update;
 mod words;
-use dictation_core::{Engine, Job, Update, langs::{self, AUTO, LID, VAD}};
+use dictation_core::{Engine, Job, Update, langs::{self, AUTO, LANGS, LID, VAD}};
 use doc::Doc;
 use list::{Kind, List};
 use mic::Mic;
@@ -58,10 +58,16 @@ const PANEL_TICK: usize = 3;
 const COPY_LAST: usize = 1;
 const QUIT: usize = 2;
 const OPEN: usize = 3;
+/// One number for each of `LANGS` from here on, and one more for Auto.
+const SPEECH: usize = 100;
 /// A press shorter than this is a tap: listen until the next press.
 const TAP: Duration = Duration::from_millis(300);
 /// A dictation begun with a tap ends by itself after this long without new words.
 const FORGOTTEN: Duration = Duration::from_secs(60);
+/// Or after this long in all, when a television goes on talking.
+const LONGEST: Duration = Duration::from_secs(20 * 60);
+/// A microphone that is muted stays under this; the quietest room does not.
+const MUTED: f32 = 0.0001;
 /// After a press on Enter or a click, the window that gets the text needs a moment to have the keyboard again.
 const BACK: Duration = Duration::from_millis(400);
 /// How long the other program may take to say whether the cursor is in a password field.
@@ -94,8 +100,9 @@ enum Phase {
 }
 
 /// `doc` is the text so far. The user can speak on while the last words of the piece before still come, and with `editing` also change it by hand.
-struct App { window: HWND, engine: Engine, wav: Option<PathBuf>, overlay: Option<Overlay>, phase: Phase, id: u32, doc: Doc, editing: bool, /// It was edited, so nothing of it is thrown away.
-    kept: bool, /// The last thing the user did while editing.
+struct App { window: HWND, engine: Engine, wav: Option<PathBuf>, overlay: Option<Overlay>, phase: Phase, id: u32, doc: Doc, editing: bool, /// It ended by itself, so the user may be doing something else now.
+    forgotten: bool, /// The loudest sample of this dictation.
+    loud: f32, /// The last thing the user did while editing.
     touched: Instant, /// Where the mouse button went down.
     pressed: Option<Part>, /// The first half of a character that comes in two.
     half: Option<u16>, ear: Ear, tock: Instant, eating: bool, target: HWND, scene: Scene, last: String, used: Instant, smooth: bool, settings: Settings, /// The language to use as soon as it has come.
@@ -145,12 +152,13 @@ impl App {
     fn start(&mut self, on: bool) {
         if !on {
             self.target = unsafe { GetForegroundWindow() };
-            (self.scene, self.doc, self.editing, self.kept) = (Scene::default(), Doc::default(), false, false);
+            (self.scene, self.doc, self.editing, self.loud) = (Scene::default(), Doc::default(), false, 0.0);
             self.capsule(self.target);
             // There we could neither type nor see that the key is up, and the microphone would stay open.
             if target::out_of_reach(self.target) { return self.notice(t("admin")); }
         }
         let Some(job) = self.job() else { if on { return say(self.window, t("get_language")); } return self.notice(t("get_language")); };
+        self.forgotten = false;
         self.scene.mode = Mode::Opening;
         self.hold_keys();
         self.beat(FRAME);
@@ -235,7 +243,8 @@ impl App {
     fn settle(&mut self) {
         if !matches!(self.phase, Phase::Finishing) || self.doc.waits() { return; }
         let text = self.doc.text().trim();
-        if text.is_empty() { return self.notice(t("heard_nothing")); }
+        if text.is_empty() { return self.notice(t(if self.loud < MUTED { "no_sound" } else { "heard_nothing" })); }
+        if self.forgotten { return self.give_up(); }
         self.last = text.into();
         self.scene.mode = Mode::Working;
         self.phase = Phase::Typing { since: Instant::now(), asked: false, clear: false };
@@ -273,7 +282,7 @@ impl App {
     fn edit(&mut self, at: usize) {
         self.listening_ends();
         if !self.editing { self.doc.fresh(); }
-        (self.phase, self.editing, self.kept, self.touched) = (Phase::Paused, true, true, Instant::now());
+        (self.phase, self.editing, self.forgotten, self.touched) = (Phase::Paused, true, false, Instant::now());
         self.no_escape(); // here the key comes to us anyway
         self.doc.go(at, false);
         if let Some(o) = &self.overlay { o.focus(); }
@@ -377,11 +386,8 @@ impl App {
     fn no_escape(&self) { for id in [CANCEL_KEY, CANCEL_HELD] { unsafe { let _ = UnregisterHotKey(Some(self.window), id); } } }
     fn idle(&mut self) {
         if let Phase::Listening { mic, .. } = &self.phase { mic.cancel(); }
-        // Only the piece spoken last is thrown away; what was there before, or was edited, can still be copied.
-        if matches!(self.phase, Phase::Listening { .. } | Phase::Finishing | Phase::Paused) {
-            if !self.kept { self.doc.say(self.id, "", ""); }
-            if !self.doc.text().trim().is_empty() { self.last = self.doc.text().trim().into(); }
-        }
+        // It is not typed, but it can still be copied: Esc may have been meant for another program.
+        if matches!(self.phase, Phase::Listening { .. } | Phase::Finishing | Phase::Paused) && !self.doc.text().trim().is_empty() { self.last = self.doc.text().trim().into(); }
         (self.editing, self.scene.caret) = (false, None);
         self.id = 0; // nothing that still comes counts
         self.no_escape();
@@ -411,10 +417,11 @@ impl App {
             }
             Phase::Listening { mic, since, held, news } => {
                 self.scene.mode = if mic.level().is_some() { Mode::Listening } else { Mode::Opening };
-                if let Some(l) = mic.level() { self.ear.hear(l, dt); }
+                if let Some(l) = mic.level() { self.ear.hear(l, dt); self.loud = self.loud.max(l); }
                 self.scene.voice = self.ear.voice;
                 self.scene.buttons = !*held || self.editing;
-                let mut over = !*held && news.elapsed() > FORGOTTEN;
+                let mut over = !*held && (news.elapsed() > FORGOTTEN || since.elapsed() > LONGEST);
+                self.forgotten = over && !self.editing;
                 if *held && !down { *held = false; over |= since.elapsed() >= TAP; }
                 if over { self.listening_ends(); }
             }
@@ -648,7 +655,7 @@ fn say(h: HWND, s: &str) {
     unsafe { let _ = Shell_NotifyIconW(NIM_MODIFY, &d); }
 }
 fn menu(h: HWND) {
-    let Some((has_last, hint)) = with(|a| (!a.last.is_empty(), a.settings.hint())) else { return };
+    let Some((has_last, hint, speech)) = with(|a| (!a.last.is_empty(), a.settings.hint(), a.settings.on_this_pc())) else { return };
     // SAFETY: plain calls with our own window and menu. No borrow of the app is held while the menu is open.
     unsafe {
         let Ok(m) = CreatePopupMenu() else { return };
@@ -656,6 +663,10 @@ fn menu(h: HWND) {
         let _ = AppendMenuW(m, MF_STRING | MF_GRAYED, 0, &HSTRING::from(hint));
         let _ = AppendMenuW(m, MF_SEPARATOR, 0, PCWSTR::null());
         let _ = AppendMenuW(m, if has_last { MF_STRING } else { MF_STRING | MF_GRAYED }, COPY_LAST, &words("menu_copy"));
+        if !speech.is_empty() && let Ok(sub) = CreatePopupMenu() {
+            for (i, name, on) in speech { let _ = AppendMenuW(sub, if on { MF_STRING | MF_CHECKED } else { MF_STRING }, SPEECH + i, &HSTRING::from(name)); }
+            let _ = AppendMenuW(m, MF_POPUP, sub.0 as usize, &words("speech"));
+        }
         let _ = AppendMenuW(m, MF_STRING, OPEN, &words("menu_settings"));
         let _ = AppendMenuW(m, MF_STRING, QUIT, &words("menu_quit"));
         let mut p = POINT::default();
@@ -678,6 +689,7 @@ unsafe extern "system" fn proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRE
         OPEN_NOW => { with(App::open_panel); }
         WM_COMMAND if wp.0 & 0xffff == OPEN => { with(App::open_panel); }
         WM_COMMAND if wp.0 & 0xffff == COPY_LAST => { with(|a| if matches!(a.phase, Phase::Idle | Phase::Stuck { .. } | Phase::Notice { .. }) { a.copy_last() }); }
+        WM_COMMAND if (SPEECH..=SPEECH + LANGS.len()).contains(&(wp.0 & 0xffff)) => { with(|a| { a.settings.choose_language(LANGS.get((wp.0 & 0xffff) - SPEECH).map_or(AUTO, |l| l.code)); a.wish = None; a.save(); }); }
         WM_COMMAND if wp.0 & 0xffff == QUIT => unsafe { PostQuitMessage(0) },
         WM_HOTKEY if wp.0 as i32 == KEY => { with(App::key); }
         WM_HOTKEY if matches!(wp.0 as i32, CANCEL_KEY | CANCEL_HELD) => { with(App::idle); }
@@ -689,7 +701,7 @@ unsafe extern "system" fn proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRE
         NO_MIC => { with(|a| if a.id == id { a.failed(id, t("no_sound")) }); }
         MIC_GONE => { with(|a| if a.id == id { a.listening_ends() }); }
         CLEAR => { with(|a| if a.id == id && let Phase::Typing { clear, .. } = &mut a.phase { *clear = true; if a.settings.copy { target::copy(a.window, &a.last); } }); }
-        PASSWORD => { with(|a| if a.id == id && !matches!(a.phase, Phase::Idle) { if matches!(a.phase, Phase::Typing { .. }) { a.last.clear(); } a.idle(); a.notice(t("password")); }); }
+        PASSWORD => { with(|a| if a.id == id && !matches!(a.phase, Phase::Idle) { if matches!(a.phase, Phase::Typing { .. }) { a.last.clear(); } a.doc.say(id, "", ""); a.idle(); a.notice(t("password")); }); }
         FREE => return LRESULT(with(|a| a.free()).unwrap_or(false) as isize),
         LEAVE => if with(|a| a.free()) == Some(true) { unsafe { PostQuitMessage(0) } },
         GOT => { let all = std::mem::take(&mut *FETCHED.lock().unwrap()); with(|a| for (code, r) in all { a.fetched(code, r); }); }
@@ -825,7 +837,7 @@ fn main() -> windows::core::Result<()> {
         if wav.is_none() { update::watch(move || post(to, NEWER, 0)); }
         let settings = Settings::load();
         words::choose(&settings.display);
-        APP.set(Some(App { window, engine, wav, overlay: None, phase: Phase::Idle, id: 0, doc: Doc::default(), editing: false, kept: false, touched: Instant::now(), pressed: None, half: None, ear: Ear::default(), tock: Instant::now(), eating: false, target: HWND::default(), scene: Scene::default(), last: String::new(), used: Instant::now(), smooth: true, settings, wish: None, panel: None, trouble: None, beat: 0, deck: None }));
+        APP.set(Some(App { window, engine, wav, overlay: None, phase: Phase::Idle, id: 0, doc: Doc::default(), editing: false, forgotten: false, loud: 0.0, touched: Instant::now(), pressed: None, half: None, ear: Ear::default(), tock: Instant::now(), eating: false, target: HWND::default(), scene: Scene::default(), last: String::new(), used: Instant::now(), smooth: true, settings, wish: None, panel: None, trouble: None, beat: 0, deck: None }));
         add_tray(window);
         let _ = WTSRegisterSessionNotification(window, NOTIFY_FOR_THIS_SESSION);
         with(|a| if !a.bind() {

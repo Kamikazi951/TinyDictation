@@ -60,9 +60,10 @@ Works on 64-bit Windows 11. Windows 10 (2004 or newer) should work but has not b
 | Tap it once, speak, tap again or click **✓** | The same, with your hands free |
 | Click the live text | It stops, and you can change it |
 | **Enter** or **✓** while you change it | The text is typed where you began |
-| **Esc** or **✕** | Nothing is typed |
+| **Esc** or **✕** | Nothing is typed. By mistake? Right-click the icon beside the clock and choose *Copy last text* |
+| Right-click the icon beside the clock, **Language** | Switch between the languages on your PC |
 
-While you still hold the shortcut, press **Backspace** for that, because Ctrl+Shift+Esc opens Windows' Task Manager. You can choose another shortcut in the settings: open the program, or click its icon beside the clock.
+While you still hold the shortcut, press **Backspace** for that, because Ctrl+Shift+Esc opens Windows' Task Manager. If you forget it after a tap, it stops by itself after a minute without words, or after 20 minutes in all. Then it shows the text to copy instead of typing it. You can choose another shortcut in the settings: open the program, or click its icon beside the clock.
 
 ## How light is it?
 
