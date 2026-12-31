@@ -30,7 +30,8 @@ fn languages(s: &Settings, find: &str, of: Option<&str>) -> Vec<Item> {
     let here = |l: &langs::Lang| fetch::path(l.model).is_some();
     if let Some(of) = of { return LANGS.iter().filter(|l| l.language() == of).map(|l| Item { key: l.code.into(), name: l.kind().into(), note: if here(l) { String::new() } else { mb(l.model) }, kind: Kind::Pick, on: s.lang == l.code }).collect(); }
     let mut all = Vec::new();
-    if fits("Auto", find) { all.push(Item { key: AUTO.into(), name: "Auto".into(), note: "hears which one".into(), kind: Kind::Pick, on: s.lang == AUTO }); }
+    // With no language here yet there is nothing to choose among.
+    if fits("Auto", find) && LANGS.iter().any(here) { all.push(Item { key: AUTO.into(), name: "Auto".into(), note: "hears which one".into(), kind: Kind::Pick, on: s.lang == AUTO }); }
     let now = langs::find(&s.lang).map(|l| l.language());
     for ready in [true, false] {
         let mut some: Vec<Item> = Vec::new();

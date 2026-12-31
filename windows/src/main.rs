@@ -14,10 +14,10 @@ use doc::Doc;
 use list::{Kind, List};
 use mic::Mic;
 use overlay::{Ear, INPUT, Mode, Move, Overlay, Part, Scene};
-use panel::{Panel, Row};
+use panel::{First, Panel, Row};
 use settings::{ALT, CTRL, SHIFT, Settings, WIN};
 use std::{cell::RefCell, path::PathBuf, sync::{Mutex, atomic::{AtomicU32, Ordering::Relaxed}}, time::{Duration, Instant}};
-use windows::{Win32::{Foundation::{ERROR_ALREADY_EXISTS, GetLastError, HINSTANCE, HWND, LPARAM, LRESULT, POINT, RECT, WPARAM}, System::{LibraryLoader::GetModuleHandleW, RemoteDesktop::{NOTIFY_FOR_THIS_SESSION, WTSRegisterSessionNotification}, Threading::CreateMutexW}, UI::{HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext}, Input::KeyboardAndMouse::{HOT_KEY_MODIFIERS, MOD_NOREPEAT, RegisterHotKey, TME_LEAVE, TRACKMOUSEEVENT, TrackMouseEvent, UnregisterHotKey, VIRTUAL_KEY, VK_BACK, VK_ESCAPE, VK_F4, VK_LBUTTON, VK_RETURN}, Shell::{NIF_ICON, NIF_INFO, NIF_MESSAGE, NIF_TIP, NIM_ADD, NIM_DELETE, NIM_MODIFY, NOTIFYICONDATAW, Shell_NotifyIconW}, WindowsAndMessaging::*}}, core::{PCWSTR, w}};
+use windows::{Win32::{Graphics::Gdi::ScreenToClient, Foundation::{ERROR_ALREADY_EXISTS, GetLastError, HINSTANCE, HWND, LPARAM, LRESULT, POINT, RECT, WAIT_OBJECT_0, WPARAM}, System::{LibraryLoader::GetModuleHandleW, RemoteDesktop::{NOTIFY_FOR_THIS_SESSION, WTSRegisterSessionNotification}, Threading::{CreateMutexW, OpenProcess, PROCESS_SYNCHRONIZE, WaitForSingleObject}}, UI::{HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext}, Input::KeyboardAndMouse::{HOT_KEY_MODIFIERS, MOD_NOREPEAT, RegisterHotKey, TME_LEAVE, TRACKMOUSEEVENT, TrackMouseEvent, UnregisterHotKey, VIRTUAL_KEY, VK_BACK, VK_ESCAPE, VK_F4, VK_LBUTTON, VK_RETURN}, Shell::{NIF_ICON, NIF_INFO, NIF_MESSAGE, NIF_TIP, NIM_ADD, NIM_DELETE, NIM_MODIFY, NOTIFYICONDATAW, Shell_NotifyIconW}, WindowsAndMessaging::*}}, core::{PCWSTR, w}};
 
 const TRAY: u32 = WM_APP + 1;
 /// The engine said something: see `MAIL`.
@@ -36,6 +36,8 @@ const OPEN_NOW: u32 = WM_APP + 7;
 const DECK: u32 = WM_APP + 8;
 /// A language came, or did not: see `FETCHED`.
 const GOT: u32 = WM_APP + 9;
+/// The installer asks us to end, once no text is on its way.
+const LEAVE: u32 = WM_APP + 10;
 const KEY: i32 = 1;
 const CANCEL_KEY: i32 = 2;
 /// Esc with Ctrl and Shift held belongs to Windows (Task Manager), so while the keys are down Backspace cancels.
@@ -60,7 +62,7 @@ const ANSWER: Duration = Duration::from_millis(1500);
 /// The drawing objects stay this long after the last use.
 const KEEP: Duration = Duration::from_secs(60);
 const FRAME: u32 = 15;
-const TAKEN: &str = "Another program uses these keys. Choose others.";
+const TAKEN: &str = "Another program has these. Choose others.";
 const PANEL_CLASS: PCWSTR = w!("TinyDictationSettings");
 
 static MAIL: Mutex<Vec<(u32, Update)>> = Mutex::new(Vec::new());
@@ -471,16 +473,23 @@ impl App {
     fn open_panel(&mut self) {
         if self.panel.is_none() {
             self.smooth = animations();
-            match Panel::new(PANEL_CLASS, &self.settings, settings::starts_with_windows()) { Ok(p) => self.panel = Some(p), Err(e) => { say(self.window, &format!("The settings did not open: {}", e.message())); return; } }
+            // Without a language there is nothing to set yet: first get one.
+            let code = || fetch::coming().or_else(|| Some(self.settings.lang.clone()).filter(|l| l != AUTO)).unwrap_or_else(|| settings::spoken().into());
+            let first = self.job().is_none().then(|| First::new(code()));
+            match Panel::new(PANEL_CLASS, &self.settings, settings::starts_with_windows(), first) { Ok(p) => self.panel = Some(p), Err(e) => { say(self.window, &format!("The settings did not open: {}", e.message())); return; } }
             self.show_panel();
         }
-        if let Some(p) = &self.panel { unsafe { let _ = ShowWindow(p.window, if IsIconic(p.window).as_bool() { SW_RESTORE } else { SW_SHOW }); let _ = SetForegroundWindow(p.window); } }
+        if let Some(p) = &self.panel { unsafe { let _ = ShowWindow(p.window, if p.minimised() { SW_RESTORE } else { SW_SHOW }); let _ = SetForegroundWindow(p.window); } }
+        // What Windows told the window meanwhile did not reach us.
+        if let Some(p) = &mut self.panel { let _ = p.fit(); }
+        self.show_panel();
     }
     fn show_panel(&mut self) {
         let Some(p) = &mut self.panel else { return };
         let window = p.window;
+        if p.minimised() { unsafe { let _ = KillTimer(Some(window), PANEL_TICK); } return; } // coming back draws it again
         match p.show(&self.settings, settings::starts_with_windows(), self.trouble.as_deref(), self.smooth) {
-            Ok(true) => unsafe { SetTimer(Some(window), PANEL_TICK, FRAME, None); },
+            Ok(true) => unsafe { SetTimer(Some(window), PANEL_TICK, if p.calm() { FRAME * 3 } else { FRAME }, None); },
             Ok(false) => unsafe { let _ = KillTimer(Some(window), PANEL_TICK); },
             Err(_) => self.panel = None,
         }
@@ -530,7 +539,9 @@ impl App {
     fn close_list(&mut self) { if let Some(l) = self.panel.as_mut().and_then(|p| p.list.as_mut()) { l.closing = true; } self.show_panel(); }
     /// Something is done with the open list, which then shows it. None when there is no list.
     fn list<R>(&mut self, f: impl FnOnce(&mut List, &Settings) -> R) -> Option<R> {
-        let r = f(self.panel.as_mut()?.list.as_mut().filter(|l| !l.closing)?, &self.settings);
+        let p = self.panel.as_mut()?;
+        let s = p.seen(&self.settings);
+        let r = f(p.list.as_mut().filter(|l| !l.closing)?, &s);
         self.show_panel();
         Some(r)
     }
@@ -540,6 +551,7 @@ impl App {
         match (row, item.kind) {
             (_, Kind::Head) => return,
             (_, Kind::More) => { self.list(|l, s| l.enter(s, langs::find(&item.key).map(|x| x.language()))); return; }
+            _ if let Some(f) = self.panel.as_mut().and_then(|p| p.first.as_mut()) => { (f.code, f.trouble) = (item.key, None); return self.close_list(); }
             (Row::Theme, _) => self.settings.theme = item.key,
             (Row::Mic, _) => (self.settings.mic, self.settings.mic_name) = (item.key, item.name),
             _ => {
@@ -554,17 +566,22 @@ impl App {
     /// Downloads a language. With `AUTO` on it then belongs to those it knows; else it is used as soon as it is there.
     fn fetch(&mut self, code: &str) {
         self.wish = Some(code.into());
-        let to = self.window.0 as isize;
-        for code in [Some(code), Some(AUTO).filter(|a| self.settings.lang == *a && code != *a && !fetch::missing(a).is_empty())].into_iter().flatten() {
-            let of = code.to_string();
-            fetch::begin(code, move |r| { FETCHED.lock().unwrap().push((of, r)); post(to, GOT, 0); });
-        }
+        let (to, of) = (self.window.0 as isize, code.to_string());
+        fetch::begin(code, self.settings.lang == AUTO, move |r| { FETCHED.lock().unwrap().push((of, r)); post(to, GOT, 0); });
     }
     fn fetched(&mut self, code: String, r: Result<(), String>) {
         let wish = self.wish.as_deref() == Some(&code);
         if wish { self.wish = None; }
+        let away = self.panel.as_ref().is_none_or(Panel::minimised);
+        let first = self.panel.as_mut().and_then(|p| p.first.as_mut()).filter(|f| f.code == code);
+        let shown = first.is_some() && !away;
+        if let Some(f) = first { match &r { Ok(()) => f.done = Some(Instant::now()), Err(why) => f.trouble = Some(why.clone()) } }
+        match &r {
+            Err(why) => if !shown { say(self.window, why) },
+            Ok(()) => if away && let Some(l) = langs::find(&code) { say(self.window, &format!("{} is ready. {}.", l.language(), self.settings.hint())) },
+        }
         match r {
-            Err(why) => say(self.window, &why),
+            Err(_) => {}
             Ok(()) if self.settings.lang == AUTO => { if code != AUTO { self.settings.heard.clone_from(&code); } self.settings.keep_kind(&code); self.settings.save(); }
             Ok(()) => if wish { self.settings.choose_language(&code); self.settings.save(); },
         }
@@ -661,6 +678,7 @@ unsafe extern "system" fn proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRE
         MIC_GONE => { with(|a| if a.id == id { a.listening_ends() }); }
         CLEAR => { with(|a| if a.id == id && let Phase::Typing { clear, .. } = &mut a.phase { *clear = true; if a.settings.copy { target::copy(a.window, &a.last); } }); }
         PASSWORD => { with(|a| if a.id == id && !matches!(a.phase, Phase::Idle) { if matches!(a.phase, Phase::Typing { .. }) { a.last.clear(); } a.idle(); a.notice("Password field: I am not listening"); }); }
+        LEAVE => if with(|a| matches!(a.phase, Phase::Idle | Phase::Notice { .. })) == Some(true) { unsafe { PostQuitMessage(0) } },
         GOT => { let all = std::mem::take(&mut *FETCHED.lock().unwrap()); with(|a| for (code, r) in all { a.fetched(code, r); }); }
         m if (INPUT..INPUT + 0x400).contains(&m) => { with(|a| a.input(m - INPUT, wp.0 as u32, lp)); }
         m if m != 0 && m == TASKBAR.load(Relaxed) => add_tray(h), // Explorer started, or restarted
@@ -679,10 +697,13 @@ fn act(row: Row) {
         Row::Live => { with(|a| { a.settings.live = !a.settings.live; a.sync(); a.save(); }); }
         Row::Copy => { with(|a| { a.settings.copy = !a.settings.copy; a.save(); }); }
         Row::Startup => { with(|a| { if !settings::start_with_windows(!settings::starts_with_windows()) { say(a.window, "Windows did not accept the change."); } a.show_panel(); }); }
+        Row::Close => { with(App::close_panel); }
+        Row::Minimise => if let Some(Some(w)) = with(|a| a.panel.as_ref().map(|p| p.window)) { unsafe { let _ = ShowWindow(w, SW_MINIMIZE); } },
+        Row::Get => { with(|a| if let Some(f) = a.panel.as_mut().and_then(|p| p.first.as_mut()) { f.trouble = None; let code = f.code.clone(); a.fetch(&code); a.show_panel(); }); }
         Row::Language | Row::Theme | Row::Mic => {
             let mut mics = vec![(String::new(), "Windows default".to_string())];
             if row == Row::Mic { mics.extend(mic::list()); }
-            with(|a| { if let Some(p) = &mut a.panel { p.list = Some(List::new(row, &a.settings, mics)); } a.show_panel(); });
+            with(|a| { if let Some(p) = &mut a.panel { p.list = Some(List::new(row, &p.seen(&a.settings), mics)); } a.show_panel(); });
         }
     }
 }
@@ -690,13 +711,19 @@ fn act(row: Row) {
 /// The settings window. Messages that come while the app is busy with it (made, moved, closed) fall through to Windows.
 unsafe extern "system" fn panel_proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
     let (x, y, key) = (lp.0 as i16 as i32, (lp.0 >> 16) as i16 as i32, wp.0 as u32);
-    let listed = || with(|a| a.panel.as_ref().and_then(|p| p.list.as_ref().filter(|l| !l.closing).map(|_| p.in_list(x, y)))).flatten();
+    let listed = || with(|a| a.panel.as_ref().and_then(|p| p.list.as_ref().filter(|l| !l.closing && !matches!(p.at(x, y), Some(Row::Close | Row::Minimise))).map(|_| p.in_list(x, y)))).flatten();
     let row = || with(|a| a.panel.as_ref().and_then(|p| p.at(x, y))).flatten();
     match msg {
         WM_CLOSE => { with(App::close_panel); }
         WM_ERASEBKGND => return LRESULT(1),
+        WM_NCCALCSIZE => {} // all of the window is ours, without a title bar
+        WM_NCHITTEST => {
+            let mut p = POINT { x, y };
+            unsafe { let _ = ScreenToClient(h, &mut p); }
+            return LRESULT(if with(|a| a.panel.as_ref().is_some_and(|q| q.grip(p.x, p.y))) == Some(true) { HTCAPTION } else { HTCLIENT } as isize);
+        }
         WM_LBUTTONDOWN | WM_LBUTTONUP | WM_MOUSEMOVE if let Some(at) = listed() => { with(|a| match (msg, at) {
-            (WM_MOUSEMOVE, _) => if a.panel.as_mut().and_then(|p| p.list.as_mut()).is_some_and(|l| l.hover(at.flatten())) { a.show_panel() },
+            (WM_MOUSEMOVE, _) => if a.panel.as_mut().is_some_and(|p| p.hover(None) | p.list.as_mut().is_some_and(|l| l.hover(at.flatten()))) { a.show_panel() },
             (WM_LBUTTONDOWN, None) => { if let Some(p) = &mut a.panel { p.pressed = None; } a.close_list(); }
             (WM_LBUTTONDOWN, Some(i)) => { a.list(|l, s| if i.is_none() && l.of.is_some() { l.enter(s, None) } else { l.pressed = i }); }
             (_, Some(Some(i))) => if a.list(|l, _| l.pressed.take()) == Some(Some(i)) { a.pick(i) },
@@ -720,16 +747,16 @@ unsafe extern "system" fn panel_proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
         }
         0x02a3 => { with(|a| if a.panel.as_mut().is_some_and(|p| p.hover(None)) { a.show_panel() }); } // WM_MOUSELEAVE
         WM_LBUTTONDOWN => { let on = row(); with(|a| if let Some(p) = &mut a.panel { p.pressed = on }); }
-        WM_LBUTTONUP => if let Some(r) = row() && with(|a| a.panel.as_mut().is_some_and(|p| { let same = p.pressed.take() == Some(r); if same { (p.focus, p.ring) = (r, false); } same })) == Some(true) { act(r); },
+        WM_LBUTTONUP => if let Some(r) = row() && with(|a| a.panel.as_mut().is_some_and(|p| { let same = p.pressed.take() == Some(r); if same { p.ring = false; if p.rows().contains(&r) { p.focus = r; } } same })) == Some(true) { act(r); },
         WM_KEYDOWN | WM_SYSKEYDOWN | WM_KEYUP | WM_SYSKEYUP if with(|a| a.choosing()) == Some(true) => {
             let modifier = matches!(key, 0x10..=0x12 | 0x5b | 0x5c);
             with(|a| if modifier { if let Some(p) = &mut a.panel { p.choosing = Some(held()); } a.show_panel(); } else if matches!(msg, WM_KEYDOWN | WM_SYSKEYDOWN) && lp.0 >> 30 & 1 == 0 { if key == 0x1b { a.keep_key() } else { a.new_key(held(), key) } });
         }
-        WM_SYSCHAR => {} // or Windows would beep at an Alt shortcut
+        WM_SYSCHAR if key != 0x20 => {} // or Windows would beep at an Alt shortcut; Alt+Space is the menu of the window
         WM_KEYDOWN => {
             let step = match key { 0x09 => if target::down(VIRTUAL_KEY(0x10)) { -1 } else { 1 }, 0x26 => -1, 0x28 => 1, _ => 0 };
             if step != 0 { with(|a| { if let Some(p) = &mut a.panel { p.step(step) } a.show_panel(); }); }
-            else if matches!(key, 0x0d | 0x20) && lp.0 >> 30 & 1 == 0 && let Some(Some(r)) = with(|a| a.panel.as_ref().map(|p| p.focus)) { act(r); }
+            else if matches!(key, 0x0d | 0x20) && lp.0 >> 30 & 1 == 0 && let Some(Some(r)) = with(|a| a.panel.as_ref().map(|p| p.focus).filter(|r| a.panel.as_ref().is_some_and(|p| p.rows().contains(r)))) { act(r); }
             else if key == 0x1b { with(App::close_panel); }
         }
         WM_KILLFOCUS => { with(|a| { a.keep_key(); a.close_list(); }); }
@@ -746,10 +773,24 @@ unsafe extern "system" fn panel_proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
     LRESULT(0)
 }
 
+/// For the installer: closes the copy that runs, if any. False when it is still there after a while.
+fn quit_the_other() -> bool {
+    // SAFETY: plain calls with a window that may go at any time; the handle is closed at the end of this process.
+    unsafe {
+        let Ok(first) = FindWindowW(w!("TinyDictation"), None) else { return true };
+        let mut id = 0;
+        GetWindowThreadProcessId(first, Some(&mut id));
+        let Ok(process) = OpenProcess(PROCESS_SYNCHRONIZE, false, id) else { return !IsWindow(Some(first)).as_bool() };
+        // Asked again and again, because it does not go while a text is on its way.
+        (0..80).any(|_| { post(first.0 as isize, LEAVE, 0); WaitForSingleObject(process, 250) == WAIT_OBJECT_0 })
+    }
+}
+
 fn main() -> windows::core::Result<()> {
     let mut args = std::env::args().skip(1);
     let hidden = std::env::args().any(|a| a == "--hidden" || a == "--wav");
     let wav = args.find(|a| a == "--wav").and_then(|_| args.next()).map(PathBuf::from);
+    if std::env::args().any(|a| a == "--quit") { std::process::exit(!quit_the_other() as i32); }
     // SAFETY: static strings and our own windows; the mutex is kept open on purpose until the program ends.
     unsafe {
         if CreateMutexW(None, false, w!("Local\\TinyDictation")).is_ok() && GetLastError() == ERROR_ALREADY_EXISTS {

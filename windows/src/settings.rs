@@ -1,7 +1,7 @@
 //! What the user chose, kept in a small text file, and the names of keys.
 use dictation_core::langs::{self, AUTO, LANGS, Lang};
 use std::{fs, path::PathBuf};
-use windows::{Win32::{Foundation::ERROR_SUCCESS, System::Registry::{HKEY_CURRENT_USER, REG_SZ, RRF_RT_REG_BINARY, RRF_RT_REG_DWORD, RRF_RT_REG_SZ, RegDeleteKeyValueW, RegGetValueW, RegSetKeyValueW}, UI::Input::KeyboardAndMouse::{GetKeyNameTextW, MAPVK_VK_TO_VSC_EX, MapVirtualKeyW}}, core::{PCWSTR, w}};
+use windows::{Win32::{Foundation::ERROR_SUCCESS, Globalization::{GetUserDefaultUILanguage, LCIDToLocaleName}, System::Registry::{HKEY_CURRENT_USER, REG_SZ, RRF_RT_REG_BINARY, RRF_RT_REG_DWORD, RRF_RT_REG_SZ, RegDeleteKeyValueW, RegGetValueW, RegSetKeyValueW}, UI::Input::KeyboardAndMouse::{GetKeyNameTextW, MAPVK_VK_TO_VSC_EX, MapVirtualKeyW}}, core::{PCWSTR, w}};
 
 pub const ALT: u32 = 1;
 pub const CTRL: u32 = 2;
@@ -123,6 +123,19 @@ pub fn start_with_windows(on: bool) -> bool {
     // SAFETY: `line` is null-terminated and its byte length is given.
     unsafe { let _ = RegDeleteKeyValueW(HKEY_CURRENT_USER, APPROVED, NAME); (if on { RegSetKeyValueW(HKEY_CURRENT_USER, RUN, NAME, REG_SZ.0, Some(line.as_ptr().cast()), line.len() as u32 * 2) } else { RegDeleteKeyValueW(HKEY_CURRENT_USER, RUN, NAME) }) == ERROR_SUCCESS }
 }
+/// The language of Windows, as a code of `langs`: a first guess at what the user speaks.
+pub fn spoken() -> &'static str {
+    let mut b = [0; 85];
+    // SAFETY: the buffer is given with its length.
+    let n = unsafe { LCIDToLocaleName(GetUserDefaultUILanguage() as u32, Some(&mut b), 0) };
+    spoken_as(&String::from_utf16_lossy(&b[..(n - 1).max(0) as usize]))
+}
+fn spoken_as(locale: &str) -> &'static str {
+    let first = |s: &str| s.split(['-', '_']).next().unwrap_or("").to_lowercase();
+    let here = first(locale);
+    match locale { "nb-NO" => return "no-Bokmål", "nn-NO" => return "no-Nynorsk", "zh-TW" | "zh-HK" | "zh-MO" => return "zh-Hant", _ => {} }
+    langs::find(locale).or_else(|| langs::find(&here)).or_else(|| LANGS.iter().find(|l| first(l.code) == here)).map_or("en", |l| l.code)
+}
 fn light_theme() -> bool {
     let (mut v, mut len) = (0u32, 4u32);
     // SAFETY: a number of 4 bytes, and its size.
@@ -148,6 +161,11 @@ mod tests {
         let c: Vec<_> = s.candidates().iter().map(|l| l.code).collect();
         assert!(c[0] == "fr" && c.contains(&"ar-DZ") && !c.contains(&"ar-MA") && c.contains(&"uz-Latn") && !c.contains(&"uz-Cyrl"));
         assert_eq!(s.candidates().len(), 73);
+    }
+    #[test]
+    fn the_language_of_windows_is_a_language_we_have() {
+        for (windows, ours) in [("ar-MA", "ar-MA"), ("en-US", "en"), ("fr-CA", "fr"), ("ar-SA", "ar"), ("zh-CN", "zh-Hans"), ("zh-TW", "zh-Hant"), ("nb-NO", "no-Bokmål"), ("uz-Latn-UZ", "uz-Latn"), ("", "en"), ("xx-XX", "en")] { assert_eq!(spoken_as(windows), ours); }
+        assert!(langs::find(spoken()).is_some());
     }
     #[test]
     fn keys_that_people_and_windows_need_are_refused() {

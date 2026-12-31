@@ -1,6 +1,6 @@
 //! Drawing for both windows: a see-through surface with shapes and text, drawn by the processor.
 use windows::{Win32::{Foundation::{HMODULE, HWND}, Graphics::{Direct2D::{Common::{D2D_RECT_F, D2D1_ALPHA_MODE_PREMULTIPLIED, D2D1_COLOR_F, D2D1_PIXEL_FORMAT}, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1_BITMAP_OPTIONS_CANNOT_DRAW, D2D1_BITMAP_OPTIONS_TARGET, D2D1_BITMAP_PROPERTIES1, D2D1_CAP_STYLE_ROUND, D2D1_DEVICE_CONTEXT_OPTIONS_NONE, D2D1_DRAW_TEXT_OPTIONS_ENABLE_COLOR_FONT, D2D1_ROUNDED_RECT, D2D1_STROKE_STYLE_PROPERTIES, D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE, D2D1CreateDevice, ID2D1DeviceContext, ID2D1SolidColorBrush, ID2D1StrokeStyle}, Direct3D::D3D_DRIVER_TYPE_WARP, Direct3D11::{D3D11_CREATE_DEVICE_BGRA_SUPPORT, D3D11_SDK_VERSION, D3D11CreateDevice}, DirectComposition::{DCompositionCreateDevice, IDCompositionDevice, IDCompositionTarget}, DirectWrite::*, Dxgi::{Common::{DXGI_ALPHA_MODE_PREMULTIPLIED, DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_SAMPLE_DESC}, DXGI_PRESENT, DXGI_SWAP_CHAIN_DESC1, DXGI_SWAP_CHAIN_FLAG, DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL, DXGI_USAGE_RENDER_TARGET_OUTPUT, IDXGIAdapter, IDXGIDevice, IDXGIFactory2, IDXGISurface, IDXGISwapChain1}}}, core::{Interface, PCWSTR, Result, w}};
-use windows_numerics::Vector2;
+use windows_numerics::{Matrix3x2, Vector2};
 
 /// Red, green, blue, opacity, 0 to 1.
 pub type Colour = [f32; 4];
@@ -140,6 +140,16 @@ impl Canvas {
             self.context.PushAxisAlignedClip(&r.d2d(), D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
             let done = f();
             self.context.PopAxisAlignedClip();
+            done
+        }
+    }
+    /// Draws everything `down` lower.
+    pub fn lower(&self, down: f32, f: impl FnOnce() -> Result<()>) -> Result<()> {
+        // SAFETY: the shift ends whatever `f` answers.
+        unsafe {
+            self.context.SetTransform(&Matrix3x2::translation(0.0, down));
+            let done = f();
+            self.context.SetTransform(&Matrix3x2::identity());
             done
         }
     }

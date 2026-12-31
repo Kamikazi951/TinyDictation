@@ -18,12 +18,22 @@ pub fn missing(code: &str) -> Vec<&'static Model> {
     let own = if code == AUTO { Some(&LID) } else { langs::find(code).map(|l| l.model) };
     [Some(&VAD), own].into_iter().flatten().filter(|m| path(m).is_none()).collect()
 }
-/// How much of it has come, 0 to 1, if it is on its way.
-pub fn progress(code: &str) -> Option<f32> { LOADS.lock().unwrap().iter().find(|l| l.0 == code).map(|l| l.1 as f32 / l.2.max(1) as f32) }
+/// The same, and with `auto` also what hears which language it is.
+pub fn need(code: &str, auto: bool) -> Vec<&'static Model> {
+    let mut all = missing(code);
+    if auto && code != AUTO && path(&LID).is_none() { all.insert(0, &LID); }
+    all
+}
+/// The bytes that came and that there are, if it is on its way.
+pub fn amount(code: &str) -> Option<(u32, u32)> { LOADS.lock().unwrap().iter().find(|l| l.0 == code).map(|l| (l.1, l.2)) }
+/// The same as a number from 0 to 1.
+pub fn progress(code: &str) -> Option<f32> { amount(code).map(|a| a.0 as f32 / a.1.max(1) as f32) }
+/// The language that is on its way.
+pub fn coming() -> Option<String> { LOADS.lock().unwrap().first().map(|l| l.0.clone()) }
 pub fn busy() -> bool { !LOADS.lock().unwrap().is_empty() }
-/// Begins to load it; `done` is called from another thread.
-pub fn begin(code: &str, done: impl FnOnce(Result<(), String>) + Send + 'static) {
-    let (code, need) = (code.to_string(), missing(code));
+/// Begins to load it, see `need`; `done` is called from another thread.
+pub fn begin(code: &str, auto: bool, done: impl FnOnce(Result<(), String>) + Send + 'static) {
+    let (code, need) = (code.to_string(), need(code, auto));
     let mut all = LOADS.lock().unwrap();
     if all.iter().any(|l| l.0 == code) { return; }
     all.push((code.clone(), 0, need.iter().map(|m| m.size).sum()));
