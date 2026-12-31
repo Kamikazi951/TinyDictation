@@ -1,5 +1,5 @@
 //! Drawing for both windows: a see-through surface with shapes and text, drawn by the processor.
-use windows::{Win32::{Foundation::{HMODULE, HWND}, Graphics::{Direct2D::{Common::{D2D_RECT_F, D2D1_ALPHA_MODE_PREMULTIPLIED, D2D1_COLOR_F, D2D1_PIXEL_FORMAT}, D2D1_BITMAP_OPTIONS_CANNOT_DRAW, D2D1_BITMAP_OPTIONS_TARGET, D2D1_BITMAP_PROPERTIES1, D2D1_CAP_STYLE_ROUND, D2D1_DEVICE_CONTEXT_OPTIONS_NONE, D2D1_DRAW_TEXT_OPTIONS_ENABLE_COLOR_FONT, D2D1_ROUNDED_RECT, D2D1_STROKE_STYLE_PROPERTIES, D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE, D2D1CreateDevice, ID2D1DeviceContext, ID2D1SolidColorBrush, ID2D1StrokeStyle}, Direct3D::D3D_DRIVER_TYPE_WARP, Direct3D11::{D3D11_CREATE_DEVICE_BGRA_SUPPORT, D3D11_SDK_VERSION, D3D11CreateDevice}, DirectComposition::{DCompositionCreateDevice, IDCompositionDevice, IDCompositionTarget}, DirectWrite::*, Dxgi::{Common::{DXGI_ALPHA_MODE_PREMULTIPLIED, DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_SAMPLE_DESC}, DXGI_PRESENT, DXGI_SWAP_CHAIN_DESC1, DXGI_SWAP_CHAIN_FLAG, DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL, DXGI_USAGE_RENDER_TARGET_OUTPUT, IDXGIAdapter, IDXGIDevice, IDXGIFactory2, IDXGISurface, IDXGISwapChain1}}}, core::{Interface, PCWSTR, Result, w}};
+use windows::{Win32::{Foundation::{HMODULE, HWND}, Graphics::{Direct2D::{Common::{D2D_RECT_F, D2D1_ALPHA_MODE_PREMULTIPLIED, D2D1_COLOR_F, D2D1_PIXEL_FORMAT}, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1_BITMAP_OPTIONS_CANNOT_DRAW, D2D1_BITMAP_OPTIONS_TARGET, D2D1_BITMAP_PROPERTIES1, D2D1_CAP_STYLE_ROUND, D2D1_DEVICE_CONTEXT_OPTIONS_NONE, D2D1_DRAW_TEXT_OPTIONS_ENABLE_COLOR_FONT, D2D1_ROUNDED_RECT, D2D1_STROKE_STYLE_PROPERTIES, D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE, D2D1CreateDevice, ID2D1DeviceContext, ID2D1SolidColorBrush, ID2D1StrokeStyle}, Direct3D::D3D_DRIVER_TYPE_WARP, Direct3D11::{D3D11_CREATE_DEVICE_BGRA_SUPPORT, D3D11_SDK_VERSION, D3D11CreateDevice}, DirectComposition::{DCompositionCreateDevice, IDCompositionDevice, IDCompositionTarget}, DirectWrite::*, Dxgi::{Common::{DXGI_ALPHA_MODE_PREMULTIPLIED, DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_SAMPLE_DESC}, DXGI_PRESENT, DXGI_SWAP_CHAIN_DESC1, DXGI_SWAP_CHAIN_FLAG, DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL, DXGI_USAGE_RENDER_TARGET_OUTPUT, IDXGIAdapter, IDXGIDevice, IDXGIFactory2, IDXGISurface, IDXGISwapChain1}}}, core::{Interface, PCWSTR, Result, w}};
 use windows_numerics::Vector2;
 
 /// Red, green, blue, opacity, 0 to 1.
@@ -12,6 +12,8 @@ pub const GREEN: Colour = [0.05, 0.48, 0.37, 1.0];
 pub const RUST: Colour = [0.64, 0.32, 0.0, 1.0];
 pub const MINT: Colour = [0.43, 0.906, 0.745, 1.0];
 pub const AMBER: Colour = [1.0, 0.72, 0.3, 1.0];
+/// From `a` to `b`, `t` from 0 to 1.
+pub fn mix(a: Colour, b: Colour, t: f32) -> Colour { std::array::from_fn(|i| a[i] + (b[i] - a[i]) * t) }
 pub fn see(c: Colour, a: f32) -> Colour { [c[0], c[1], c[2], c[3] * a] }
 
 #[derive(Clone, Copy, Debug, PartialEq, Default)]
@@ -25,6 +27,37 @@ impl Rect {
 
 /// Text that is laid out, with its size.
 pub struct Text { pub layout: IDWriteTextLayout, pub w: f32, pub h: f32, pub lines: u32 }
+
+impl Text {
+    /// The character nearest to this point, in UTF-16 units: before or behind it, whichever is closer.
+    pub fn at(&self, x: f32, y: f32) -> u32 {
+        let (mut behind, mut inside, mut m) = (Default::default(), Default::default(), DWRITE_HIT_TEST_METRICS::default());
+        // SAFETY: three locals.
+        unsafe { let _ = self.layout.HitTestPoint(x, y, &mut behind, &mut inside, &mut m); }
+        m.textPosition + if behind.as_bool() { m.length } else { 0 }
+    }
+    /// Where a caret before character `at` stands, how high the line is, and where that character begins and ends.
+    pub fn caret(&self, at: u32) -> (f32, f32, f32, u32, u32) {
+        let (mut x, mut y, mut m) = (0.0, 0.0, DWRITE_HIT_TEST_METRICS::default());
+        unsafe { let _ = self.layout.HitTestTextPosition(at, false, &mut x, &mut y, &mut m); }
+        (x, m.top, m.height, m.textPosition, m.textPosition + m.length)
+    }
+    /// The areas these characters cover; several where lines or directions change.
+    pub fn areas(&self, from: u32, len: u32) -> Vec<Rect> {
+        let (mut all, mut n) = (vec![DWRITE_HIT_TEST_METRICS::default(); 32], 0);
+        // SAFETY: the list is given with its length; a longer answer is an error and shows nothing.
+        // shortcut: 32 areas, enough for some ten lines with both directions in them.
+        let ok = unsafe { self.layout.HitTestTextRange(from, len, 0.0, 0.0, Some(&mut all), &mut n) }.is_ok();
+        all.truncate(if ok { n as usize } else { 0 });
+        all.iter().map(|m| Rect { x: m.left, y: m.top, w: m.width, h: m.height }).collect()
+    }
+    /// How many characters each line has.
+    pub fn line_lengths(&self) -> Vec<u32> {
+        let (mut all, mut n) = (vec![DWRITE_LINE_METRICS::default(); self.lines as usize], 0);
+        unsafe { let _ = self.layout.GetLineMetrics(Some(&mut all), &mut n); }
+        all.iter().map(|l| l.length).collect()
+    }
+}
 
 pub struct Canvas { pub dpi: f32, chain: IDXGISwapChain1, pub context: ID2D1DeviceContext, _composition: (IDCompositionDevice, IDCompositionTarget), write: IDWriteFactory, font: PCWSTR, brush: ID2D1SolidColorBrush, round: ID2D1StrokeStyle }
 
@@ -70,7 +103,6 @@ impl Canvas {
         }
         Ok(())
     }
-    pub fn px(&self, v: f32) -> i32 { (v * self.dpi / 96.0).round() as i32 }
 
     pub fn paint(&self, back: Colour, f: impl FnOnce(&Canvas) -> Result<()>) -> Result<()> {
         // SAFETY: our own objects on their thread; the target lives until the drawing ends, whatever `f` answers.
@@ -96,6 +128,16 @@ impl Canvas {
     pub fn edge(&self, r: Rect, radius: f32, width: f32, c: Colour) {
         if c[3] <= 0.0 { return; }
         unsafe { self.context.DrawRoundedRectangle(&rounded(r.grow(-width / 2.0), radius - width / 2.0), self.with(c), width, None); }
+    }
+    /// Draws only inside `r`.
+    pub fn inside(&self, r: Rect, f: impl FnOnce() -> Result<()>) -> Result<()> {
+        // SAFETY: the clip ends whatever `f` answers.
+        unsafe {
+            self.context.PushAxisAlignedClip(&r.d2d(), D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+            let done = f();
+            self.context.PopAxisAlignedClip();
+            done
+        }
     }
     pub fn line(&self, from: (f32, f32), to: (f32, f32), width: f32, c: Colour) {
         unsafe { self.context.DrawLine(Vector2 { X: from.0, Y: from.1 }, Vector2 { X: to.0, Y: to.1 }, self.with(c), width, &self.round); }

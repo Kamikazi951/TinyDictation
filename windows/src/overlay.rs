@@ -1,11 +1,11 @@
-//! The pill that listens, and above it the live text. It never takes the keyboard, and the mouse goes through it, except over the pill.
-use crate::gfx::{AMBER, CREAM, Canvas, Colour, GREEN, INK, MINT, PAPER, RUST, Rect, Spring, Text, see};
-use std::time::{Duration, Instant};
-use windows::{Win32::{Foundation::{HWND, LPARAM, LRESULT, POINT, WPARAM}, Graphics::{Direct2D::D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, Direct2D::Common::D2D_RECT_F, Gdi::{GetMonitorInfoW, MONITOR_DEFAULTTOPRIMARY, MONITORINFO, MonitorFromWindow}}, System::LibraryLoader::GetModuleHandleW, UI::{HiDpi::{GetDpiForMonitor, MDT_EFFECTIVE_DPI}, WindowsAndMessaging::*}}, core::{Result, w}};
+//! The pill that listens, and above it the live text, which a click opens for editing. Only then it takes the keyboard, and the mouse goes through it everywhere except over what is drawn.
+use crate::{doc::{byte, units}, gfx::{AMBER, CREAM, Canvas, Colour, GREEN, INK, MINT, PAPER, RUST, Rect, Spring, Text, mix, see}};
+use std::{ops::Range, sync::atomic::{AtomicBool, Ordering::Relaxed}, time::{Duration, Instant}};
+use windows::{Win32::{Foundation::{HWND, LPARAM, LRESULT, POINT, WPARAM}, Graphics::{Gdi::{GetMonitorInfoW, MONITOR_DEFAULTTOPRIMARY, MONITORINFO, MonitorFromWindow}}, System::LibraryLoader::GetModuleHandleW, UI::{HiDpi::{GetDpiForMonitor, MDT_EFFECTIVE_DPI}, Input::KeyboardAndMouse::{GetCapture, ReleaseCapture, SetCapture}, WindowsAndMessaging::*}}, core::{Result, w}};
 
 /// Sizes in units of 1/96 inch. The window is larger than what is drawn and otherwise empty.
 const WIDTH: f32 = 500.0;
-const HEIGHT: f32 = 172.0;
+const HEIGHT: f32 = 224.0;
 const ABOVE_TASKBAR: f32 = 6.0;
 const PILL: f32 = 32.0;
 /// From the bottom of the window to the middle of the pill.
@@ -13,6 +13,8 @@ const PILL_UP: f32 = 28.0;
 const TEXT_WIDTH: f32 = 420.0;
 const TEXT_SIZE: f32 = 14.0;
 const LINES: u32 = 3;
+/// While the text is edited it may be higher.
+const EDIT_LINES: u32 = 6;
 const PAD: (f32, f32) = (16.0, 11.0);
 const CARD_ROUND: f32 = 15.0;
 /// The background lets a little of the screen through, and its outline is only a hint.
@@ -21,8 +23,11 @@ const OUTLINE: f32 = 0.2;
 /// A new word needs this long to appear.
 const APPEAR: f32 = 0.18;
 const BARS: usize = 10;
-/// Sent to the window given to `Overlay::new` when the pill is clicked; see `Overlay::under`.
-pub const CLICKED: u32 = WM_APP + 10;
+/// The middle bars are what is heard now, the ones beside them what was heard this long before.
+const STEP: f32 = 0.05;
+/// The mouse and keyboard messages of this window go on to the one given to `Overlay::new`, with this added to their number.
+pub const INPUT: u32 = WM_APP + 0x1000;
+static OVER_TEXT: AtomicBool = AtomicBool::new(false);
 
 #[derive(Default, Clone, Copy, PartialEq, Debug)]
 pub enum Mode {
@@ -31,42 +36,58 @@ pub enum Mode {
     /// The microphone is not open yet.
     Opening,
     Listening,
+    /// The microphone is closed, and the text can be edited.
+    Paused,
     /// The last words are on their way.
     Working,
     /// The pill says `Scene::label`.
     Label,
 }
 #[derive(Default, Clone, PartialEq)]
-pub struct Scene { pub mode: Mode, pub sure: String, pub unsure: String, pub label: String, pub warning: bool, pub level: f32, pub buttons: bool }
+pub struct Scene { pub mode: Mode, pub text: String, /// The bytes of it that may still change.
+    pub unsure: Range<usize>, /// While it is edited: where the selection began, and the caret.
+    pub caret: Option<(usize, usize)>, pub label: String, pub warning: bool, /// See `Ear`.
+    pub voice: f32, pub buttons: bool }
 
 #[derive(Clone, Copy, PartialEq, Debug)]
-pub enum Part { Cancel, Done, Rest }
+pub enum Move { Left, Right, On, Up, Down, Home, End }
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub enum Part { Cancel, Done, Rest, Card }
 
 /// The live text: its layout, and when each of its words came.
-struct Words { text: Text, all: String, sure: usize, rtl: bool, born: Vec<(u32, u32, Instant)> }
+struct Words { text: Text, all: String, unsure: Range<usize>, rtl: bool, born: Vec<(u32, u32, Instant)> }
 
-pub struct Overlay { window: HWND, canvas: Canvas, words: Option<Words>, pill: [Spring; 2], card: [Spring; 2], scroll: Spring, shown: f32, card_shown: f32, buttons: f32, voice: f32, bars: [f32; BARS], label: String, began: Instant, last: Instant, visible: bool, clickable: bool, over: Option<Part>, pub light: bool }
+pub struct Overlay { window: HWND, canvas: Canvas, words: Option<Words>, pill: [Spring; 2], card: [Spring; 2], scroll: Spring, shown: f32, card_shown: f32, buttons: f32, voice: f32, trail: [f32; BARS / 2], stepped: f32, bars: [f32; BARS], caret: Option<(usize, usize)>, /// Where the text should be scrolled to.
+    view: f32, moved: Instant, drawn: Vec<f32>, done: Scene, label: String, began: Instant, last: Instant, visible: bool, clickable: bool, over: Option<Part>, pub light: bool }
 
 /// Arabic, Hebrew and their relatives: the first letter with a direction decides for the whole text.
 pub fn right_to_left(s: &str) -> bool {
     s.chars().find(|c| c.is_alphabetic()).is_some_and(|c| matches!(c as u32, 0x590..=0x8ff | 0xfb1d..=0xfdff | 0xfe70..=0xfeff | 0x1e800..=0x1efff))
 }
 
-/// Loudness as people hear it: a quiet room is 0, a clear voice near 1.
-pub fn loud(peak: f32) -> f32 { ((20.0 * peak.max(1e-5).log10() + 46.0) / 36.0).clamp(0.0, 1.0) }
+/// Tells a voice from the noise of the room, which it gets to know: 0 is only the room, 1 a clear voice.
+pub struct Ear { room: f32, pub voice: f32 }
+impl Default for Ear { fn default() -> Self { Ear { room: -50.0, voice: 0.0 } } }
+impl Ear {
+    /// `peak` is the loudest sample of the last `dt` seconds.
+    pub fn hear(&mut self, peak: f32, dt: f32) {
+        let db = 20.0 * peak.max(1e-4).log10();
+        // Between two words it is quiet at once; a fan that starts is learned slowly.
+        self.room = if db < self.room { self.room + (db - self.room) * (dt / 0.15).min(1.0) } else { (self.room + 6.0 * dt).min(db) }.clamp(-65.0, -28.0);
+        self.voice = ((db - self.room - 9.0) / 26.0).clamp(0.0, 1.0);
+    }
+}
 
-/// Heights of the bars, 0 to 1, `t` seconds after the start. Without a voice a small wave runs through them; a voice lifts the middle most.
-fn wave(t: f32, voice: f32, working: bool) -> [f32; BARS] {
+/// Heights of the bars, 0 to 1. While it listens they are only what was heard: silence is a row of still dots.
+fn heard(trail: &[f32; BARS / 2]) -> [f32; BARS] {
     std::array::from_fn(|i| {
-        let x = i as f32;
-        let far = (x - (BARS as f32 - 1.0) / 2.0) / (BARS as f32 / 2.0);
-        let round = if working { 0.8 } else { 1.7 };
-        let at = (t % round) / round * (BARS as f32 + 3.0) - 2.0;
-        let idle = (-(x - at).powi(2) / 2.2).exp() * if working { 0.5 } else { 0.42 };
-        let dance = 0.62 + 0.38 * (t * (9.0 + 2.3 * (x * 1.7).sin()) + x * 2.4).sin();
-        let speak = voice * (1.0 - 0.55 * far * far) * dance;
-        idle * (1.0 - voice).max(0.0) + speak
+        let far = (i as f32 - (BARS as f32 - 1.0) / 2.0).abs() as usize; // 0 in the middle
+        trail[far] * (1.0 - 0.1 * far as f32) * [0.92, 0.72, 1.0, 0.8, 1.0, 0.86, 1.0, 0.76, 0.95, 0.85][i]
     })
+}
+/// A wave that runs through them while the last words are on their way.
+fn wave(t: f32) -> [f32; BARS] {
+    std::array::from_fn(|i| 0.5 * (-(i as f32 - (t % 0.8) / 0.8 * (BARS as f32 + 3.0) + 2.0).powi(2) / 2.2).exp())
 }
 
 /// Words that were there in `old` keep their age, also when they are corrected, so only new ones appear slowly.
@@ -91,7 +112,11 @@ unsafe extern "system" fn proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRE
     unsafe {
         match msg {
             WM_MOUSEACTIVATE => return LRESULT(MA_NOACTIVATE as isize),
-            WM_LBUTTONUP => { let _ = PostMessageW(Some(HWND(GetWindowLongPtrW(h, GWLP_USERDATA) as _)), CLICKED, WPARAM(0), LPARAM(0)); }
+            WM_LBUTTONDOWN | WM_LBUTTONDBLCLK | WM_LBUTTONUP | WM_MOUSEMOVE | WM_MOUSEWHEEL | WM_KEYDOWN | WM_CHAR => {
+                if msg == WM_LBUTTONDOWN { SetCapture(h); } else if msg == WM_LBUTTONUP { let _ = ReleaseCapture(); }
+                if msg != WM_MOUSEMOVE || wp.0 & 1 == 1 { let _ = PostMessageW(Some(HWND(GetWindowLongPtrW(h, GWLP_USERDATA) as _)), INPUT + msg, wp, lp); }
+            }
+            WM_SETCURSOR if OVER_TEXT.load(Relaxed) => { SetCursor(LoadCursorW(None, IDC_IBEAM).ok()); return LRESULT(1); }
             _ => return DefWindowProcW(h, msg, wp, lp),
         }
     }
@@ -105,14 +130,14 @@ impl Overlay {
         unsafe {
             let me = GetModuleHandleW(None)?;
             let class = w!("TinyDictationCapsule");
-            RegisterClassW(&WNDCLASSW { lpfnWndProc: Some(proc), hInstance: me.into(), lpszClassName: class, hCursor: LoadCursorW(None, IDC_HAND)?, ..Default::default() });
+            RegisterClassW(&WNDCLASSW { style: CS_DBLCLKS, lpfnWndProc: Some(proc), hInstance: me.into(), lpszClassName: class, hCursor: LoadCursorW(None, IDC_HAND)?, ..Default::default() });
             let window = CreateWindowExW(WS_EX_NOACTIVATE | WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOREDIRECTIONBITMAP | WS_EX_LAYERED | WS_EX_TRANSPARENT, class, w!("TinyDictation"), WS_POPUP, 0, 0, 1, 1, None, None, Some(me.into()), None)?;
             SetWindowLongPtrW(window, GWLP_USERDATA, owner.0 as isize);
             let made = SetLayeredWindowAttributes(window, Default::default(), 255, LWA_ALPHA).and_then(|_| Canvas::new(window));
             let canvas = match made { Ok(c) => c, Err(e) => { let _ = DestroyWindow(window); return Err(e); } };
             let now = Instant::now();
             // From here on `Drop` closes the window.
-            let mut o = Overlay { window, canvas, words: None, pill: [Spring::default(); 2], card: [Spring::default(); 2], scroll: Spring::default(), shown: 0.0, card_shown: 0.0, buttons: 0.0, voice: 0.0, bars: [0.0; BARS], label: String::new(), began: now, last: now, visible: false, clickable: false, over: None, light: false };
+            let mut o = Overlay { window, canvas, words: None, pill: [Spring::default(); 2], card: [Spring::default(); 2], scroll: Spring::default(), shown: 0.0, card_shown: 0.0, buttons: 0.0, voice: 0.0, trail: [0.0; BARS / 2], stepped: 0.0, bars: [0.0; BARS], caret: None, view: 0.0, moved: now, drawn: Vec::new(), done: Scene::default(), label: String::new(), began: now, last: now, visible: false, clickable: false, over: None, light: false };
             o.place(near)?;
             Ok(o)
         }
@@ -133,22 +158,20 @@ impl Overlay {
             SetWindowPos(self.window, Some(HWND_TOPMOST), (area.left + area.right - w) / 2, area.bottom - h - px(ABOVE_TASKBAR), w, h, SWP_NOACTIVATE)?;
         }
         (self.pill, self.words) = ([Spring::at(34.0), Spring::at(8.0)], None);
-        (self.shown, self.card_shown, self.buttons, self.voice, self.bars, self.over) = (0.0, 0.0, 0.0, 0.0, [0.0; BARS], None);
+        (self.shown, self.card_shown, self.buttons, self.voice, self.trail, self.bars, self.over) = (0.0, 0.0, 0.0, 0.0, [0.0; BARS / 2], [0.0; BARS], None);
+        self.drawn.clear();
         (self.began, self.last) = (Instant::now(), Instant::now());
         Ok(())
     }
 
     fn read(&mut self, s: &Scene, now: Instant) -> Result<()> {
-        let all = format!("{}{}", s.sure, s.unsure);
-        if all.trim().is_empty() || self.words.as_ref().is_some_and(|w| w.all == all && w.sure == s.sure.len()) { return Ok(()); }
-        let rtl = right_to_left(&all);
-        let text = self.canvas.text(&all, TEXT_SIZE, 400, TEXT_WIDTH, rtl)?;
-        if !s.unsure.is_empty() {
-            let from = s.sure.encode_utf16().count() as u32;
-            self.canvas.tint(&text, from, s.unsure.encode_utf16().count() as u32, see(self.pen(), 0.62))?;
-        }
-        let born = self.words.as_ref().map_or_else(|| ages(&all, "", &[], now), |w| ages(&all, &w.all, &w.born, now));
-        self.words = Some(Words { text, all, sure: s.sure.len(), rtl, born });
+        if self.words.as_ref().is_some_and(|w| w.all == s.text && w.unsure == s.unsure) { return Ok(()); }
+        let rtl = right_to_left(&s.text);
+        let text = self.canvas.text(&s.text, TEXT_SIZE, 400, TEXT_WIDTH, rtl)?;
+        let at = units(&s.text, s.unsure.start);
+        if !s.unsure.is_empty() { self.canvas.tint(&text, at, units(&s.text, s.unsure.end) - at, see(self.pen(), 0.62))?; }
+        let born = self.words.as_ref().map_or_else(|| ages(&s.text, "", &[], now), |w| ages(&s.text, &w.all, &w.born, now));
+        self.words = Some(Words { text, all: s.text.clone(), unsure: s.unsure.clone(), rtl, born });
         Ok(())
     }
 
@@ -160,19 +183,23 @@ impl Overlay {
         let open = s.mode != Mode::Closed;
         if !open && !self.visible { return Ok(false); }
         if s.mode == Mode::Label { self.label = if s.label.chars().count() > 60 { s.label.chars().take(59).chain(['…']).collect() } else { s.label.clone() }; }
-        if open && s.sure.is_empty() && s.unsure.is_empty() { if self.card_shown <= 0.0 { self.words = None; } } else if open { self.read(s, now)?; }
+        let editing = s.caret.is_some();
+        let has_text = open && (editing || !s.text.trim().is_empty());
+        if has_text { self.read(s, now)?; } else if open && self.card_shown <= 0.0 { self.words = None; }
         let label = if s.mode == Mode::Label { Some(self.canvas.text(&self.label, 13.0, 500, 10_000.0, false)?) } else { None };
 
         // Where everything should be.
         let near = |v: &mut f32, to: f32, time: f32| *v = if smooth { let n = *v + (to - *v) * (1.0 - (-dt / time).exp()); if (to - n).abs() < 0.004 { to } else { n } } else { to };
         near(&mut self.shown, open as u8 as f32, if open { 0.045 } else { 0.05 });
-        let has_text = open && !(s.sure.trim().is_empty() && s.unsure.trim().is_empty());
         let hears = matches!(s.mode, Mode::Opening | Mode::Listening);
-        let buttons = hears && (s.buttons || self.over.is_some());
+        let buttons = hears && (s.buttons || self.over.is_some_and(|o| o != Part::Card)) || s.mode == Mode::Paused;
         near(&mut self.buttons, buttons as u8 as f32, 0.06);
-        let level = if s.mode == Mode::Listening { loud(s.level) } else { 0.0 };
-        let quick = if level > self.voice { 0.03 } else { 0.14 };
-        near(&mut self.voice, level, quick);
+        let voice = if s.mode == Mode::Listening { s.voice } else { 0.0 };
+        let time = if voice > self.voice { 0.03 } else { 0.14 };
+        near(&mut self.voice, voice, time);
+        self.stepped += dt;
+        while self.stepped >= STEP { self.stepped -= STEP; self.trail.rotate_right(1); }
+        self.trail[0] = self.voice;
         let size = match (s.mode, &label) {
             (Mode::Closed, _) => [30.0, 8.0],
             (_, Some(t)) => [t.w + 44.0, PILL],
@@ -182,46 +209,71 @@ impl Overlay {
         for (v, to) in self.pill.iter_mut().zip(size) { go(v, to, 24.0, 0.78); }
         if let Some(w) = &self.words {
             let line = w.text.h / w.text.lines as f32;
-            let seen = line * w.text.lines.min(LINES) as f32;
-            let want = [w.text.w + PAD.0 * 2.0, seen + PAD.1 * 2.0];
+            let seen = line * w.text.lines.min(if editing { EDIT_LINES } else { LINES }) as f32;
+            let want = [w.text.w.max(if editing { 60.0 } else { 0.0 }) + PAD.0 * 2.0, seen + PAD.1 * 2.0];
+            // The end of the text, or while it is edited the caret, stays in view.
+            if s.caret != self.caret || w.all != self.done.text {
+                if let Some((_, c)) = s.caret {
+                    let (_, top, h, ..) = w.text.caret(units(&w.all, c));
+                    self.view = self.view.min(top).max(top + h - seen);
+                }
+                self.moved = now;
+            }
+            self.view = if editing { self.view.clamp(0.0, (w.text.h - seen).max(0.0)) } else { w.text.h - seen };
             if self.card_shown == 0.0 && has_text {
-                self.card = [Spring::at(want[0] * 0.9), Spring::at(want[1])]; self.scroll = Spring::at(w.text.h - seen);
+                self.card = [Spring::at(want[0] * 0.9), Spring::at(want[1])]; self.scroll = Spring::at(self.view);
             }
             for (v, to) in self.card.iter_mut().zip(want) { go(v, to, 20.0, 1.0); }
-            go(&mut self.scroll, w.text.h - seen, 20.0, 1.0);
+            go(&mut self.scroll, self.view, 20.0, 1.0);
         }
         near(&mut self.card_shown, has_text as u8 as f32, 0.06);
-        let t = now.duration_since(self.began).as_secs_f32();
-        let heights = if smooth { wave(t, self.voice, s.mode == Mode::Working) } else { [self.voice * 0.7; BARS] };
+        self.caret = s.caret;
+        let heights = match s.mode { Mode::Working if smooth => wave(now.duration_since(self.began).as_secs_f32()), Mode::Listening => heard(&self.trail), _ => [0.0; BARS] };
         for (b, to) in self.bars.iter_mut().zip(heights) { near(b, to, 0.025); }
 
-        self.canvas.paint([0.0; 4], |c| self.render(c, s, label.as_ref(), (before, now), smooth))?;
+        // A picture like the last one is not drawn again: in silence nothing moves, and nothing is spent.
+        let blink = s.caret.is_some() && (s.mode != Mode::Paused || now.duration_since(self.moved).as_millis() % 1060 < 530);
+        let young = self.words.as_ref().is_some_and(|w| w.born.iter().any(|b| before.saturating_duration_since(b.2).as_secs_f32() < APPEAR));
+        let mut sizes = vec![blink as u8 as f32, self.over.map_or(0.0, |o| o as u8 as f32 + 1.0), self.light as u8 as f32, self.shown, self.card_shown, self.buttons, self.voice, self.scroll.now];
+        sizes.extend(self.pill.iter().chain(&self.card).map(|v| v.now).chain(self.bars));
+        let same = Scene { voice: s.voice, ..self.done.clone() } == *s;
+        if young || !same || sizes != self.drawn {
+            self.canvas.paint([0.0; 4], |c| self.render(c, s, label.as_ref(), (before, now), smooth, blink))?;
+            self.drawn = sizes;
+            if !same { self.done = s.clone(); }
+        }
         if open && !self.visible { self.visible = true; unsafe { let _ = ShowWindow(self.window, SW_SHOWNOACTIVATE); } }
         if !open && self.shown <= 0.0 { self.hide(); }
         Ok(self.visible)
     }
 
-    fn render(&self, c: &Canvas, s: &Scene, label: Option<&Text>, (before, now): (Instant, Instant), smooth: bool) -> Result<()> {
+    fn render(&self, c: &Canvas, s: &Scene, label: Option<&Text>, (before, now): (Instant, Instant), smooth: bool, blink: bool) -> Result<()> {
         let a = self.shown;
-        let (pen, paper) = (self.pen(), if self.light { PAPER } else { INK });
+        let (pen, paper, live) = (self.pen(), if self.light { PAPER } else { INK }, if self.light { GREEN } else { MINT });
         let (x, y) = (WIDTH / 2.0, HEIGHT - PILL_UP);
         let pill = Rect::middle(x, y, self.pill[0].now, self.pill[1].now);
         c.shade(pill, PILL / 2.0, a * 0.6);
         c.fill(pill, PILL / 2.0, see(paper, SOLID * a));
-        c.edge(pill, PILL / 2.0, 1.0, see(pen, OUTLINE * a));
-        // SAFETY: the clip ends below, and nothing in between leaves early.
-        unsafe { c.context.PushAxisAlignedClip(&D2D_RECT_F { left: pill.x + 2.0, top: pill.y + 2.0, right: pill.x + pill.w - 2.0, bottom: pill.y + pill.h - 2.0 }, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE); }
-        if let Some(t) = label {
-            let left = x - (t.w + 14.0) / 2.0;
-            c.fill(Rect::middle(left + 3.0, y, 6.0, 6.0), 3.0, see(match (s.warning, self.light) { (true, false) => AMBER, (true, true) => RUST, (false, false) => MINT, (false, true) => GREEN }, a));
-            c.draw(t, left + 14.0, y - t.h / 2.0 - 0.5, see(pen, a));
-        } else {
-            let quiet = match s.mode { Mode::Opening => 0.45, Mode::Closed => 0.0, Mode::Working if !smooth => 0.45, _ => 1.0 };
+        // The rim lights up with the voice too.
+        c.edge(pill, PILL / 2.0, 1.0 + 0.6 * self.voice, see(mix(pen, live, (self.voice * 3.0).min(1.0)), (OUTLINE + 0.6 * self.voice) * a));
+        c.inside(pill.grow(-2.0), || {
+            if let Some(t) = label {
+                let left = x - (t.w + 14.0) / 2.0;
+                c.fill(Rect::middle(left + 3.0, y, 6.0, 6.0), 3.0, see(match (s.warning, self.light) { (true, false) => AMBER, (true, true) => RUST, _ => live }, a));
+                c.draw(t, left + 14.0, y - t.h / 2.0 - 0.5, see(pen, a));
+                return Ok(());
+            }
+            let quiet = match s.mode { Mode::Opening => 0.35, Mode::Closed | Mode::Paused => 0.0, Mode::Working if !smooth => 0.45, _ => 0.7 };
             for (i, h) in self.bars.iter().enumerate() {
                 let at = x + (i as f32 - (BARS as f32 - 1.0) / 2.0) * 4.6;
-                c.fill(Rect::middle(at, y, 2.4, 3.0 + 16.0 * h), 1.2, see(pen, a * quiet));
+                let lit = if s.mode == Mode::Listening { (h * 5.0).min(1.0) } else { 0.0 };
+                c.fill(Rect::middle(at, y, 2.4, 3.0 + 16.0 * h), 1.2, see(mix(pen, live, lit), a * (quiet + (1.0 - quiet) * lit)));
             }
             let b = a * self.buttons;
+            if s.mode == Mode::Paused {
+                let t = c.text("Speak", 12.5, 500, 1000.0, false)?;
+                c.draw(&t, x - t.w / 2.0, y - t.h / 2.0 - 0.5, see(live, b * if self.over == Some(Part::Rest) { 1.0 } else { 0.85 }));
+            }
             if b > 0.01 {
                 let (no, yes) = (self.button(Part::Cancel), self.button(Part::Done));
                 let (nx, ny, yx) = (no.x + no.w / 2.0, y, yes.x + yes.w / 2.0);
@@ -231,29 +283,75 @@ impl Overlay {
                 c.line((yx - 4.0, ny + 0.2), (yx - 1.2, ny + 3.0), 1.7, see(paper, b));
                 c.line((yx - 1.2, ny + 3.0), (yx + 4.2, ny - 2.9), 1.7, see(paper, b));
             }
-        }
-        unsafe { c.context.PopAxisAlignedClip(); }
+            Ok(())
+        })?;
 
         let (Some(w), k) = (&self.words, self.card_shown * a) else { return Ok(()) };
         if k <= 0.01 { return Ok(()); }
         let card = self.card_at();
         c.shade(card, CARD_ROUND, k * 0.6);
         c.fill(card, CARD_ROUND, see(paper, SOLID * k));
-        c.edge(card, CARD_ROUND, 1.0, see(pen, OUTLINE * k));
-        let unsure = w.all[..w.sure].encode_utf16().count() as u32;
+        c.edge(card, CARD_ROUND, 1.0, if s.caret.is_some() { see(live, 0.55 * k) } else { see(pen, k * if self.over == Some(Part::Card) { 0.5 } else { OUTLINE }) });
+        let unsure = units(&w.all, w.unsure.start)..units(&w.all, w.unsure.end);
         for &(from, len, born) in &w.born {
             let age = |at: Instant| if smooth { (at.saturating_duration_since(born).as_secs_f32() / APPEAR).min(1.0) } else { 1.0 };
             // Until a frame has shown it in full, and all of them while the card itself fades.
             let (last, age) = (age(before), age(now));
-            if last < 1.0 || k < 1.0 { c.tint(&w.text, from, len, see(pen, k * age * if from >= unsure { 0.62 } else { 1.0 }))?; }
+            if last < 1.0 || k < 1.0 || self.drawn.get(4).is_some_and(|k| *k < 1.0) { c.tint(&w.text, from, len, see(pen, k * age * if unsure.contains(&from) { 0.62 } else { 1.0 }))?; }
         }
-        let inner = D2D_RECT_F { left: card.x + 6.0, top: card.y + PAD.1 - 1.0, right: card.x + card.w - 6.0, bottom: card.y + card.h - PAD.1 + 1.0 };
-        let left = if w.rtl { card.x + card.w - PAD.0 - TEXT_WIDTH } else { card.x + PAD.0 };
-        unsafe { c.context.PushAxisAlignedClip(&inner, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE); }
-        c.draw(&w.text, left, card.y + PAD.1 - self.scroll.now, see(pen, k));
-        unsafe { c.context.PopAxisAlignedClip(); }
-        Ok(())
+        let (left, top) = self.text_place(w);
+        c.inside(Rect { x: card.x + 6.0, y: card.y + PAD.1 - 1.0, w: card.w - 12.0, h: card.h - PAD.1 * 2.0 + 2.0 }, || {
+            if let Some((from, to)) = s.caret && from != to {
+                let (from, to) = (units(&w.all, from.min(to)), units(&w.all, from.max(to)));
+                for r in w.text.areas(from, to - from) { c.fill(Rect { x: r.x + left, y: r.y + top, ..r }, 3.0, see(live, 0.3 * k)); }
+            }
+            c.draw(&w.text, left, top, see(pen, k));
+            if let Some((_, at)) = s.caret && blink {
+                let (x, y, h, ..) = w.text.caret(units(&w.all, at));
+                c.fill(Rect { x: left + x - 0.8, y: top + y + 1.5, w: 1.6, h: h - 3.0 }, 0.8, see(live, k));
+            }
+            Ok(())
+        })
     }
+    /// The top left corner of the text's own box, which is `TEXT_WIDTH` wide.
+    fn text_place(&self, w: &Words) -> (f32, f32) {
+        let card = self.card_at();
+        (if w.rtl { card.x + card.w - PAD.0 - TEXT_WIDTH } else { card.x + PAD.0 }, card.y + PAD.1 - self.scroll.now)
+    }
+    /// The place in the text at this point of the window, in pixels.
+    pub fn text_at(&self, x: i32, y: i32) -> Option<usize> {
+        let w = self.words.as_ref()?;
+        let (k, (left, top)) = (96.0 / self.canvas.dpi, self.text_place(w));
+        Some(byte(&w.all, w.text.at(x as f32 * k - left, y as f32 * k - top)))
+    }
+    /// Where an arrow or another key takes the caret from `at`. The text must be the one shown last.
+    pub fn moved(&self, at: usize, how: Move) -> Option<usize> {
+        let w = self.words.as_ref()?;
+        let u = units(&w.all, at);
+        let (x, y, h, _, next) = w.text.caret(u);
+        // Left goes on in Arabic, and back in English.
+        let to = match how {
+            Move::Left if w.rtl => next,
+            Move::Right if !w.rtl => next,
+            Move::Left | Move::Right => if u == 0 { 0 } else { w.text.caret(u - 1).3 },
+            Move::On => next,
+            Move::Up if y <= 0.5 => 0,
+            Move::Up => w.text.at(x, y - h / 2.0),
+            Move::Down if y + h >= w.text.h - 0.5 => u32::MAX,
+            Move::Down => w.text.at(x, y + h * 1.5),
+            Move::Home | Move::End => {
+                let mut from = 0;
+                let line = w.text.line_lengths().into_iter().map(|n| { from += n; (from - n, from) }).find(|l| u < l.1).unwrap_or((from.saturating_sub(w.text.line_lengths().last().copied().unwrap_or(0)), from));
+                if how == Move::Home { line.0 } else if line.1 == from { line.1 } else { line.1.saturating_sub(1) } // a line that goes on ends with a space
+            }
+        };
+        Some(byte(&w.all, to))
+    }
+    pub fn right_to_left(&self) -> bool { self.words.as_ref().is_some_and(|w| w.rtl) }
+    pub fn wheel(&mut self, turns: f32) { self.view -= turns * 40.0; }
+    /// Takes the keyboard. The click that led here allows it.
+    pub fn focus(&self) { unsafe { let _ = SetForegroundWindow(self.window); } }
+    pub fn focused(&self) -> bool { unsafe { GetForegroundWindow() == self.window } }
     fn pen(&self) -> Colour { if self.light { INK } else { CREAM } }
     fn card_at(&self) -> Rect {
         let (w, h) = (self.card[0].now, self.card[1].now);
@@ -267,8 +365,10 @@ impl Overlay {
         // SAFETY: our own window.
         unsafe { let _ = ShowWindow(self.window, SW_HIDE); }
     }
-    /// Looks where the mouse is. Over the pill the window takes clicks, if `clicks` have a use now; elsewhere it never does.
+    /// Looks where the mouse is. Over the pill and the card the window takes clicks, if `clicks` have a use now; elsewhere it never does.
     pub fn follow_mouse(&mut self, clicks: bool) {
+        if unsafe { GetCapture() } == self.window { return; } // it is being dragged over
+        OVER_TEXT.store(false, Relaxed);
         if !clicks { self.over = None; return self.set_clickable(false); }
         let (mut p, mut r) = (POINT::default(), Default::default());
         // SAFETY: both calls write into locals.
@@ -276,8 +376,10 @@ impl Overlay {
         let k = 96.0 / self.canvas.dpi;
         let (x, y) = ((p.x - r.left) as f32 * k, (p.y - r.top) as f32 * k);
         let on = Rect::middle(WIDTH / 2.0, HEIGHT - PILL_UP, self.pill[0].now, self.pill[1].now).has(x, y);
-        self.over = on.then(|| [Part::Cancel, Part::Done].into_iter().find(|b| self.buttons > 0.5 && self.button(*b).grow(3.0).has(x, y)).unwrap_or(Part::Rest));
-        self.set_clickable(on);
+        let card = self.card_shown > 0.5 && self.card_at().has(x, y);
+        self.over = if card { Some(Part::Card) } else { on.then(|| [Part::Cancel, Part::Done].into_iter().find(|b| self.buttons > 0.5 && self.button(*b).grow(3.0).has(x, y)).unwrap_or(Part::Rest)) };
+        OVER_TEXT.store(card, Relaxed);
+        self.set_clickable(on || card);
     }
     /// What the mouse is on.
     pub fn under(&self) -> Option<Part> { self.over }
@@ -317,26 +419,36 @@ mod tests {
     #[test]
     #[ignore]
     fn look() {
-        let scene = |mode, sure: &str, unsure: &str, label: &str, buttons| Scene { mode, sure: sure.into(), unsure: unsure.into(), label: label.into(), warning: !label.is_empty(), level: 0.0, buttons };
+        let scene = |mode, sure: &str, unsure: &str, label: &str, buttons| Scene { mode, text: format!("{sure}{unsure}"), unsure: sure.len()..sure.len() + unsure.len(), label: label.into(), warning: !label.is_empty(), buttons, ..Default::default() };
         let scenes = [
-            (0.0, scene(Mode::Opening, "", "", "", false)), (0.0, scene(Mode::Listening, "", "", "", false)), (0.12, scene(Mode::Listening, "", "سلام", "", false)),
-            (0.2, scene(Mode::Listening, "سلام، بغيت", " نصاوب", "", false)), (0.3, scene(Mode::Listening, "سلام، بغيت نصاوب واحد commit فـ GitHub ومن بعد نشوف واش الكود خدام مزيان،", " وإلا ما خدمش نعاودو", "", true)),
-            (0.1, scene(Mode::Listening, "سلام، بغيت نصاوب واحد commit فـ GitHub ومن بعد نشوف واش الكود خدام مزيان، وإلا ما خدمش نعاودو نشوفوه مرة أخرى حتى يتصلح كلشي، ومن بعد غادي نصيفطو النسخة الجديدة للناس اللي", " كيتسناوها", "", true)),
+            (0.0, scene(Mode::Opening, "", "", "", false)), (0.0, scene(Mode::Listening, "", "", "", false)), (0.5, scene(Mode::Listening, "", "سلام", "", false)),
+            (0.7, scene(Mode::Listening, "سلام، بغيت", " نصاوب", "", false)), (0.9, scene(Mode::Listening, "سلام، بغيت نصاوب واحد commit فـ GitHub ومن بعد نشوف واش الكود خدام مزيان،", " وإلا ما خدمش نعاودو", "", true)),
+            (0.4, scene(Mode::Listening, "سلام، بغيت نصاوب واحد commit فـ GitHub ومن بعد نشوف واش الكود خدام مزيان، وإلا ما خدمش نعاودو نشوفوه مرة أخرى حتى يتصلح كلشي، ومن بعد غادي نصيفطو النسخة الجديدة للناس اللي", " كيتسناوها", "", true)),
+            (0.0, Scene { caret: Some((0, "سلام، بغيت نصاوب واحد commit".len())), ..scene(Mode::Paused, "سلام، بغيت نصاوب واحد commit فـ GitHub ومن بعد نشوف واش الكود خدام مزيان، وإلا ما خدمش نعاودو نشوفوه مرة أخرى حتى يتصلح كلشي، ومن بعد غادي نصيفطو النسخة الجديدة للناس اللي كيتسناوها", "", "", true) }),
+            (0.0, Scene { caret: Some((9, 9)), ..scene(Mode::Paused, "Open the pull request and check the tests.", "", "", true) }),
             (0.0, scene(Mode::Working, "Open the pull request and check the tests.", "", "", false)), (0.0, scene(Mode::Label, "Open the pull request and check the tests.", "", "Click to copy", false)), (0.0, scene(Mode::Label, "", "", "I heard nothing", false)), (0.0, scene(Mode::Closed, "", "", "", false)),
         ];
         let mut o = Overlay::new(HWND::default(), HWND::default()).unwrap();
         o.light = std::env::var_os("LIGHT").is_some();
         for (level, mut s) in scenes {
             let t = Instant::now();
-            while t.elapsed() < Duration::from_secs(1) { s.level = level * (0.6 + 0.4 * (t.elapsed().as_secs_f32() * 14.0).sin()); o.show(&s, true).unwrap(); std::thread::sleep(Duration::from_millis(15)); }
+            while t.elapsed() < Duration::from_secs(1) { s.voice = level * (0.6 + 0.4 * (t.elapsed().as_secs_f32() * 14.0).sin()); o.show(&s, true).unwrap(); std::thread::sleep(Duration::from_millis(15)); }
         }
         assert!(!o.visible);
     }
     #[test]
-    fn bars_stay_inside_the_pill_and_a_voice_shows() {
-        for i in 0..200 { for v in [0.0, 0.5, 1.0] { for h in wave(i as f32 * 0.05, v, false) { assert!((0.0..=1.05).contains(&h), "{h}"); } } }
-        let sum = |v| (0..100).flat_map(|i| wave(i as f32 * 0.05, v, false)).sum::<f32>();
-        assert!(sum(0.9) > sum(0.0) * 3.0);
-        assert!(loud(0.002) < 0.05 && loud(0.3) > 0.9);
+    fn silence_is_still_and_a_voice_shows() {
+        let mut ear = Ear::default();
+        let mut run = |db: f32, seconds: f32| { for i in 0..(seconds / 0.015) as u32 { ear.hear(10f32.powf((db + 3.0 * (i as f32).sin()) / 20.0), 0.015); } ear.voice };
+        assert_eq!(run(-80.0, 1.0), 0.0); // a silent room
+        assert!(run(-20.0, 0.5) > 0.9);
+        assert_eq!(run(-46.0, 2.0), 0.0); // a fan
+        assert!(run(-15.0, 0.5) > 0.6);
+        run(-35.0, 10.0); // a loud fan is learned
+        assert!(run(-35.0, 0.1) < 0.05 && run(-8.0, 0.5) > 0.4);
+        assert_eq!(heard(&[0.0; 5]), [0.0; BARS]);
+        let new = heard(&[1.0, 0.0, 0.0, 0.0, 0.0]);
+        assert!(new[4] > 0.8 && new[5] > 0.8 && new[3] == 0.0 && new[6] == 0.0);
+        for i in 0..200 { assert!(wave(i as f32 * 0.05).iter().all(|h| (0.0..=1.0).contains(h))); }
     }
 }

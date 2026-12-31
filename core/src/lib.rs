@@ -1,6 +1,8 @@
 //! Microphone audio in, live text out. One thread owns the speech model and loads it only while it is needed.
 use std::{collections::VecDeque, path::{Path, PathBuf}, sync::mpsc::{Receiver, RecvTimeoutError, Sender, TryRecvError, channel}, time::Duration};
-use tinyasr::{Event, Models, Options, Session, Word};
+use tinyasr::{Event, Models, Options, Session, Word, lid};
+
+pub mod langs;
 
 pub const RATE: usize = tinyasr::SAMPLE_RATE as usize;
 /// The model leaves memory after this long without dictation.
@@ -12,7 +14,14 @@ const DEAF: usize = RATE * 20;
 /// What the new session hears again, so a word that begins just then is kept.
 const OVERLAP: usize = RATE;
 
-pub struct Files { pub asr: PathBuf, pub vad: PathBuf }
+/// What a dictation is recognized with.
+#[derive(Clone, Debug, Default)]
+pub struct Job {
+    /// Languages and the files of their speech models. The first one is used, and with `lid` the one that is heard, one kind of each language.
+    pub choices: Vec<(String, PathBuf)>,
+    pub vad: PathBuf,
+    pub lid: Option<PathBuf>,
+}
 
 /// What the engine says, in order. Every dictation ends in exactly one `Done` or `Failed`, unless it is cancelled or dropped by a new one.
 #[derive(Debug, Clone, PartialEq)]
@@ -20,10 +29,14 @@ pub enum Update {
     /// The whole text so far; `unsure` follows `sure` and may still change.
     Live { sure: String, unsure: String },
     Done(String),
+    /// With `Job::lid`: this one of the choices is spoken.
+    Language(String),
+    /// This language was spoken, which is not among the choices. Comes after `Done`.
+    Missing(&'static langs::Lang),
     Failed(String),
 }
 
-enum Command { Start { lang: String, after_last: bool }, Audio(Vec<f32>), Finish, Cancel }
+enum Command { Start { job: Job, after_last: bool }, Audio(Vec<f32>), Finish, Cancel }
 /// Every command names its dictation, so a late one from the last dictation cannot touch the next.
 type Mail = (u32, Command);
 
@@ -31,16 +44,16 @@ pub struct Engine { tx: Sender<Mail>, last: u32 }
 
 impl Engine {
     /// `out` is called on the engine's thread, with the number of the dictation.
-    pub fn new(files: Files, out: impl Fn(u32, Update) + Send + 'static) -> Engine {
+    pub fn new(out: impl Fn(u32, Update) + Send + 'static) -> Engine {
         let (tx, rx) = channel();
-        std::thread::spawn(move || run(&files, rx, &out));
+        std::thread::spawn(move || run(rx, &out));
         Engine { tx, last: 0 }
     }
     /// Starts a dictation. One that still runs is dropped, or with `after_last` gets to its end first.
-    pub fn start(&mut self, lang: &str, after_last: bool) -> Voice {
+    pub fn start(&mut self, job: Job, after_last: bool) -> Voice {
         self.last += 1;
         let v = Voice { tx: self.tx.clone(), id: self.last };
-        v.send(Command::Start { lang: lang.into(), after_last });
+        v.send(Command::Start { job, after_last });
         v
     }
 }
@@ -81,50 +94,123 @@ impl Inbox {
     }
 }
 
-fn run(files: &Files, rx: Receiver<Mail>, out: &impl Fn(u32, Update)) {
-    let (mut models, mut inbox) = (None, Inbox { rx, later: VecDeque::new() });
+/// What stays in memory between dictations.
+#[derive(Default)]
+struct Loaded { asr: Option<(PathBuf, Models)>, lid: Option<lid::Model> }
+
+fn run(rx: Receiver<Mail>, out: &impl Fn(u32, Update)) {
+    let (mut loaded, mut inbox) = (Loaded::default(), Inbox { rx, later: VecDeque::new() });
     loop {
         let mail = match inbox.later.pop_front() {
             Some(m) => Ok(m),
-            None if models.is_some() => inbox.rx.recv_timeout(KEEP),
+            None if loaded.asr.is_some() => inbox.rx.recv_timeout(KEEP),
             None => inbox.rx.recv().map_err(|_| RecvTimeoutError::Disconnected),
         };
         match mail {
-            Ok((id, Command::Start { lang, .. })) => {
-                let loaded = match &models {
-                    Some(m) => Ok(m),
-                    None => load(files).map(|m| &*models.insert(m)),
-                };
-                if let Err(e) = loaded.and_then(|m| dictate(m, id, &lang, &mut inbox, &|u| out(id, u))) { out(id, Update::Failed(e)); }
-            }
+            Ok((id, Command::Start { job, .. })) => if let Err(e) = dictate(&mut loaded, id, &job, &mut inbox, &|u| out(id, u)) { out(id, Update::Failed(e)); },
             Ok(_) => {} // the rest of a dictation that is over
-            Err(RecvTimeoutError::Timeout) => models = None,
+            Err(RecvTimeoutError::Timeout) => loaded = Loaded::default(),
             Err(RecvTimeoutError::Disconnected) => return,
         }
     }
 }
 
-pub fn load(files: &Files) -> Result<Models, String> {
+/// Half of the logical processors are real cores; more than four brings nothing.
+fn threads() -> usize { std::thread::available_parallelism().map_or(1, |n| n.get() / 2).clamp(1, 4) }
+pub fn load(asr: &Path, vad: &Path) -> Result<Models, String> {
     let name = |p: &Path| p.file_name().unwrap_or_default().to_string_lossy().into_owned();
-    for p in [&files.asr, &files.vad] { if !p.exists() { return Err(format!("Speech model not found: {}", name(p))); } }
-    let mut m = Models::load_file(&files.asr, &files.vad).map_err(|e| format!("Speech model did not load: {e}"))?;
-    // Half of the logical processors are real cores; more than four brings nothing.
-    m.set_threads(std::thread::available_parallelism().map_or(1, |n| n.get() / 2).clamp(1, 4));
+    for p in [asr, vad] { if !p.exists() { return Err(format!("Speech model not found: {}", name(p))); } }
+    let mut m = Models::load_file(asr, vad).map_err(|e| format!("Speech model did not load: {e}"))?;
+    m.set_threads(threads());
+    Ok(m)
+}
+fn load_lid(file: &Path, vad: &Path) -> Result<lid::Model, String> {
+    let mut m = lid::Model::from_file(file).map_err(|e| format!("Language detector did not load: {e}"))?;
+    m.set_vad(&std::fs::read(vad).map_err(|e| e.to_string())?)?;
+    m.set_threads(threads());
     Ok(m)
 }
 
-fn dictate(m: &Models, id: u32, lang: &str, inbox: &mut Inbox, out: &impl Fn(Update)) -> Result<(), String> {
-    let mut d = Dictation::new(m, lang)?;
-    loop {
-        // Everything that waited goes in at once, or a slow start would show old words one after the other.
-        let (mut got, mut heard) = (inbox.next(id, true), Vec::new());
-        while let Got::Mine(Command::Audio(a)) = &got {
-            heard.extend_from_slice(a);
-            got = inbox.next(id, false);
+/// Looks for the language once this many seconds were spoken, and believes an answer that is this sure. As TinyASR's own page does it.
+const LOOKS: [(f32, f32); 5] = [(1.0, 0.85), (2.0, 0.75), (5.0, 0.6), (10.0, 0.6), (20.0, 0.6)];
+/// At the end the likeliest language is taken from here on: below, it is more often wrong than right.
+const LIKELY: f32 = 0.4;
+/// Another language than the one already believed needs to be this sure.
+const CHANGE: f32 = 0.8;
+/// Another language than all the choices is only spoken of when it is this sure.
+const MISSING: f32 = 0.75;
+
+/// Finds out which of the languages is spoken. Keeps the sound until it knows, so another model can hear it from the start.
+struct Listener<'m> { m: &'m lid::Model, codes: Vec<&'m str>, kept: Vec<f32>, look: usize, looked: usize, sure: bool }
+impl Listener<'_> {
+    fn over(&self) -> bool { self.look == LOOKS.len() }
+    fn seconds(&self) -> f32 { self.m.speech_ranges(&self.kept).map_or(0, |r| r.iter().map(|r| r.1 - r.0).sum::<usize>()) as f32 / RATE as f32 }
+    fn best(&self) -> Option<(usize, f32)> { self.m.detect(&self.kept, &self.codes).and_then(|(c, p)| Some((self.codes.iter().position(|x| *x == c)?, p))) }
+    /// More sound. The language, when it is sure of one.
+    fn hear(&mut self, audio: &[f32]) -> Option<usize> {
+        if self.over() { return None; }
+        self.kept.extend_from_slice(audio);
+        if self.kept.len() < self.looked + RATE / 2 || (self.kept.len() as f32) < LOOKS[self.look].0 * RATE as f32 { return None; }
+        self.looked = self.kept.len();
+        let spoken = self.seconds();
+        if spoken == 0.0 && self.kept.len() > 3 * RATE { self.kept.drain(..self.kept.len() - RATE); self.looked = RATE; return None; }
+        let mut found = None;
+        if spoken >= LOOKS[self.look].0 {
+            found = self.best().filter(|b| b.1 >= if self.sure { CHANGE } else { LOOKS[self.look].1 });
+            while !self.over() && LOOKS[self.look].0 <= spoken { self.look += 1; }
+            self.sure |= found.is_some();
+            // Sure, and with enough heard to stay so.
+            if self.sure && spoken >= 5.0 { self.look = LOOKS.len(); }
         }
-        if matches!(got, Got::Over | Got::Mine(Command::Cancel)) { return Ok(()); }
-        if !heard.is_empty() && let Some(u) = d.push(&heard)? { out(u); }
-        if matches!(got, Got::Mine(Command::Finish)) { out(Update::Done(d.finish())); return Ok(()); }
+        if self.kept.len() > 60 * RATE { self.look = LOOKS.len(); }
+        found.map(|f| f.0)
+    }
+    /// The language at the end, when it was not sure before.
+    fn end(&self) -> Option<usize> { if self.sure || self.over() || self.seconds() < 0.5 { None } else { self.best().filter(|b| b.1 >= LIKELY).map(|b| b.0) } }
+    fn missing(&self) -> Option<&'static langs::Lang> {
+        if self.sure || self.over() || self.seconds() < 1.0 { return None; }
+        let all: Vec<&str> = langs::LANGS.iter().map(|l| l.code).collect();
+        let l = self.m.detect(&self.kept, &all).filter(|b| b.1 >= MISSING).and_then(|b| langs::find(&b.0))?;
+        self.codes.iter().all(|c| langs::find(c).is_none_or(|c| c.language() != l.language())).then_some(l)
+    }
+}
+
+fn dictate(loaded: &mut Loaded, id: u32, job: &Job, inbox: &mut Inbox, out: &impl Fn(Update)) -> Result<(), String> {
+    if let (Some(file), None) = (&job.lid, &loaded.lid) { loaded.lid = Some(load_lid(file, &job.vad)?); }
+    let (mut now, mut ended) = (0, false);
+    let mut listener = loaded.lid.as_ref().filter(|_| job.lid.is_some()).map(|m| Listener { m, codes: job.choices.iter().map(|c| c.0.as_str()).collect(), kept: Vec::new(), look: 0, looked: 0, sure: false });
+    // Once around for each language it turns out to be.
+    'language: loop {
+        let (lang, asr) = job.choices.get(now).ok_or("No language is chosen")?;
+        if loaded.asr.as_ref().is_none_or(|l| l.0 != *asr) {
+            loaded.asr = None; // two at once would take twice the memory
+            loaded.asr = Some((asr.clone(), load(asr, &job.vad)?));
+        }
+        let mut d = Dictation::new(&loaded.asr.as_ref().unwrap().1, lang)?;
+        if let Some(l) = &listener && !l.kept.is_empty() { d.push(&l.kept)?; if !ended { out(d.text.live()); } }
+        loop {
+            // Everything that waited goes in at once, or a slow start would show old words one after the other.
+            let (mut got, mut heard) = (if ended { Got::Mine(Command::Finish) } else { inbox.next(id, true) }, Vec::new());
+            while let Got::Mine(Command::Audio(a)) = &got {
+                heard.extend_from_slice(a);
+                got = inbox.next(id, false);
+            }
+            if matches!(got, Got::Over | Got::Mine(Command::Cancel)) { return Ok(()); }
+            if !heard.is_empty() && let Some(u) = d.push(&heard)? { out(u); }
+            let end = matches!(got, Got::Mine(Command::Finish));
+            if let Some(l) = &mut listener && !ended {
+                let found = l.hear(&heard).or_else(|| if end { l.end() } else { None });
+                if let Some(i) = found {
+                    out(Update::Language(job.choices[i].0.clone()));
+                    if i != now { (now, ended) = (i, end); continue 'language; }
+                }
+            }
+            if end {
+                out(Update::Done(d.finish()));
+                if let Some(l) = listener.as_ref().and_then(Listener::missing) { out(Update::Missing(l)); }
+                return Ok(());
+            }
+        }
     }
 }
 
@@ -227,6 +313,11 @@ mod tests {
     fn words(s: &str) -> Vec<Word> { s.split(' ').filter(|w| !w.is_empty()).map(|w| Word { text: w.into(), start: 0.0, end: 0.0, join: false }).collect() }
     fn partial(open: &str, tail: &str) -> Event { Event::Partial { open: words(open), tail: words(tail) } }
 
+    fn job(codes: &[&str], auto: bool) -> Job {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../models");
+        Job { choices: codes.iter().map(|c| (c.to_string(), root.join(langs::find(c).unwrap().model.name))).collect(), vad: root.join("silero_vad.onnx"), lid: auto.then(|| root.join("tinylid.bin")) }
+    }
+
     #[test]
     fn live_text_is_replaced_and_committed_text_stays() {
         let mut t = Transcript::default();
@@ -258,9 +349,9 @@ mod tests {
     #[test]
     fn a_missing_model_is_said_and_the_engine_goes_on() {
         let (tx, rx) = channel();
-        let mut e = Engine::new(Files { asr: "none.tzf".into(), vad: "none.onnx".into() }, move |id, u| tx.send((id, u)).unwrap());
+        let mut e = Engine::new(move |id, u| tx.send((id, u)).unwrap());
         for want in 1..=2 {
-            let v = e.start("ar-MA", false);
+            let v = e.start(Job { choices: vec![("ar-MA".into(), "none.tzf".into())], vad: "none.onnx".into(), lid: None }, false);
             v.audio(vec![0.0; 100]);
             v.finish();
             let (id, u) = rx.recv_timeout(Duration::from_secs(5)).unwrap();
@@ -271,12 +362,11 @@ mod tests {
     #[test]
     #[ignore]
     fn a_late_cancel_does_not_touch_the_next_dictation() {
-        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../models");
         let (tx, rx) = channel();
-        let mut e = Engine::new(Files { asr: root.join("ar.tzf"), vad: root.join("silero_vad.onnx") }, move |id, u| tx.send((id, u)).unwrap());
-        let old = e.start("ar-MA", false);
+        let mut e = Engine::new(move |id, u| tx.send((id, u)).unwrap());
+        let old = e.start(job(&["ar-MA"], false), false);
         old.audio(vec![0.0; RATE]);
-        let new = e.start("ar-MA", false);
+        let new = e.start(job(&["ar-MA"], false), false);
         old.audio(vec![0.0; RATE]);
         old.cancel();
         new.audio(vec![0.0; RATE]);
@@ -287,16 +377,31 @@ mod tests {
     #[test]
     #[ignore]
     fn a_dictation_that_waits_loses_nothing_and_both_end() {
-        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../models");
         let (tx, rx) = channel();
-        let mut e = Engine::new(Files { asr: root.join("ar.tzf"), vad: root.join("silero_vad.onnx") }, move |id, u| tx.send((id, u)).unwrap());
-        let old = e.start("ar-MA", false);
-        let new = e.start("ar-MA", true);
+        let mut e = Engine::new(move |id, u| tx.send((id, u)).unwrap());
+        let old = e.start(job(&["ar-MA"], false), false);
+        let new = e.start(job(&["ar-MA"], false), true);
         new.audio(vec![0.0; RATE]);
         old.audio(vec![0.0; RATE]);
         new.finish();
         old.finish();
         let ends: Vec<_> = std::iter::from_fn(|| rx.recv_timeout(Duration::from_secs(3)).ok()).filter(|(_, u)| !matches!(u, Update::Live { .. })).collect();
         assert_eq!(ends, [(1, Update::Done(String::new())), (2, Update::Done(String::new()))]);
+    }
+    /// Needs both models, tinylid and a recording: WAV=speech.wav CODE=en cargo test --release hears_which -- --ignored --nocapture
+    #[test]
+    #[ignore]
+    fn hears_which_language_it_is_whatever_it_began_with() {
+        let (audio, code) = (read_wav(Path::new(&std::env::var("WAV").unwrap())).unwrap(), std::env::var("CODE").unwrap());
+        for (first, second) in [("ar-MA", "en"), ("en", "ar-MA")] {
+            let (tx, rx) = channel();
+            let mut e = Engine::new(move |_, u| tx.send(u).unwrap());
+            let v = e.start(job(&[first, second], true), false);
+            for a in audio.chunks(RATE / 50) { v.audio(a.to_vec()); std::thread::sleep(Duration::from_millis(5)); }
+            v.finish();
+            let all: Vec<_> = std::iter::from_fn(|| rx.recv_timeout(Duration::from_secs(5)).ok()).collect();
+            println!("{first}: {:?}", all.iter().filter(|u| !matches!(u, Update::Live { .. })).collect::<Vec<_>>());
+            assert!(all.contains(&Update::Language(code.clone())));
+        }
     }
 }

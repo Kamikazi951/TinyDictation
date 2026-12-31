@@ -1,6 +1,6 @@
 //! The window the text goes to, and how it gets there.
 use std::mem::size_of;
-use windows::{Win32::{Foundation::{HANDLE, HGLOBAL, HWND}, Security::{GetTokenInformation, TOKEN_ELEVATION, TOKEN_QUERY, TokenElevation}, System::{Com::{CLSCTX_INPROC_SERVER, COINIT_MULTITHREADED, CoCreateInstance, CoInitializeEx, CoUninitialize}, DataExchange::{CloseClipboard, EmptyClipboard, OpenClipboard, SetClipboardData}, Memory::{GMEM_MOVEABLE, GlobalAlloc, GlobalLock, GlobalUnlock}, Ole::CF_UNICODETEXT, Threading::{GetCurrentProcess, OpenProcess, OpenProcessToken, PROCESS_QUERY_LIMITED_INFORMATION}}, UI::{Accessibility::{CUIAutomation, IUIAutomation}, Input::KeyboardAndMouse::{GetAsyncKeyState, INPUT, INPUT_0, INPUT_KEYBOARD, KEYBDINPUT, KEYEVENTF_KEYUP, KEYEVENTF_UNICODE, SendInput, VIRTUAL_KEY}, WindowsAndMessaging::GetWindowThreadProcessId}}, core::{Owned, Result}};
+use windows::{Win32::{Foundation::{HANDLE, HGLOBAL, HWND}, Security::{GetTokenInformation, TOKEN_ELEVATION, TOKEN_QUERY, TokenElevation}, System::{Com::{CLSCTX_INPROC_SERVER, COINIT_MULTITHREADED, CoCreateInstance, CoInitializeEx, CoUninitialize}, DataExchange::{CloseClipboard, EmptyClipboard, GetClipboardData, OpenClipboard, SetClipboardData}, Memory::{GMEM_MOVEABLE, GlobalAlloc, GlobalLock, GlobalSize, GlobalUnlock}, Ole::CF_UNICODETEXT, Threading::{GetCurrentProcess, OpenProcess, OpenProcessToken, PROCESS_QUERY_LIMITED_INFORMATION}}, UI::{Accessibility::{CUIAutomation, IUIAutomation}, Input::KeyboardAndMouse::{GetAsyncKeyState, INPUT, INPUT_0, INPUT_KEYBOARD, KEYBDINPUT, KEYEVENTF_KEYUP, KEYEVENTF_UNICODE, SendInput, VIRTUAL_KEY}, WindowsAndMessaging::GetWindowThreadProcessId}}, core::{Owned, Result}};
 
 pub fn down(key: VIRTUAL_KEY) -> bool { unsafe { GetAsyncKeyState(key.0 as i32) < 0 } }
 /// Typing while one of these is held would press shortcuts in the other program.
@@ -86,6 +86,25 @@ pub fn copy(owner: HWND, text: &str) -> bool {
         })();
         let _ = CloseClipboard();
         done.is_ok()
+    }
+}
+
+/// The text in the clipboard, if there is one.
+pub fn paste(owner: HWND) -> Option<String> {
+    // SAFETY: the memory belongs to Windows and is read only while it is locked, up to its size.
+    unsafe {
+        OpenClipboard(Some(owner)).ok()?;
+        let s = GetClipboardData(CF_UNICODETEXT.0 as u32).ok().and_then(|h| {
+            let m = HGLOBAL(h.0);
+            let p = GlobalLock(m) as *const u16;
+            if p.is_null() { return None; }
+            let all = std::slice::from_raw_parts(p, GlobalSize(m) / 2);
+            let s = String::from_utf16_lossy(&all[..all.iter().position(|c| *c == 0).unwrap_or(all.len())]);
+            let _ = GlobalUnlock(m);
+            Some(s)
+        });
+        let _ = CloseClipboard();
+        s
     }
 }
 

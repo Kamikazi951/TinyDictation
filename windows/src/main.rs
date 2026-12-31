@@ -1,18 +1,23 @@
 #![cfg_attr(not(test), windows_subsystem = "windows")]
 //! Hold the key, speak, let go: the text is typed where the cursor is.
+mod doc;
+mod fetch;
 mod gfx;
+mod list;
 mod mic;
 mod overlay;
 mod panel;
 mod settings;
 mod target;
-use dictation_core::{Engine, Files, Update};
+use dictation_core::{Engine, Job, Update, langs::{self, AUTO, LID, VAD}};
+use doc::Doc;
+use list::{Kind, List};
 use mic::Mic;
-use overlay::{CLICKED, Mode, Overlay, Part, Scene};
+use overlay::{Ear, INPUT, Mode, Move, Overlay, Part, Scene};
 use panel::{Panel, Row};
-use settings::{ALT, CTRL, LANGUAGES, SHIFT, Settings, THEMES, WIN};
+use settings::{ALT, CTRL, SHIFT, Settings, WIN};
 use std::{cell::RefCell, path::PathBuf, sync::{Mutex, atomic::{AtomicU32, Ordering::Relaxed}}, time::{Duration, Instant}};
-use windows::{Win32::{Foundation::{ERROR_ALREADY_EXISTS, GetLastError, HINSTANCE, HWND, LPARAM, LRESULT, POINT, RECT, WPARAM}, System::{LibraryLoader::GetModuleHandleW, RemoteDesktop::{NOTIFY_FOR_THIS_SESSION, WTSRegisterSessionNotification}, Threading::CreateMutexW}, UI::{HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext}, Input::KeyboardAndMouse::{HOT_KEY_MODIFIERS, MOD_NOREPEAT, RegisterHotKey, TME_LEAVE, TRACKMOUSEEVENT, TrackMouseEvent, UnregisterHotKey, VIRTUAL_KEY, VK_BACK, VK_ESCAPE}, Shell::{NIF_ICON, NIF_INFO, NIF_MESSAGE, NIF_TIP, NIM_ADD, NIM_DELETE, NIM_MODIFY, NOTIFYICONDATAW, Shell_NotifyIconW}, WindowsAndMessaging::*}}, core::{PCWSTR, w}};
+use windows::{Win32::{Foundation::{ERROR_ALREADY_EXISTS, GetLastError, HINSTANCE, HWND, LPARAM, LRESULT, POINT, RECT, WPARAM}, System::{LibraryLoader::GetModuleHandleW, RemoteDesktop::{NOTIFY_FOR_THIS_SESSION, WTSRegisterSessionNotification}, Threading::CreateMutexW}, UI::{HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext}, Input::KeyboardAndMouse::{HOT_KEY_MODIFIERS, MOD_NOREPEAT, RegisterHotKey, TME_LEAVE, TRACKMOUSEEVENT, TrackMouseEvent, UnregisterHotKey, VIRTUAL_KEY, VK_BACK, VK_ESCAPE, VK_LBUTTON, VK_RETURN}, Shell::{NIF_ICON, NIF_INFO, NIF_MESSAGE, NIF_TIP, NIM_ADD, NIM_DELETE, NIM_MODIFY, NOTIFYICONDATAW, Shell_NotifyIconW}, WindowsAndMessaging::*}}, core::{PCWSTR, w}};
 
 const TRAY: u32 = WM_APP + 1;
 /// The engine said something: see `MAIL`.
@@ -29,6 +34,8 @@ const MIC_GONE: u32 = WM_APP + 6;
 const OPEN_NOW: u32 = WM_APP + 7;
 /// A button of a deck asks or tells something, see `App::deck`. deck/src/main.rs knows this number.
 const DECK: u32 = WM_APP + 8;
+/// A language came, or did not: see `FETCHED`.
+const GOT: u32 = WM_APP + 9;
 const KEY: i32 = 1;
 const CANCEL_KEY: i32 = 2;
 /// Esc with Ctrl and Shift held belongs to Windows (Task Manager), so while the keys are down Backspace cancels.
@@ -46,6 +53,8 @@ const OPEN: usize = 3;
 const TAP: Duration = Duration::from_millis(300);
 /// A dictation begun with a tap ends by itself after this long without new words.
 const FORGOTTEN: Duration = Duration::from_secs(60);
+/// After a press on Enter or a click, the window that gets the text needs a moment to have the keyboard again.
+const BACK: Duration = Duration::from_millis(400);
 /// How long the other program may take to say whether the cursor is in a password field.
 const ANSWER: Duration = Duration::from_millis(1500);
 /// The drawing objects stay this long after the last use.
@@ -55,6 +64,7 @@ const TAKEN: &str = "Another program uses these keys. Choose others.";
 const PANEL_CLASS: PCWSTR = w!("TinyDictationSettings");
 
 static MAIL: Mutex<Vec<(u32, Update)>> = Mutex::new(Vec::new());
+static FETCHED: Mutex<Vec<(String, Result<(), String>)>> = Mutex::new(Vec::new());
 static TASKBAR: AtomicU32 = AtomicU32::new(0);
 thread_local! { static APP: RefCell<Option<App>> = const { RefCell::new(None) }; }
 
@@ -63,28 +73,34 @@ enum Phase {
     Listening { mic: Mic, since: Instant, held: bool, news: Instant },
     /// The key is up; the last words are on their way.
     Finishing,
+    /// The microphone is closed and the user edits the text.
+    Paused,
     /// The text is ready, and waits until the user has let go of Ctrl and Shift and the field is known to be no password.
-    Typing { text: String, since: Instant, clear: bool },
+    /// `asked` once the window that gets it has the keyboard and was asked about that.
+    Typing { since: Instant, asked: bool, clear: bool },
     /// The text could not be typed: a click copies it.
     Stuck { since: Instant },
     Notice { since: Instant },
 }
 
-/// `first` to `id` are the dictations that count: the user can speak on while the last words of the one before still come.
-/// `before` is the text of those that are done, and is typed together with the last one.
-struct App { window: HWND, engine: Engine, wav: Option<PathBuf>, overlay: Option<Overlay>, phase: Phase, id: u32, first: u32, before: String, eating: bool, target: HWND, scene: Scene, last: String, used: Instant, smooth: bool, settings: Settings, panel: Option<Panel>, /// Why the shortcut does not work, if so.
+/// `doc` is the text so far. The user can speak on while the last words of the piece before still come, and with `editing` also change it by hand.
+struct App { window: HWND, engine: Engine, wav: Option<PathBuf>, overlay: Option<Overlay>, phase: Phase, id: u32, doc: Doc, editing: bool, /// The last thing the user did while editing.
+    touched: Instant, /// Where the mouse button went down.
+    pressed: Option<Part>, /// The first half of a character that comes in two.
+    half: Option<u16>, ear: Ear, tock: Instant, eating: bool, target: HWND, scene: Scene, last: String, used: Instant, smooth: bool, settings: Settings, /// The language to use as soon as it has come.
+    wish: Option<String>, panel: Option<Panel>, /// Why the shortcut does not work, if so.
     trouble: Option<String>, beat: u32, /// The button of a deck is down; when we last heard so.
     deck: Option<Instant> }
 
 impl App {
     fn key(&mut self) {
         if self.settings.mods & ALT != 0 { target::not_alt_alone(); }
-        match &mut self.phase {
-            Phase::Listening { .. } => { self.listening_ends(); self.hold_keys(); }
+        match &self.phase {
+            Phase::Listening { .. } => { self.listening_ends(); self.hold_keys(); if self.editing { self.no_escape(); } }
+            Phase::Paused => self.start(true),
             // shortcut: a press in another window waits for nothing and is lost while the last text is on its way, keep a target per dictation if that bites.
             Phase::Finishing | Phase::Typing { .. } if unsafe { GetForegroundWindow() } != self.target => {}
-            Phase::Finishing => self.start(true),
-            Phase::Typing { text, .. } => { self.before = format!("{text} "); self.start(true); }
+            Phase::Finishing | Phase::Typing { .. } => self.start(true),
             Phase::Idle | Phase::Stuck { .. } | Phase::Notice { .. } => self.start(false),
         }
     }
@@ -97,35 +113,53 @@ impl App {
             _ => if let Some(d) = &mut self.deck { *d = Instant::now(); }, // the plugin is still there, so the button is still down
         }
         1 << 16 | match &self.phase {
-            Phase::Listening { .. } => 1 | ((overlay::loud(self.scene.level) * 255.0) as usize) << 8,
+            Phase::Listening { .. } => 1 | ((self.ear.voice * 255.0) as usize) << 8,
             Phase::Finishing | Phase::Typing { .. } => 2,
             Phase::Stuck { .. } => 3,
             Phase::Notice { .. } if self.scene.warning => 3,
-            Phase::Notice { .. } | Phase::Idle => 0,
+            Phase::Notice { .. } | Phase::Idle | Phase::Paused => 0,
         }
     }
-    /// `on` when the text before belongs to it.
+    /// What to recognize with, from what is on this PC. None when the language has not been downloaded.
+    fn job(&self) -> Option<Job> {
+        let auto = self.settings.lang == AUTO;
+        let some = if auto { self.settings.candidates() } else { langs::find(&self.settings.lang).into_iter().collect() };
+        let choices: Vec<_> = some.into_iter().filter_map(|l| Some((l.code.to_string(), fetch::path(l.model)?))).collect();
+        (!choices.is_empty()).then_some(())?;
+        Some(Job { choices, vad: fetch::path(&VAD)?, lid: if auto { fetch::path(&LID) } else { None } })
+    }
+    /// `on` when it goes into the text that is there.
     fn start(&mut self, on: bool) {
         if !on {
             self.target = unsafe { GetForegroundWindow() };
-            self.scene = Scene::default();
+            (self.scene, self.doc, self.editing) = (Scene::default(), Doc::default(), false);
             self.capsule(self.target);
             // There we could neither type nor see that the key is up, and the microphone would stay open.
             if target::out_of_reach(self.target) { return self.notice("This program runs as administrator, I cannot type here"); }
-            self.before.clear();
         }
+        let Some(job) = self.job() else { if on { return say(self.window, "Get a language in the settings first."); } return self.notice("Get a language in the settings first"); };
         self.scene.mode = Mode::Opening;
         self.hold_keys();
         self.beat(FRAME);
-        let voice = self.engine.start(&self.settings.lang, on);
+        let voice = self.engine.start(job, on);
         self.id = voice.id;
-        if !on { self.first = self.id; }
+        self.doc.begin(self.id);
         let (none, gone) = (self.poster(NO_MIC), self.poster(MIC_GONE));
         let mic = Mic::start(voice, self.settings.mic.clone(), self.wav.clone(), move |heard| if heard { gone() } else { none() });
-        let password = self.poster(PASSWORD);
-        std::thread::spawn(move || if target::in_password_field() { password() });
+        if !self.editing {
+            let password = self.poster(PASSWORD);
+            std::thread::spawn(move || if target::in_password_field() { password() });
+        }
         self.phase = Phase::Listening { mic, since: Instant::now(), held: true, news: Instant::now() };
+        self.sync();
         self.draw();
+    }
+    /// Shows the text as it is now.
+    fn sync(&mut self) {
+        let show = self.settings.live || self.editing;
+        self.scene.text = if show { self.doc.text().into() } else { String::new() };
+        self.scene.unsure = if show { self.doc.unsure() } else { 0..0 };
+        self.scene.caret = self.editing.then(|| (self.doc.anchor(), self.doc.caret()));
     }
     fn mods(&self) -> HOT_KEY_MODIFIERS { HOT_KEY_MODIFIERS(self.settings.mods) }
     /// The shortcut itself. False when another program has it.
@@ -161,43 +195,164 @@ impl App {
     fn draw(&mut self) -> bool {
         match self.overlay.as_mut().map(|o| o.show(&self.scene, self.smooth)) {
             Some(Ok(on)) => on,
-            Some(Err(_)) => { self.overlay = None; false } // the graphics driver restarted, say
+            Some(Err(_)) => { // the graphics driver restarted, say
+                self.overlay = None;
+                if self.editing { self.give_up(); }
+                false
+            }
             None => false,
         }
     }
     fn engine_said(&mut self, id: u32, u: Update) {
-        if id < self.first || id > self.id || !matches!(self.phase, Phase::Listening { .. } | Phase::Finishing) { return; }
         match u {
+            Update::Language(code) => { if self.settings.heard != code { self.settings.heard = code; self.settings.save(); } return; }
+            Update::Missing(l) => return say(self.window, &format!("That sounded like {}. You can add it in the settings, under Language.", l.language())),
+            _ if !self.doc.has(id) || !matches!(self.phase, Phase::Listening { .. } | Phase::Paused | Phase::Finishing) => return,
             Update::Live { sure, unsure } => {
-                if self.settings.live { (self.scene.sure, self.scene.unsure) = (format!("{}{sure}", self.before), unsure); }
+                self.doc.say(id, &sure, &unsure);
                 if let Phase::Listening { news, .. } = &mut self.phase { *news = Instant::now(); }
             }
-            Update::Done(text) if id < self.id => {
-                if !text.trim().is_empty() { self.before += &text; self.before.push(' '); }
-                if self.settings.live { (self.scene.sure, self.scene.unsure) = (self.before.clone(), String::new()); }
-            }
-            Update::Done(text) => {
-                let text = format!("{}{text}", self.before).trim_end().to_string();
-                if text.trim().is_empty() { return self.notice("I heard nothing"); }
-                self.last.clone_from(&text);
-                self.scene = Scene { mode: Mode::Working, sure: if self.settings.live { text.clone() } else { String::new() }, ..Default::default() };
-                self.phase = Phase::Typing { text, since: Instant::now(), clear: false };
-                let (password, clear) = (self.poster(PASSWORD), self.poster(CLEAR)); // the cursor may have moved since the start
-                std::thread::spawn(move || if target::in_password_field() { password() } else { clear() });
-            }
-            Update::Failed(why) if id == self.id => self.failed(&why),
-            Update::Failed(_) => {}
+            Update::Done(text) => { self.doc.say(id, &text, ""); self.doc.done(id); }
+            Update::Failed(why) => return self.failed(id, &why),
         }
+        self.sync();
+        self.settle();
     }
-    /// What was said before it failed can still be copied.
-    fn failed(&mut self, why: &str) {
-        if self.before.is_empty() { return self.notice(why); }
-        self.last = self.before.trim_end().into();
+    /// Once every piece has come and nobody edits, the text goes where it belongs.
+    fn settle(&mut self) {
+        if !matches!(self.phase, Phase::Finishing) || self.doc.waits() { return; }
+        let text = self.doc.text().trim();
+        if text.is_empty() { return self.notice("I heard nothing"); }
+        self.last = text.into();
+        self.scene.mode = Mode::Working;
+        self.phase = Phase::Typing { since: Instant::now(), asked: false, clear: false };
+        self.ask();
+    }
+    /// Gives the keyboard back to the window that gets the text, if it was here, and asks it what it has there.
+    fn ask(&mut self) {
+        let here = self.overlay.as_ref().is_some_and(Overlay::focused);
+        // Held down, Enter would go on in the other program and send the text half typed.
+        if here && (target::down(VK_RETURN) || target::down(VK_LBUTTON)) { return; }
+        if here { unsafe { let _ = SetForegroundWindow(self.target); } }
+        self.phase = Phase::Typing { since: Instant::now(), asked: true, clear: false };
+        let (password, clear) = (self.poster(PASSWORD), self.poster(CLEAR)); // the cursor may have moved since the start
+        std::thread::spawn(move || { if here { std::thread::sleep(BACK / 4); } if target::in_password_field() { password() } else { clear() } });
+    }
+    /// What was said before it failed can still be used.
+    fn failed(&mut self, id: u32, why: &str) {
+        self.doc.done(id);
+        if self.editing {
+            if id == self.id { self.listening_ends(); }
+            self.sync();
+            return say(self.window, why);
+        }
+        if self.doc.text().trim().is_empty() { return self.notice(why); }
+        self.give_up();
+    }
+    /// The text cannot be typed now, but it can be copied.
+    fn give_up(&mut self) {
+        self.last = self.doc.text().trim().into();
         self.stuck();
+    }
+
+    /// Stops the microphone and lets the user change the text, from this place on.
+    fn edit(&mut self, at: usize) {
+        self.listening_ends();
+        (self.phase, self.editing, self.touched) = (Phase::Paused, true, Instant::now());
+        self.no_escape(); // here the key comes to us anyway
+        self.doc.go(at, false);
+        if let Some(o) = &self.overlay { o.focus(); }
+        self.sync();
+    }
+    /// The text is as it should be.
+    fn edited(&mut self) {
+        self.editing = false;
+        self.listening_ends();
+        self.phase = Phase::Finishing;
+        self.doc.go(usize::MAX, false);
+        self.sync();
+        if self.doc.text().trim().is_empty() && !self.doc.waits() { return self.idle(); }
+        self.settle();
+    }
+    /// The mouse and the keyboard over the pill and the text.
+    fn input(&mut self, msg: u32, key: u32, l: LPARAM) {
+        let Some(o) = &mut self.overlay else { return };
+        let at = |o: &Overlay| o.text_at(l.0 as i16 as i32, (l.0 >> 16) as i16 as i32);
+        match msg {
+            WM_LBUTTONDOWN | WM_LBUTTONDBLCLK => {
+                self.pressed = o.under();
+                if self.pressed != Some(Part::Card) || !matches!(self.phase, Phase::Listening { .. } | Phase::Finishing | Phase::Paused) { return; }
+                let Some(at) = at(o) else { return };
+                if !self.editing || msg == WM_LBUTTONDOWN && key & 4 == 0 { return self.edit(at); } // 4: with Shift
+                if msg == WM_LBUTTONDBLCLK { self.doc.select(self.doc.word(at)); self.pressed = None; } else { self.doc.go(at, true); }
+            }
+            WM_MOUSEMOVE => { if self.editing && self.pressed == Some(Part::Card) && let Some(at) = at(o) { self.doc.go(at, true); } }
+            WM_LBUTTONUP => { let p = o.under(); if self.pressed.take() == p && let Some(p) = p { return self.clicked(p); } }
+            WM_MOUSEWHEEL if self.editing => o.wheel((key >> 16) as i16 as f32 / 120.0),
+            WM_KEYDOWN if self.editing => return self.edit_key(key),
+            WM_CHAR if self.editing => {
+                let unit = key as u16;
+                let s = match (self.half.take(), unit) {
+                    (_, 0xd800..=0xdbff) => { self.half = Some(unit); return; }
+                    (Some(first), 0xdc00..=0xdfff) => String::from_utf16_lossy(&[first, unit]),
+                    _ => String::from_utf16_lossy(&[unit]),
+                };
+                if s.chars().any(char::is_control) { return; }
+                self.listening_ends();
+                self.doc.write(&s);
+            }
+            _ => return,
+        }
+        self.touched = Instant::now();
+        self.sync();
+    }
+    fn edit_key(&mut self, key: u32) {
+        let held = |k: u32| target::down(VIRTUAL_KEY(k as u16));
+        let (shift, ctrl) = (held(0x10), held(0x11) && !held(0x12)); // with Alt it is AltGr, which writes letters
+        let Some(o) = &self.overlay else { return };
+        let (d, at) = (&self.doc, self.doc.caret());
+        let how = match key { 0x25 => Some(Move::Left), 0x27 => Some(Move::Right), 0x26 => Some(Move::Up), 0x28 => Some(Move::Down), 0x24 => Some(Move::Home), 0x23 => Some(Move::End), _ => None };
+        let on = (how == Some(Move::Left)) == o.right_to_left(); // the way the text runs
+        let end = d.text().len();
+        let to = match how {
+            Some(Move::Left | Move::Right) if ctrl => Some(if on { d.word_on(at) } else { d.word_back(at) }),
+            // An arrow first only ends the selection, at that side.
+            Some(Move::Left | Move::Right) if !shift && !d.selection().is_empty() => Some(if on { d.selection().end } else { d.selection().start }),
+            Some(Move::Home) if ctrl => Some(0),
+            Some(Move::End) if ctrl => Some(end),
+            Some(how) => o.moved(at, how),
+            None => None,
+        };
+        // Up to where Backspace and Delete take away.
+        let away = match key {
+            0x08 if ctrl => Some(d.word_back(at)),
+            0x08 => Some(d.text()[..at].char_indices().next_back().map_or(0, |c| c.0)),
+            0x2e if ctrl => Some(d.word_on(at)),
+            0x2e => o.moved(at, Move::On),
+            _ => None,
+        };
+        if to.is_none() && away.is_none() && !matches!(key, 0x0d | 0x1b) && !(ctrl && matches!(key, 0x41 | 0x43 | 0x56 | 0x58 | 0x5a)) { return; }
+        self.listening_ends();
+        let picked = self.doc.text()[self.doc.selection()].to_string();
+        match key {
+            0x0d => return self.edited(),
+            0x1b => return self.idle(),
+            _ if to.is_some() => self.doc.go(to.unwrap(), shift),
+            _ if away.is_some() => { if picked.is_empty() { self.doc.go(away.unwrap(), true); } self.doc.write(""); }
+            0x41 => self.doc.select(0..end),
+            0x43 | 0x58 if picked.is_empty() => {}
+            0x43 => { target::copy(self.window, &picked); }
+            0x58 => if target::copy(self.window, &picked) { self.doc.write(""); },
+            0x56 => if let Some(s) = target::paste(self.window) { self.doc.write(&s); },
+            _ => self.doc.undo(),
+        }
+        self.touched = Instant::now();
+        self.sync();
     }
     /// Says it in the capsule, for a moment. Whatever ran is over.
     fn notice(&mut self, text: &str) {
         self.no_escape();
+        self.editing = false;
         self.scene = Scene { mode: Mode::Label, label: text.into(), warning: true, ..Default::default() };
         self.phase = Phase::Notice { since: Instant::now() };
         self.beat(FRAME);
@@ -205,8 +360,12 @@ impl App {
     fn no_escape(&self) { for id in [CANCEL_KEY, CANCEL_HELD] { unsafe { let _ = UnregisterHotKey(Some(self.window), id); } } }
     fn idle(&mut self) {
         if let Phase::Listening { mic, .. } = &self.phase { mic.cancel(); }
-        // Only the part spoken last is thrown away; the one before it can still be copied.
-        if matches!(self.phase, Phase::Listening { .. } | Phase::Finishing) && !self.before.is_empty() { self.last = self.before.trim_end().into(); }
+        // Only the piece spoken last is thrown away; what was there before, or was edited, can still be copied.
+        if matches!(self.phase, Phase::Listening { .. } | Phase::Finishing | Phase::Paused) {
+            if !self.editing { self.doc.say(self.id, "", ""); }
+            if !self.doc.text().trim().is_empty() { self.last = self.doc.text().trim().into(); }
+        }
+        (self.editing, self.scene.caret) = (false, None);
         self.id = 0; // nothing that still comes counts
         self.no_escape();
         self.phase = Phase::Idle;
@@ -216,6 +375,7 @@ impl App {
     }
     fn tick(&mut self) {
         let key = VIRTUAL_KEY(self.settings.key as u16);
+        let dt = std::mem::replace(&mut self.tock, Instant::now()).elapsed().as_secs_f32().min(0.1);
         let down = target::down(key) || self.deck.is_some_and(|d| d.elapsed() < Duration::from_secs(1));
         if self.eating && !target::down(key) {
             self.eating = false;
@@ -223,6 +383,7 @@ impl App {
         }
         // With Ctrl and Shift held Windows opens Task Manager for it, but nobody wants the text any more.
         if matches!(self.phase, Phase::Listening { .. } | Phase::Finishing) && target::down(VK_ESCAPE) { return self.idle(); }
+        if !self.editing && !matches!(self.phase, Phase::Typing { .. }) && !target::down(VK_ESCAPE) && !target::down(VK_LBUTTON) && self.overlay.as_ref().is_some_and(Overlay::focused) { unsafe { let _ = SetForegroundWindow(self.target); } }
         match &mut self.phase {
             Phase::Idle => {
                 if self.draw() || self.eating { return; }
@@ -231,22 +392,28 @@ impl App {
             }
             Phase::Listening { mic, since, held, news } => {
                 self.scene.mode = if mic.level().is_some() { Mode::Listening } else { Mode::Opening };
-                self.scene.level = mic.level().unwrap_or(0.0);
-                self.scene.buttons = !*held;
-                if !*held && news.elapsed() > FORGOTTEN { mic.finish(); self.phase = Phase::Finishing; return; }
-                if *held && !down {
-                    *held = false;
-                    if since.elapsed() >= TAP { mic.finish(); self.phase = Phase::Finishing; }
-                }
+                if let Some(l) = mic.level() { self.ear.hear(l, dt); }
+                self.scene.voice = self.ear.voice;
+                self.scene.buttons = !*held || self.editing;
+                let mut over = !*held && news.elapsed() > FORGOTTEN;
+                if *held && !down { *held = false; over |= since.elapsed() >= TAP; }
+                if over { self.listening_ends(); }
+            }
+            Phase::Paused => {
+                self.scene.mode = Mode::Paused;
+                if self.touched.elapsed() > FORGOTTEN { self.give_up(); }
             }
             Phase::Finishing => self.scene.mode = Mode::Working,
-            Phase::Typing { text, since, clear } => {
+            Phase::Typing { asked: false, since, .. } => if since.elapsed() > Duration::from_secs(5) { self.stuck(); } else { self.ask(); },
+            Phase::Typing { since, clear, .. } => {
                 let waited = since.elapsed();
                 if !target::modifiers_down() && *clear {
-                    let text = format!("{text} "); // so the next dictation does not stick to this one
                     let same = unsafe { GetForegroundWindow() } == self.target;
-                    if same && !target::ours(self.target) && !target::out_of_reach(self.target) && target::type_text(&text) { return self.idle(); }
-                    self.stuck();
+                    if same || waited > BACK {
+                        let text = format!("{} ", self.last); // so the next dictation does not stick to this one
+                        if same && !target::ours(self.target) && !target::out_of_reach(self.target) && target::type_text(&text) { return self.idle(); }
+                        self.stuck();
+                    }
                 } else if waited > if *clear { Duration::from_secs(5) } else { ANSWER } { self.stuck(); }
             }
             Phase::Stuck { since } => {
@@ -254,13 +421,14 @@ impl App {
             }
             Phase::Notice { since } => if since.elapsed() > Duration::from_millis(2200) { return self.idle(); },
         }
-        let clicks = matches!(self.phase, Phase::Listening { .. } | Phase::Stuck { .. });
+        let clicks = matches!(self.phase, Phase::Listening { .. } | Phase::Finishing | Phase::Paused | Phase::Stuck { .. });
         if let Some(o) = &mut self.overlay { o.follow_mouse(clicks); }
         self.draw();
     }
     fn stuck(&mut self) {
         self.no_escape();
-        self.scene = Scene { mode: Mode::Label, sure: self.last.clone(), label: "Click to copy".into(), warning: true, ..Default::default() };
+        self.editing = false;
+        self.scene = Scene { mode: Mode::Label, text: self.last.clone(), label: "Click to copy".into(), warning: true, ..Default::default() };
         self.phase = Phase::Stuck { since: Instant::now() };
     }
     fn copy_last(&mut self) {
@@ -272,15 +440,22 @@ impl App {
         }
         if target::copy(self.window, &self.last) { self.notice("Copied"); self.scene.warning = false; } else { self.notice("The clipboard is busy. Try again."); }
     }
-    fn clicked(&mut self) {
-        match (&self.phase, self.overlay.as_ref().and_then(Overlay::under)) {
+    fn clicked(&mut self, part: Part) {
+        match (&self.phase, part) {
             (Phase::Stuck { .. }, _) => self.copy_last(),
-            (Phase::Listening { .. }, Some(Part::Cancel)) => self.idle(),
-            (Phase::Listening { .. }, Some(Part::Done)) => self.listening_ends(),
+            (Phase::Listening { .. } | Phase::Paused, Part::Cancel) => self.idle(),
+            (Phase::Listening { .. } | Phase::Paused, Part::Done) => self.edited(),
+            (Phase::Paused, Part::Rest) => self.start(true),
+            (Phase::Listening { .. }, Part::Rest) if self.editing => self.listening_ends(),
             _ => {}
         }
     }
-    fn listening_ends(&mut self) { if let Phase::Listening { mic, .. } = &self.phase { mic.finish(); self.phase = Phase::Finishing; } }
+    fn listening_ends(&mut self) {
+        let Phase::Listening { mic, .. } = &self.phase else { return };
+        mic.finish();
+        self.phase = if self.editing { Phase::Paused } else { Phase::Finishing };
+        if self.editing { self.no_escape(); self.touched = Instant::now(); }
+    }
 
     fn open_panel(&mut self) {
         if self.panel.is_none() {
@@ -338,6 +513,51 @@ impl App {
     }
     fn save(&mut self) {
         if !self.settings.save() { say(self.window, "The settings could not be saved."); }
+        self.show_panel();
+    }
+
+    fn close_list(&mut self) { if let Some(l) = self.panel.as_mut().and_then(|p| p.list.as_mut()) { l.closing = true; } self.show_panel(); }
+    /// Something is done with the open list, which then shows it. None when there is no list.
+    fn list<R>(&mut self, f: impl FnOnce(&mut List, &Settings) -> R) -> Option<R> {
+        let r = f(self.panel.as_mut()?.list.as_mut().filter(|l| !l.closing)?, &self.settings);
+        self.show_panel();
+        Some(r)
+    }
+    /// An item of the list was chosen.
+    fn pick(&mut self, i: usize) {
+        let Some((row, item)) = self.list(|l, _| l.items.get(i).map(|x| (l.row, x.clone()))).flatten() else { return };
+        match (row, item.kind) {
+            (_, Kind::Head) => return,
+            (_, Kind::More) => { self.list(|l, s| l.enter(s, langs::find(&item.key).map(|x| x.language()))); return; }
+            (Row::Theme, _) => self.settings.theme = item.key,
+            (Row::Mic, _) => (self.settings.mic, self.settings.mic_name) = (item.key, item.name),
+            _ => {
+                if !fetch::missing(&item.key).is_empty() { self.fetch(&item.key); return self.show_panel(); }
+                self.settings.choose_language(&item.key);
+                self.wish = None;
+            }
+        }
+        self.save();
+        self.close_list();
+    }
+    /// Downloads a language. With `AUTO` on it then belongs to those it knows; else it is used as soon as it is there.
+    fn fetch(&mut self, code: &str) {
+        self.wish = Some(code.into());
+        let to = self.window.0 as isize;
+        for code in [Some(code), Some(AUTO).filter(|a| self.settings.lang == *a && code != *a && !fetch::missing(a).is_empty())].into_iter().flatten() {
+            let of = code.to_string();
+            fetch::begin(code, move |r| { FETCHED.lock().unwrap().push((of, r)); post(to, GOT, 0); });
+        }
+    }
+    fn fetched(&mut self, code: String, r: Result<(), String>) {
+        let wish = self.wish.as_deref() == Some(&code);
+        if wish { self.wish = None; }
+        match r {
+            Err(why) => say(self.window, &why),
+            Ok(()) if self.settings.lang == AUTO => { self.settings.keep_kind(&code); self.settings.save(); }
+            Ok(()) => if wish { self.settings.choose_language(&code); self.settings.save(); },
+        }
+        self.list(|l, s| l.fill(s));
         self.show_panel();
     }
 }
@@ -426,11 +646,12 @@ unsafe extern "system" fn proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRE
         WM_TIMER if wp.0 == TICK => { with(App::tick); }
         WM_TIMER => add_tray(h),
         ENGINE => { let mail = std::mem::take(&mut *MAIL.lock().unwrap()); with(|a| for (id, u) in mail { a.engine_said(id, u); }); }
-        NO_MIC => { with(|a| if a.id == id { a.failed("No sound from the microphone") }); }
+        NO_MIC => { with(|a| if a.id == id { a.failed(id, "No sound from the microphone") }); }
         MIC_GONE => { with(|a| if a.id == id { a.listening_ends() }); }
-        CLEAR => { with(|a| if a.id == id && let Phase::Typing { clear, .. } = &mut a.phase { *clear = true }); }
+        CLEAR => { with(|a| if a.id == id && let Phase::Typing { clear, .. } = &mut a.phase { *clear = true; if a.settings.copy { target::copy(a.window, &a.last); } }); }
         PASSWORD => { with(|a| if a.id == id && !matches!(a.phase, Phase::Idle) { if matches!(a.phase, Phase::Typing { .. }) { a.last.clear(); } a.idle(); a.notice("Password field: I am not listening"); }); }
-        CLICKED => { with(App::clicked); }
+        GOT => { let all = std::mem::take(&mut *FETCHED.lock().unwrap()); with(|a| for (code, r) in all { a.fetched(code, r); }); }
+        m if (INPUT..INPUT + 0x400).contains(&m) => { with(|a| a.input(m - INPUT, wp.0 as u32, lp)); }
         m if m != 0 && m == TASKBAR.load(Relaxed) => add_tray(h), // Explorer started, or restarted
         _ => return unsafe { DefWindowProcW(h, msg, wp, lp) },
     }
@@ -440,30 +661,17 @@ unsafe extern "system" fn proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRE
 /// Which of our four modifiers are down.
 fn held() -> u32 { [(ALT, 0x12), (CTRL, 0x11), (SHIFT, 0x10), (WIN, 0x5b), (WIN, 0x5c)].into_iter().filter(|k| target::down(VIRTUAL_KEY(k.1))).fold(0, |m, k| m | k.0) }
 
-/// What a click or the Enter key does in a row. Menus wait, so the app is not borrowed meanwhile.
+/// What a click or the Enter key does in a row.
 fn act(row: Row) {
-    let Some((window, place, s)) = with(|a| a.panel.as_ref().map(|p| (p.window, p.menu_place(row), a.settings.clone()))).flatten() else { return };
     match row {
         Row::Key => { with(App::choose_key); }
-        Row::Live => { with(|a| {
-            a.settings.live = !a.settings.live;
-            if !a.settings.live && matches!(a.phase, Phase::Listening { .. } | Phase::Finishing) { a.scene.sure.clear(); a.scene.unsure.clear(); }
-            a.save();
-        }); }
+        Row::Live => { with(|a| { a.settings.live = !a.settings.live; a.sync(); a.save(); }); }
+        Row::Copy => { with(|a| { a.settings.copy = !a.settings.copy; a.save(); }); }
         Row::Startup => { with(|a| { if !settings::start_with_windows(!settings::starts_with_windows()) { say(a.window, "Windows did not accept the change."); } a.show_panel(); }); }
-        Row::Language => {
-            let names: Vec<String> = LANGUAGES.iter().map(|l| l.1.into()).collect();
-            if let Some(i) = panel::choose(window, place, &names, LANGUAGES.iter().position(|l| l.0 == s.lang).unwrap_or(0)) { with(|a| { a.settings.lang = LANGUAGES[i].0.into(); a.save(); }); }
-        }
-        Row::Theme => {
-            let names: Vec<String> = THEMES.iter().map(|t| t.1.into()).collect();
-            if let Some(i) = panel::choose(window, place, &names, THEMES.iter().position(|t| t.0 == s.theme).unwrap_or(0)) { with(|a| { a.settings.theme = THEMES[i].0.into(); a.save(); }); }
-        }
-        Row::Mic => {
-            let mut all = vec![(String::new(), "Windows default".to_string())];
-            all.extend(mic::list());
-            let names: Vec<String> = all.iter().map(|m| m.1.clone()).collect();
-            if let Some(i) = panel::choose(window, place, &names, all.iter().position(|m| m.0 == s.mic).unwrap_or(usize::MAX)) { with(|a| { (a.settings.mic, a.settings.mic_name) = all.swap_remove(i); a.save(); }); }
+        Row::Language | Row::Theme | Row::Mic => {
+            let mut mics = vec![(String::new(), "Windows default".to_string())];
+            if row == Row::Mic { mics.extend(mic::list()); }
+            with(|a| { if let Some(p) = &mut a.panel { p.list = Some(List::new(row, &a.settings, mics)); } a.show_panel(); });
         }
     }
 }
@@ -471,10 +679,28 @@ fn act(row: Row) {
 /// The settings window. Messages that come while the app is busy with it (made, moved, closed) fall through to Windows.
 unsafe extern "system" fn panel_proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
     let (x, y, key) = (lp.0 as i16 as i32, (lp.0 >> 16) as i16 as i32, wp.0 as u32);
+    let listed = || with(|a| a.panel.as_ref().and_then(|p| p.list.as_ref().filter(|l| !l.closing).map(|_| p.in_list(x, y)))).flatten();
     let row = || with(|a| a.panel.as_ref().and_then(|p| p.at(x, y))).flatten();
     match msg {
         WM_CLOSE => { with(App::close_panel); }
         WM_ERASEBKGND => return LRESULT(1),
+        WM_LBUTTONDOWN | WM_LBUTTONUP | WM_MOUSEMOVE if let Some(at) = listed() => { with(|a| match (msg, at) {
+            (WM_MOUSEMOVE, _) => if a.panel.as_mut().and_then(|p| p.list.as_mut()).is_some_and(|l| l.hover(at.flatten())) { a.show_panel() },
+            (WM_LBUTTONDOWN, None) => { if let Some(p) = &mut a.panel { p.pressed = None; } a.close_list(); }
+            (WM_LBUTTONDOWN, Some(i)) => { a.list(|l, s| if i.is_none() && l.of.is_some() { l.enter(s, None) } else { l.pressed = i }); }
+            (_, Some(Some(i))) => if a.list(|l, _| l.pressed.take()) == Some(Some(i)) { a.pick(i) },
+            _ => {}
+        }); }
+        WM_MOUSEWHEEL => { with(|a| a.list(|l, _| l.wheel((wp.0 >> 16) as i16 as f32 / 120.0))); }
+        WM_CHAR => { with(|a| a.list(|l, s| if let Some(c) = char::from_u32(key).filter(|c| !c.is_control()) { let find = format!("{}{c}", l.find); l.search(s, find) })); }
+        WM_KEYDOWN if with(|a| a.panel.as_ref().is_some_and(|p| p.list.as_ref().is_some_and(|l| !l.closing))) == Some(true) => { with(|a| match key {
+            0x26 | 0x28 => { a.list(|l, _| l.step(if key == 0x26 { -1 } else { 1 })); }
+            0x0d => if let Some(Some(i)) = a.list(|l, _| l.lit()) { a.pick(i) },
+            0x20 if a.list(|l, _| l.row != Row::Language) == Some(true) => if let Some(Some(i)) = a.list(|l, _| l.lit()) { a.pick(i) },
+            0x08 => { a.list(|l, s| if l.of.is_some() { l.enter(s, None) } else { let mut find = l.find.clone(); find.pop(); l.search(s, find) }); }
+            0x1b => if a.list(|l, s| { let inside = l.of.is_some(); if inside { l.enter(s, None) } inside }) != Some(true) { a.close_list() },
+            _ => {}
+        }); }
         WM_MOUSEMOVE => {
             let on = row();
             with(|a| if a.panel.as_mut().is_some_and(|p| p.hover(on)) { a.show_panel() });
@@ -495,7 +721,7 @@ unsafe extern "system" fn panel_proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
             else if matches!(key, 0x0d | 0x20) && lp.0 >> 30 & 1 == 0 && let Some(Some(r)) = with(|a| a.panel.as_ref().map(|p| p.focus)) { act(r); }
             else if key == 0x1b { with(App::close_panel); }
         }
-        WM_KILLFOCUS => { with(App::keep_key); }
+        WM_KILLFOCUS => { with(|a| { a.keep_key(); a.close_list(); }); }
         WM_SIZE => { with(|a| { if let Some(p) = &mut a.panel { let _ = p.fit(); } a.show_panel(); }); }
         WM_DPICHANGED => unsafe {
             // SAFETY: Windows gives a rectangle here.
@@ -507,12 +733,6 @@ unsafe extern "system" fn panel_proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
         _ => return unsafe { DefWindowProcW(h, msg, wp, lp) },
     }
     LRESULT(0)
-}
-
-/// `models` beside the program, or in a folder above it while we develop.
-fn models() -> PathBuf {
-    let exe = std::env::current_exe().unwrap_or_default();
-    exe.ancestors().skip(1).map(|p| p.join("models")).find(|p| p.is_dir()).unwrap_or_else(|| "models".into())
 }
 
 fn main() -> windows::core::Result<()> {
@@ -532,9 +752,9 @@ fn main() -> windows::core::Result<()> {
         RegisterClassW(&WNDCLASSW { lpfnWndProc: Some(proc), hInstance: me.into(), lpszClassName: w!("TinyDictation"), ..Default::default() });
         RegisterClassExW(&WNDCLASSEXW { cbSize: size_of::<WNDCLASSEXW>() as u32, lpfnWndProc: Some(panel_proc), hInstance: me.into(), lpszClassName: PANEL_CLASS, hCursor: LoadCursorW(None, IDC_ARROW)?, hIcon: icon(SM_CXICON), hIconSm: icon(SM_CXSMICON), ..Default::default() });
         let window = CreateWindowExW(WINDOW_EX_STYLE(0), w!("TinyDictation"), w!("TinyDictation"), WS_POPUP, 0, 0, 0, 0, None, None, Some(me.into()), None)?;
-        let (dir, to) = (models(), window.0 as isize);
-        let engine = Engine::new(Files { asr: dir.join("ar.tzf"), vad: dir.join("silero_vad.onnx") }, move |id, u| { MAIL.lock().unwrap().push((id, u)); post(to, ENGINE, id); });
-        APP.set(Some(App { window, engine, wav, overlay: None, phase: Phase::Idle, id: 0, first: 1, before: String::new(), eating: false, target: HWND::default(), scene: Scene::default(), last: String::new(), used: Instant::now(), smooth: true, settings: Settings::load(), panel: None, trouble: None, beat: 0, deck: None }));
+        let to = window.0 as isize;
+        let engine = Engine::new(move |id, u| { MAIL.lock().unwrap().push((id, u)); post(to, ENGINE, id); });
+        APP.set(Some(App { window, engine, wav, overlay: None, phase: Phase::Idle, id: 0, doc: Doc::default(), editing: false, touched: Instant::now(), pressed: None, half: None, ear: Ear::default(), tock: Instant::now(), eating: false, target: HWND::default(), scene: Scene::default(), last: String::new(), used: Instant::now(), smooth: true, settings: Settings::load(), wish: None, panel: None, trouble: None, beat: 0, deck: None }));
         add_tray(window);
         let _ = WTSRegisterSessionNotification(window, NOTIFY_FOR_THIS_SESSION);
         with(|a| if !a.bind() {

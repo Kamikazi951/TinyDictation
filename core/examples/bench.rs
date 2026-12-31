@@ -1,17 +1,18 @@
 //! Plays a recording into the recognizer at real speed and says how fast it was.
 //! bench <16 kHz mono wav> [language] [threads] [--print]
-use dictation_core::{Dictation, Files, RATE, Update, load, read_wav};
-use std::time::{Duration, Instant};
+use dictation_core::{Dictation, RATE, Update, langs, load, read_wav};
+use std::{path::Path, time::{Duration, Instant}};
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let show = args.iter().any(|a| a == "--print");
     let audio = read_wav(args[0].as_ref()).unwrap();
     let t = Instant::now();
-    let mut m = load(&Files { asr: "models/ar.tzf".into(), vad: "models/silero_vad.onnx".into() }).unwrap();
+    let lang = args.get(1).map_or("ar-MA", |s| s);
+    let mut m = load(&Path::new("models").join(langs::find(lang).unwrap().model.name), "models/silero_vad.onnx".as_ref()).unwrap();
     println!("load          {:>6.0} ms", t.elapsed().as_secs_f64() * 1e3);
     if let Some(n) = args.get(2).and_then(|n| n.parse().ok()) { m.set_threads(n); }
-    let mut d = Dictation::new(&m, args.get(1).map_or("ar-MA", |s| s)).unwrap();
+    let mut d = Dictation::new(&m, lang).unwrap();
     let (start, mut busy, mut worst, mut first) = (Instant::now(), Duration::ZERO, Duration::ZERO, None);
     for (i, x) in audio.chunks(RATE / 50).enumerate() {
         std::thread::sleep((start + Duration::from_millis(20 * (i as u64 + 1))).saturating_duration_since(Instant::now()));

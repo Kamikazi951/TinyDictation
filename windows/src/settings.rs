@@ -1,4 +1,5 @@
 //! What the user chose, kept in a small text file, and the names of keys.
+use dictation_core::langs::{self, AUTO, LANGS, Lang};
 use std::{fs, path::PathBuf};
 use windows::{Win32::{Foundation::ERROR_SUCCESS, System::Registry::{HKEY_CURRENT_USER, REG_SZ, RRF_RT_REG_BINARY, RRF_RT_REG_DWORD, RRF_RT_REG_SZ, RegDeleteKeyValueW, RegGetValueW, RegSetKeyValueW}, UI::Input::KeyboardAndMouse::{GetKeyNameTextW, MAPVK_VK_TO_VSC_EX, MapVirtualKeyW}}, core::{PCWSTR, w}};
 
@@ -6,9 +7,6 @@ pub const ALT: u32 = 1;
 pub const CTRL: u32 = 2;
 pub const SHIFT: u32 = 4;
 pub const WIN: u32 = 8;
-/// What the Arabic model knows, most used here first.
-pub const LANGUAGES: [(&str, &str); 12] = [("ar-MA", "Arabic (Morocco)"), ("ar-DZ", "Arabic (Algeria)"), ("ar-TN", "Arabic (Tunisia)"), ("ar-LY", "Arabic (Libya)"), ("ar-MR", "Arabic (Mauritania)"), ("ar-EG", "Arabic (Egypt)"), ("ar-SD", "Arabic (Sudan)"), ("ar-Levant", "Arabic (Levant)"), ("ar-IQ", "Arabic (Iraq)"), ("ar-Gulf", "Arabic (Gulf)"), ("ar-YE", "Arabic (Yemen)"), ("ar", "Arabic (Standard)")];
-
 pub const THEMES: [(&str, &str); 3] = [("windows", "Same as Windows"), ("dark", "Dark"), ("light", "Light")];
 
 #[derive(Clone, Debug, PartialEq)]
@@ -19,11 +17,18 @@ pub struct Settings {
     /// The microphone's Windows name for itself; empty for the default one.
     pub mic: String,
     pub mic_name: String,
+    /// A code of `langs`, or `AUTO`.
     pub lang: String,
+    /// The kind chosen last of each language that has several, for `AUTO`.
+    pub kinds: Vec<String>,
+    /// The language `AUTO` heard last, to begin the next dictation with.
+    pub heard: String,
     pub live: bool,
+    /// Every text also goes to the clipboard.
+    pub copy: bool,
     pub theme: String,
 }
-impl Default for Settings { fn default() -> Self { Settings { mods: CTRL | SHIFT, key: 0x20, mic: String::new(), mic_name: String::new(), lang: "ar-MA".into(), live: true, theme: THEMES[0].0.into() } } }
+impl Default for Settings { fn default() -> Self { Settings { mods: CTRL | SHIFT, key: 0x20, mic: String::new(), mic_name: String::new(), lang: AUTO.into(), kinds: Vec::new(), heard: String::new(), live: true, copy: false, theme: THEMES[0].0.into() } } }
 
 fn file() -> Option<PathBuf> { Some(PathBuf::from(std::env::var_os("APPDATA")?).join("TinyDictation").join("settings.txt")) }
 
@@ -32,7 +37,7 @@ impl Settings {
     pub fn save(&self) -> bool { file().is_some_and(|f| f.parent().is_some_and(|d| fs::create_dir_all(d).is_ok()) && fs::write(f, self.write()).is_ok()) }
     fn write(&self) -> String {
         let one = |s: &str| s.replace(['\r', '\n'], " ");
-        format!("key={},{}\nmicrophone={}\nmicrophone name={}\nlanguage={}\nlive text={}\ntheme={}\n", self.mods, self.key, one(&self.mic), one(&self.mic_name), self.lang, self.live, self.theme)
+        format!("key={},{}\nmicrophone={}\nmicrophone name={}\nlanguage={}\nkinds={}\nheard={}\nlive text={}\nclipboard={}\ntheme={}\n", self.mods, self.key, one(&self.mic), one(&self.mic_name), self.lang, self.kinds.join(","), self.heard, self.live, self.copy, self.theme)
     }
     /// Lines it does not understand keep their default, so a damaged file never stops the program.
     fn read(text: &str) -> Settings {
@@ -42,7 +47,10 @@ impl Settings {
                 "key" => if let Some((m, k)) = v.split_once(',').and_then(|(m, k)| Some((m.parse().ok()?, k.parse().ok()?))) && m < 16 && refused(m, k).is_none() { (s.mods, s.key) = (m, k); },
                 "microphone" => s.mic = v.into(),
                 "microphone name" => s.mic_name = v.into(),
-                "language" => if LANGUAGES.iter().any(|l| l.0 == v) { s.lang = v.into(); },
+                "language" => if v == AUTO || langs::find(v).is_some() { s.lang = v.into(); },
+                "kinds" => s.kinds = v.split(',').filter(|c| langs::find(c).is_some()).map(Into::into).collect(),
+                "heard" => if langs::find(v).is_some() { s.heard = v.into(); },
+                "clipboard" => s.copy = v == "true",
                 "theme" => if THEMES.iter().any(|t| t.0 == v) { s.theme = v.into(); },
                 "live text" => s.live = v != "false",
                 _ => {}
@@ -50,7 +58,23 @@ impl Settings {
         }
         s
     }
-    pub fn language(&self) -> &'static str { LANGUAGES.iter().find(|l| l.0 == self.lang).map_or("", |l| l.1) }
+    pub fn language(&self) -> &'static str { if self.lang == AUTO { "Auto" } else { langs::find(&self.lang).map_or("", |l| l.name) } }
+    pub fn choose_language(&mut self, code: &str) { self.keep_kind(code); self.lang = code.into(); }
+    /// Of a language with several kinds, this is the one to write.
+    pub fn keep_kind(&mut self, code: &str) {
+        if let Some(l) = langs::find(code) && !l.kind().is_empty() {
+            self.kinds.retain(|c| langs::find(c).is_none_or(|o| o.language() != l.language()));
+            self.kinds.push(code.into());
+        }
+    }
+    /// One kind of each language: the one chosen before, or the first of its list. The language heard last comes first.
+    pub fn candidates(&self) -> Vec<&'static Lang> {
+        let mut all: Vec<&Lang> = Vec::new();
+        for l in &LANGS { if all.last().is_none_or(|a| a.language() != l.language()) { all.push(self.kinds.iter().filter_map(|c| langs::find(c)).find(|c| c.language() == l.language()).unwrap_or(l)); } }
+        let heard = langs::find(&self.heard).map(Lang::language);
+        all.sort_by_key(|l| Some(l.language()) != heard);
+        all
+    }
     pub fn theme_name(&self) -> &'static str { THEMES.iter().find(|t| t.0 == self.theme).map_or("", |t| t.1) }
     pub fn light(&self) -> bool { match self.theme.as_str() { "light" => true, "dark" => false, _ => light_theme() } }
     /// One word for each key to press.
@@ -110,9 +134,20 @@ mod tests {
     use super::*;
     #[test]
     fn settings_come_back_and_damage_is_survived() {
-        let s = Settings { mods: ALT, key: 0x51, mic: "{0.0.1}.{ab=c}".into(), mic_name: "Mic = (USB)".into(), lang: "ar-EG".into(), live: false, theme: "light".into() };
+        let s = Settings { mods: ALT, key: 0x51, mic: "{0.0.1}.{ab=c}".into(), mic_name: "Mic = (USB)".into(), lang: "ar-EG".into(), kinds: vec!["ar-EG".into(), "sr_latn".into()], heard: "en".into(), live: false, copy: true, theme: "light".into() };
         assert_eq!(Settings::read(&s.write()), s);
         for bad in ["", "key=", "key=0,65\nlanguage=xx", "key=99,32", "\u{0}\u{1}=="] { assert_eq!(Settings::read(bad), Settings::default(), "{bad:?}"); }
+    }
+    #[test]
+    fn auto_hears_one_kind_of_each_language() {
+        let mut s = Settings { heard: "fr".into(), ..Settings::default() };
+        s.choose_language("ar-EG");
+        s.choose_language("ar-DZ");
+        s.choose_language("no-Bokmål");
+        assert_eq!((s.kinds.as_slice(), s.language()), (["ar-DZ".to_string(), "no-Bokmål".into()].as_slice(), "Norwegian (Bokmål)"));
+        let c: Vec<_> = s.candidates().iter().map(|l| l.code).collect();
+        assert!(c[0] == "fr" && c.contains(&"ar-DZ") && !c.contains(&"ar-MA") && c.contains(&"uz-Latn") && !c.contains(&"uz-Cyrl"));
+        assert_eq!(s.candidates().len(), 73);
     }
     #[test]
     fn keys_that_people_and_windows_need_are_refused() {

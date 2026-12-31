@@ -42,8 +42,8 @@ const FRAME: Duration = Duration::from_millis(100);
 /// How long the check mark stays after the text was typed.
 const DONE: f32 = 0.9;
 
-/// One moving picture, `t` seconds after this state began. None for the still one of the manifest.
-fn picture(now: Now, done: bool, t: f32) -> Option<String> {
+/// One moving picture, `t` seconds after this state began. `trail` is the loudness of the last pictures, the newest first. None for the still one of the manifest.
+fn picture(now: Now, done: bool, t: f32, trail: [f32; 4]) -> Option<String> {
     const MINT: &str = "#6ee7be";
     const CREAM: &str = "#eeebe3";
     let mut s = String::from("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"144\" height=\"144\" viewBox=\"0 0 144 144\"><rect width=\"144\" height=\"144\" fill=\"#1a1a1a\"/>");
@@ -53,14 +53,10 @@ fn picture(now: Now, done: bool, t: f32) -> Option<String> {
     };
     match now {
         Now::Listening(voice) => {
-            bars(CREAM, &|x| {
-                let idle = 0.22 * (-(x - (t * 7.0) % 11.0 + 2.0).powi(2) / 2.0).exp();
-                let speak = voice * (1.0 - 0.05 * (x - 3.0).powi(2)) * (0.62 + 0.38 * (t * (9.0 + 2.0 * (x * 1.7).sin()) + x * 2.4).sin());
-                idle * (1.0 - voice) + speak
-            });
-            // The rim breathes while it listens, and lights up with the voice.
-            let light = 0.4 + 0.15 * (t * 3.0).sin() + 0.45 * voice;
-            let _ = write!(s, "<rect x=\"4\" y=\"4\" width=\"136\" height=\"136\" rx=\"26\" fill=\"none\" stroke=\"{MINT}\" stroke-width=\"{:.1}\" stroke-opacity=\"{light:.2}\"/>", 4.0 + 3.0 * voice);
+            // Only what was heard moves: the newest in the middle, and in silence a row of still dots.
+            let loud = trail[0].max(voice);
+            bars(if loud > 0.02 { MINT } else { CREAM }, &|x| { let far = (x - 3.0).abs(); trail[far as usize] * (1.0 - 0.12 * far) * if x as i32 % 2 == 0 { 0.85 } else { 1.0 } });
+            let _ = write!(s, "<rect x=\"4\" y=\"4\" width=\"136\" height=\"136\" rx=\"26\" fill=\"none\" stroke=\"{MINT}\" stroke-width=\"{:.1}\" stroke-opacity=\"{:.2}\"/>", 4.0 + 3.0 * voice, 0.35 + 0.65 * voice);
         }
         Now::Working => bars(MINT, &|x| 0.5 * (-(x - (t * 11.0) % 10.0 + 1.5).powi(2) / 2.0).exp()),
         Now::Trouble => { let _ = write!(s, "<rect x=\"66\" y=\"36\" width=\"12\" height=\"46\" rx=\"6\" fill=\"#ffb84d\"/><circle cx=\"72\" cy=\"102\" r=\"7.5\" fill=\"#ffb84d\"/>"); }
@@ -80,6 +76,7 @@ fn run(mut ws: WebSocket<TcpStream>, hello: Value, press: impl Fn(bool) -> bool,
     ws.send(Message::text(hello.to_string()))?;
     // The keys on the deck, and the picture and title each one has.
     let mut keys: HashMap<String, Option<(Option<String>, &str)>> = HashMap::new();
+    let mut trail = [0f32; 4];
     let (mut now, mut done, mut began, mut drawn, mut pressed) = (Now::Off, false, Instant::now(), Instant::now(), None::<Instant>);
     loop {
         // Still, it only asks four times a second whether something began.
@@ -108,9 +105,11 @@ fn run(mut ws: WebSocket<TcpStream>, hello: Value, press: impl Fn(bool) -> bool,
         let new = look();
         if std::mem::discriminant(&new) != std::mem::discriminant(&now) { (done, began) = (now == Now::Working && new == Now::Idle, drawn); }
         now = new;
+        trail.rotate_right(1);
+        trail[0] = if let Now::Listening(voice) = now { voice } else { 0.0 };
         let t = began.elapsed().as_secs_f32();
         done &= t < DONE;
-        let face = (picture(now, done, t), if now == Now::Off { "Off" } else { "" });
+        let face = (picture(now, done, t, trail), if now == Now::Off { "Off" } else { "" });
         for (context, shown) in &mut keys {
             if shown.as_ref() == Some(&face) { continue; }
             let before = shown.replace(face.clone());
@@ -137,8 +136,10 @@ mod tests {
     #[test]
     fn what_the_program_says_is_understood() {
         assert_eq!([0, 1 << 16, 1 << 16 | 255 << 8 | 1, 1 << 16 | 2, 1 << 16 | 3].map(read), [Now::Off, Now::Idle, Now::Listening(1.0), Now::Working, Now::Trouble]);
-        assert_eq!((picture(Now::Idle, false, 0.0), picture(Now::Idle, true, 1.0), picture(Now::Off, false, 0.0)), (None, None, None));
-        assert_ne!(picture(Now::Listening(0.5), false, 0.1), picture(Now::Listening(0.5), false, 0.2));
+        let still = |now, done, t| picture(now, done, t, [0.0; 4]);
+        assert_eq!((still(Now::Idle, false, 0.0), still(Now::Idle, true, 1.0), still(Now::Off, false, 0.0)), (None, None, None));
+        assert_eq!(still(Now::Listening(0.0), false, 0.1), still(Now::Listening(0.0), false, 0.7), "silence is still");
+        assert_ne!(picture(Now::Listening(0.5), false, 0.1, [0.5, 0.0, 0.0, 0.0]), picture(Now::Listening(0.5), false, 0.1, [0.5, 0.4, 0.0, 0.0]));
     }
     /// Plays the part of the deck program, with a made-up TinyDictation, so the real one and its microphone are left alone.
     #[test]
@@ -146,11 +147,13 @@ mod tests {
         let l = TcpListener::bind("127.0.0.1:0").unwrap();
         let port = l.local_addr().unwrap().port();
         let state = Arc::new(Mutex::new((Now::Idle, Vec::new())));
-        let theirs = state.clone();
+        let (theirs, start) = (state.clone(), Instant::now());
         std::thread::spawn(move || {
             let (ws, _) = client(format!("ws://127.0.0.1:{port}"), TcpStream::connect(("127.0.0.1", port)).unwrap()).unwrap();
             let press = |down| { let mut s = theirs.lock().unwrap(); s.1.push(down); if s.0 == Now::Off { return false; } s.0 = if down { Now::Listening(0.5) } else { Now::Working }; true };
-            run(ws, json!({ "event": "registerPlugin", "uuid": "x.sdPlugin" }), press, || theirs.lock().unwrap().0)
+            // A voice that goes up and down.
+            let look = || { let s = theirs.lock().unwrap().0; if let Now::Listening(_) = s { Now::Listening(Instant::now().duration_since(start).as_millis() as f32 % 700.0 / 700.0) } else { s } };
+            run(ws, json!({ "event": "registerPlugin", "uuid": "x.sdPlugin" }), press, look)
         });
         let mut ws = tungstenite::accept(l.accept().unwrap().0).unwrap();
         ws.get_ref().set_read_timeout(Some(Duration::from_secs(5))).unwrap();
@@ -191,7 +194,7 @@ mod tests {
     #[ignore]
     fn faces() {
         let all = [(Now::Listening(0.0), false), (Now::Listening(0.5), false), (Now::Listening(1.0), false), (Now::Working, false), (Now::Idle, true), (Now::Trouble, false)];
-        let html: String = all.iter().flat_map(|(n, d)| [0.1, 0.3, 0.6].map(|t| format!("<img width=100 src=\"{}\"> ", picture(*n, *d, t).unwrap()))).collect();
+        let html: String = all.iter().flat_map(|(n, d)| [0.1, 0.3, 0.6].map(|t| format!("<img width=100 src=\"{}\"> ", picture(*n, *d, t, if let Now::Listening(v) = n { [*v, v * 0.6, v * t, v * 0.3] } else { [0.0; 4] }).unwrap()))).collect();
         std::fs::write(std::env::var("OUT").unwrap(), format!("<body style='background:#444;width:330px'>{html}")).unwrap();
     }
 }
