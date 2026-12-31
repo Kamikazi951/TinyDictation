@@ -219,7 +219,8 @@ mod tests {
         let s = Settings { lang: "ar-MA".into(), ..Default::default() };
         let mut l = List::new(Row::Language, &s, Vec::new());
         let names = |l: &List| l.items.iter().filter(|i| i.kind != Kind::Head).map(|i| i.name.clone()).collect::<Vec<_>>();
-        assert_eq!(names(&l).len(), 74); // 73 languages and Auto
+        let some = LANGS.iter().any(|l| fetch::path(l.model).is_some());
+        assert_eq!(names(&l).len(), 73 + some as usize); // Auto too, once a language is on this PC
         l.search(&s, "moro".into());
         assert_eq!(names(&l), ["Arabic"]);
         assert_eq!(l.items[l.lit().unwrap()].kind, Kind::More);
