@@ -6,7 +6,7 @@
 ஒரு விசையைப் பிடித்துப் பேசவும், பிறகு விடவும். எந்த Windows நிரலிலும், கர்சர் இருக்கும் இடத்தில் உங்கள் சொற்கள் தோன்றும்.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows-க்குப் பதிவிறக்கு</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ta/">⁦kamikazi951.github.io/TinyDictation/ta/⁩</a><br>
-இலவசம், திறந்த மூலம். ⁦2.8 MB⁩, கணக்கு தேவையில்லை.</p>
+இலவசம், திறந்த மூலம். ⁦2.9 MB⁩, கணக்கு தேவையில்லை.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

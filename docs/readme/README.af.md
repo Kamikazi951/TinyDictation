@@ -6,7 +6,7 @@
 Hou ’n sleutel in, praat, laat los. Jou woorde verskyn waar jou wyser is, in enige Windows-program.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Laai af vir Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/af/">⁦kamikazi951.github.io/TinyDictation/af/⁩</a><br>
-Gratis en oopbron. ⁦2.8 MB⁩, geen rekening nie.</p>
+Gratis en oopbron. ⁦2.9 MB⁩, geen rekening nie.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

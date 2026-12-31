@@ -6,7 +6,7 @@
 Hold en tast nede, tal, og slip. Dine ord dukker op der, hvor markøren står, i ethvert Windows-program.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Download til Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/da/">⁦kamikazi951.github.io/TinyDictation/da/⁩</a><br>
-Gratis og open source. ⁦2.8 MB⁩, ingen konto.</p>
+Gratis og open source. ⁦2.9 MB⁩, ingen konto.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

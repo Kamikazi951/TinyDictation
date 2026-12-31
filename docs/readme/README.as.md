@@ -6,7 +6,7 @@
 এটা কী টিপি ধৰক, কওক, এৰি দিয়ক। Windows-ৰ যিকোনো প্ৰগ্ৰামত, য'ত আপোনাৰ কাৰ্ছৰ আছে, তাতেই আপোনাৰ কথাবোৰ ওলায়।</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows-ৰ বাবে ডাউনল'ড কৰক</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/as/">⁦kamikazi951.github.io/TinyDictation/as/⁩</a><br>
-বিনামূলীয়া আৰু মুক্ত উৎস। ⁦2.8 MB⁩, একাউণ্ট নালাগে।</p>
+বিনামূলীয়া আৰু মুক্ত উৎস। ⁦2.9 MB⁩, একাউণ্ট নালাগে।</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

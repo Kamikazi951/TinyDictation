@@ -6,7 +6,7 @@
 ഒരു കീ അമർത്തിപ്പിടിച്ച് സംസാരിക്കുക, പിന്നെ വിടുക. ഏത് Windows പ്രോഗ്രാമിലും, കഴ്സർ ഉള്ളിടത്ത് നിങ്ങളുടെ വാക്കുകൾ തെളിയും.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows-നായി ഡൗൺലോഡ് ചെയ്യുക</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ml/">⁦kamikazi951.github.io/TinyDictation/ml/⁩</a><br>
-സൗജന്യം, ഓപ്പൺ സോഴ്സ്. ⁦2.8 MB⁩, അക്കൗണ്ട് വേണ്ട.</p>
+സൗജന്യം, ഓപ്പൺ സോഴ്സ്. ⁦2.9 MB⁩, അക്കൗണ്ട് വേണ്ട.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

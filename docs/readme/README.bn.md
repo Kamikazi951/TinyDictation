@@ -6,7 +6,7 @@
 একটি কী চেপে ধরুন, বলুন, ছেড়ে দিন। Windows-এর যেকোনো প্রোগ্রামে, যেখানে আপনার কার্সর, সেখানেই আপনার কথা লেখা হয়ে যায়।</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows-এর জন্য ডাউনলোড করুন</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/bn/">⁦kamikazi951.github.io/TinyDictation/bn/⁩</a><br>
-বিনামূল্যের ও ওপেন সোর্স। ⁦2.8 MB⁩, অ্যাকাউন্ট লাগে না।</p>
+বিনামূল্যের ও ওপেন সোর্স। ⁦2.9 MB⁩, অ্যাকাউন্ট লাগে না।</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

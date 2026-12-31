@@ -6,7 +6,7 @@
 Haltu lykli inni, talaðu, slepptu. Orðin birtast þar sem bendillinn er, í hvaða Windows-forriti sem er.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Sækja fyrir Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/is/">⁦kamikazi951.github.io/TinyDictation/is/⁩</a><br>
-Ókeypis og opinn hugbúnaður. ⁦2.8 MB⁩, enginn reikningur.</p>
+Ókeypis og opinn hugbúnaður. ⁦2.9 MB⁩, enginn reikningur.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

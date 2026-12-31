@@ -6,7 +6,7 @@
 按住按鍵，說話，放開。在任何 Windows 程式中，你說的話都會出現在游標所在的位置。</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>下載 Windows 版</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/zh-Hant/">⁦kamikazi951.github.io/TinyDictation/zh-Hant/⁩</a><br>
-免費且開放原始碼。⁦2.8 MB⁩，不需帳號。</p>
+免費且開放原始碼。⁦2.9 MB⁩，不需帳號。</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

@@ -6,7 +6,7 @@
 Pidä näppäintä painettuna, puhu ja päästä irti. Sanasi ilmestyvät kohdistimen paikalle missä tahansa Windows-ohjelmassa.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Lataa Windowsille</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/fi/">⁦kamikazi951.github.io/TinyDictation/fi/⁩</a><br>
-Ilmainen ja avointa lähdekoodia. ⁦2.8 MB⁩, ei tiliä.</p>
+Ilmainen ja avointa lähdekoodia. ⁦2.9 MB⁩, ei tiliä.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

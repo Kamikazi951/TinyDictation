@@ -6,7 +6,7 @@
 Тугмаро нигоҳ доред, гап занед, раҳо кунед. Суханони шумо дар ҳамон ҷое пайдо мешаванд, ки курсор ҳаст, дар ҳар барномаи Windows.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Боргирӣ барои Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/tg/">⁦kamikazi951.github.io/TinyDictation/tg/⁩</a><br>
-Ройгон ва бо рамзи кушода. ⁦2.8 MB⁩, бе ҳисоб.</p>
+Ройгон ва бо рамзи кушода. ⁦2.9 MB⁩, бе ҳисоб.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

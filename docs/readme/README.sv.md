@@ -6,7 +6,7 @@
 Håll ned en tangent, tala, släpp. Orden dyker upp där markören står, i vilket Windows-program som helst.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Ladda ned för Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/sv/">⁦kamikazi951.github.io/TinyDictation/sv/⁩</a><br>
-Gratis och öppen källkod. ⁦2.8 MB⁩, inget konto.</p>
+Gratis och öppen källkod. ⁦2.9 MB⁩, inget konto.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

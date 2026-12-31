@@ -6,7 +6,7 @@
 ቁልፍ ተጭነው ይዘው ይናገሩ፣ ከዚያ ይልቀቁ። ቃላትዎ በማንኛውም የWindows ፕሮግራም ውስጥ ጠቋሚዎ ባለበት ቦታ ይታያሉ።</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>ለWindows ያውርዱ</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/am/">⁦kamikazi951.github.io/TinyDictation/am/⁩</a><br>
-ነፃ እና ክፍት ምንጭ። ⁦2.8 MB⁩፣ መለያ አያስፈልግም።</p>
+ነፃ እና ክፍት ምንጭ። ⁦2.9 MB⁩፣ መለያ አያስፈልግም።</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

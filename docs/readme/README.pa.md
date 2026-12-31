@@ -6,7 +6,7 @@
 ਕੁੰਜੀ ਦਬਾ ਕੇ ਰੱਖੋ, ਬੋਲੋ, ਛੱਡ ਦਿਓ। Windows ਦੇ ਕਿਸੇ ਵੀ ਪ੍ਰੋਗਰਾਮ ਵਿੱਚ, ਜਿੱਥੇ ਤੁਹਾਡਾ ਕਰਸਰ ਹੈ, ਉੱਥੇ ਹੀ ਤੁਹਾਡੇ ਸ਼ਬਦ ਆ ਜਾਂਦੇ ਹਨ।</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows ਲਈ ਡਾਊਨਲੋਡ ਕਰੋ</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/pa/">⁦kamikazi951.github.io/TinyDictation/pa/⁩</a><br>
-ਮੁਫ਼ਤ ਅਤੇ ਓਪਨ ਸੋਰਸ। ⁦2.8 MB⁩, ਕੋਈ ਖਾਤਾ ਨਹੀਂ।</p>
+ਮੁਫ਼ਤ ਅਤੇ ਓਪਨ ਸੋਰਸ। ⁦2.9 MB⁩, ਕੋਈ ਖਾਤਾ ਨਹੀਂ।</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

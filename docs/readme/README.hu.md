@@ -6,7 +6,7 @@
 Tartson nyomva egy billentyűt, beszéljen, engedje el. A szavai ott jelennek meg, ahol a kurzor áll, bármelyik Windows-programban.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Letöltés Windowsra</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/hu/">⁦kamikazi951.github.io/TinyDictation/hu/⁩</a><br>
-Ingyenes és nyílt forráskódú. ⁦2.8 MB⁩, fiók nélkül.</p>
+Ingyenes és nyílt forráskódú. ⁦2.9 MB⁩, fiók nélkül.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

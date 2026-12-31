@@ -6,7 +6,7 @@
 Tahan tombol, bicara, lepaskan. Kata-kata Anda muncul di posisi kursor, di program Windows apa pun.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Unduh untuk Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/id/">⁦kamikazi951.github.io/TinyDictation/id/⁩</a><br>
-Gratis dan open source. ⁦2.8 MB⁩, tanpa akun.</p>
+Gratis dan open source. ⁦2.9 MB⁩, tanpa akun.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

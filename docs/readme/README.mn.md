@@ -6,7 +6,7 @@
 Товчийг дарсаар ярьж, дараа нь суллана уу. Таны үгс Windows-ын аль ч програмд курсор байгаа газар гарч ирнэ.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows-д зориулж татах</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/mn/">⁦kamikazi951.github.io/TinyDictation/mn/⁩</a><br>
-Үнэгүй, нээлттэй эхтэй. ⁦2.8 MB⁩, бүртгэл хэрэггүй.</p>
+Үнэгүй, нээлттэй эхтэй. ⁦2.9 MB⁩, бүртгэл хэрэггүй.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

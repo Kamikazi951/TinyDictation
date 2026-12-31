@@ -6,7 +6,7 @@
 გეჭიროთ კლავიში, ილაპარაკეთ, აუშვით. თქვენი სიტყვები გაჩნდება იქ, სადაც კურსორია, Windows-ის ნებისმიერ პროგრამაში.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>ჩამოტვირთვა Windows-ისთვის</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ka/">⁦kamikazi951.github.io/TinyDictation/ka/⁩</a><br>
-უფასო და ღია კოდით. ⁦2.8 MB⁩, ანგარიშის გარეშე.</p>
+უფასო და ღია კოდით. ⁦2.9 MB⁩, ანგარიშის გარეშე.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

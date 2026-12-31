@@ -6,7 +6,7 @@
 Пернені басып тұрып сөйлеңіз де, босатыңыз. Сөздеріңіз кез келген Windows бағдарламасында меңзер тұрған жерде пайда болады.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows үшін жүктеп алу</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/kk/">⁦kamikazi951.github.io/TinyDictation/kk/⁩</a><br>
-Тегін және коды ашық. ⁦2.8 MB⁩, тіркелгі керек емес.</p>
+Тегін және коды ашық. ⁦2.9 MB⁩, тіркелгі керек емес.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

@@ -6,7 +6,7 @@
 กดปุ่มค้างไว้ พูด แล้วปล่อย คำพูดของคุณจะปรากฏตรงที่เคอร์เซอร์อยู่ ในทุกโปรแกรมของ Windows</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>ดาวน์โหลดสำหรับ Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/th/">⁦kamikazi951.github.io/TinyDictation/th/⁩</a><br>
-ฟรีและเป็นโอเพนซอร์ส ⁦2.8 MB⁩ ไม่ต้องมีบัญชี</p>
+ฟรีและเป็นโอเพนซอร์ส ⁦2.9 MB⁩ ไม่ต้องมีบัญชี</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

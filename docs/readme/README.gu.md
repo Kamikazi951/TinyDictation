@@ -6,7 +6,7 @@
 કી દબાવી રાખો, બોલો, છોડી દો. Windows ના કોઈપણ પ્રોગ્રામમાં, જ્યાં તમારું કર્સર હોય ત્યાં તમારા શબ્દો આવી જાય છે.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows માટે ડાઉનલોડ કરો</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/gu/">⁦kamikazi951.github.io/TinyDictation/gu/⁩</a><br>
-મફત અને ઓપન સોર્સ. ⁦2.8 MB⁩, કોઈ ખાતું નહીં.</p>
+મફત અને ઓપન સોર્સ. ⁦2.9 MB⁩, કોઈ ખાતું નહીં.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

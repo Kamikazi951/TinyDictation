@@ -6,7 +6,7 @@
 Mbani shtypur një tast, flisni, lëshojeni. Fjalët tuaja shfaqen aty ku është kursori, në çdo program të Windows.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Shkarko për Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/sq/">⁦kamikazi951.github.io/TinyDictation/sq/⁩</a><br>
-Falas dhe me kod të hapur. ⁦2.8 MB⁩, pa llogari.</p>
+Falas dhe me kod të hapur. ⁦2.9 MB⁩, pa llogari.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

@@ -6,7 +6,7 @@
 Houd een toets ingedrukt, spreek, laat los. Je woorden verschijnen waar je cursor staat, in elk Windows-programma.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Downloaden voor Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/nl/">⁦kamikazi951.github.io/TinyDictation/nl/⁩</a><br>
-Gratis en open source. ⁦2.8 MB⁩, geen account.</p>
+Gratis en open source. ⁦2.9 MB⁩, geen account.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

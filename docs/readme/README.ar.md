@@ -6,7 +6,7 @@
 اضغط باستمرار على مفتاح وتحدث ثم ارفع يدك. تظهر كلماتك عند مؤشر الكتابة، في أي برنامج على Windows.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>تنزيل لنظام Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ar/">⁦kamikazi951.github.io/TinyDictation/ar/⁩</a><br>
-مجاني ومفتوح المصدر. ⁦2.8 MB⁩، دون حساب.</p>
+مجاني ومفتوح المصدر. ⁦2.9 MB⁩، دون حساب.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

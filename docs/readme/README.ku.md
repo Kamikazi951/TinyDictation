@@ -6,7 +6,7 @@
 Bişkokekê pêlkirî bihêlin, biaxivin, berdin. Peyvên we li cihê ku nîşanker lê ye xuya dibin, di her bernameya Windows de.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Ji bo Windows daxin</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ku/">⁦kamikazi951.github.io/TinyDictation/ku/⁩</a><br>
-Belaş û çavkanî-vekirî. ⁦2.8 MB⁩, bê hesab.</p>
+Belaş û çavkanî-vekirî. ⁦2.9 MB⁩, bê hesab.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

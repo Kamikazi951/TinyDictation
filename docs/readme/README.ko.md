@@ -6,7 +6,7 @@
 키를 누르고, 말하고, 놓으세요. 어떤 Windows 프로그램에서든 커서가 있는 곳에 말한 내용이 나타나요.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows용 다운로드</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ko/">⁦kamikazi951.github.io/TinyDictation/ko/⁩</a><br>
-무료 오픈 소스. ⁦2.8 MB⁩, 계정이 필요 없어요.</p>
+무료 오픈 소스. ⁦2.9 MB⁩, 계정이 필요 없어요.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

@@ -6,7 +6,7 @@
 Düyməni basıb saxlayın, danışın, buraxın. Sözləriniz istənilən Windows proqramında kursorun olduğu yerdə görünür.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows üçün endir</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/az/">⁦kamikazi951.github.io/TinyDictation/az/⁩</a><br>
-Pulsuz və açıq mənbəli. ⁦2.8 MB⁩, hesab lazım deyil.</p>
+Pulsuz və açıq mənbəli. ⁦2.9 MB⁩, hesab lazım deyil.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

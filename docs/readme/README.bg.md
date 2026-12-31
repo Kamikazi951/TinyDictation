@@ -6,7 +6,7 @@
 Задръжте клавиш, говорете, пуснете. Думите се появяват там, където е курсорът, във всяка програма на Windows.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Изтегляне за Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/bg/">⁦kamikazi951.github.io/TinyDictation/bg/⁩</a><br>
-Безплатна и с отворен код. ⁦2.8 MB⁩, без акаунт.</p>
+Безплатна и с отворен код. ⁦2.9 MB⁩, без акаунт.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

@@ -6,7 +6,7 @@
 کلیلێک ڕابگرە، قسە بکە، بەری بدە. وشەکانت لەو شوێنە دەردەکەون کە نیشاندەرەکەی لێیە، لە هەر بەرنامەیەکی Windowsدا.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>داگرتن بۆ Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ckb/">⁦kamikazi951.github.io/TinyDictation/ckb/⁩</a><br>
-بێبەرامبەر و سەرچاوەکراوە. ⁦2.8 MB⁩، بەبێ هەژمار.</p>
+بێبەرامبەر و سەرچاوەکراوە. ⁦2.9 MB⁩، بەبێ هەژمار.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

@@ -6,7 +6,7 @@
 ଗୋଟିଏ କୀ ଦବାଇ ଧରନ୍ତୁ, କୁହନ୍ତୁ, ଛାଡ଼ି ଦିଅନ୍ତୁ। Windows ର ଯେକୌଣସି ପ୍ରୋଗ୍ରାମରେ, ଯେଉଁଠି ଆପଣଙ୍କ କର୍ସର ଅଛି, ସେଇଠି ଆପଣଙ୍କ କଥା ଲେଖା ହୋଇଯାଏ।</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows ପାଇଁ ଡାଉନଲୋଡ୍ କରନ୍ତୁ</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/or/">⁦kamikazi951.github.io/TinyDictation/or/⁩</a><br>
-ମାଗଣା ଓ ଓପନ୍ ସୋର୍ସ। ⁦2.8 MB⁩, ଖାତା ଦରକାର ନାହିଁ।</p>
+ମାଗଣା ଓ ଓପନ୍ ସୋର୍ସ। ⁦2.9 MB⁩, ଖାତା ଦରକାର ନାହିଁ।</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

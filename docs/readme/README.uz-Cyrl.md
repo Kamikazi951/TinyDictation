@@ -6,7 +6,7 @@
 Тугмани босиб туриб гапиринг ва қўйиб юборинг. Сўзларингиз исталган Windows дастурида курсор турган жойда пайдо бўлади.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows учун юклаб олиш</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/uz-Cyrl/">⁦kamikazi951.github.io/TinyDictation/uz-Cyrl/⁩</a><br>
-Бепул ва очиқ кодли. ⁦2.8 MB⁩, ҳисоб керак эмас.</p>
+Бепул ва очиқ кодли. ⁦2.9 MB⁩, ҳисоб керак эмас.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

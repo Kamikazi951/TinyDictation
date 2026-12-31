@@ -6,7 +6,7 @@
 Przytrzymaj klawisz, mów, puść. Słowa pojawią się tam, gdzie jest kursor, w dowolnym programie Windows.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Pobierz dla Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/pl/">⁦kamikazi951.github.io/TinyDictation/pl/⁩</a><br>
-Bezpłatny, z otwartym kodem. ⁦2.8 MB⁩, bez konta.</p>
+Bezpłatny, z otwartym kodem. ⁦2.9 MB⁩, bez konta.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

@@ -6,7 +6,7 @@
 Bir tuşu basılı tutun, konuşun, bırakın. Sözleriniz, herhangi bir Windows programında imlecinizin olduğu yerde belirir.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows için indir</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/tr/">⁦kamikazi951.github.io/TinyDictation/tr/⁩</a><br>
-Ücretsiz ve açık kaynaklı. ⁦2.8 MB⁩, hesap gerekmez.</p>
+Ücretsiz ve açık kaynaklı. ⁦2.9 MB⁩, hesap gerekmez.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

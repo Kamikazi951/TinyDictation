@@ -6,7 +6,7 @@
 යතුරක් ඔබාගෙන, කතා කර, අතහරින්න. ඕනෑම Windows වැඩසටහනක, ඔබේ කර්සරය ඇති තැන ඔබේ වචන දිස් වේ.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows සඳහා බාගන්න</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/si/">⁦kamikazi951.github.io/TinyDictation/si/⁩</a><br>
-නොමිලේ සහ විවෘත මූලාශ්‍ර. ⁦2.8 MB⁩, ගිණුමක් නැත.</p>
+නොමිලේ සහ විවෘත මූලාශ්‍ර. ⁦2.9 MB⁩, ගිණුමක් නැත.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

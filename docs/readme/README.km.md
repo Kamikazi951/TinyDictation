@@ -6,7 +6,7 @@
 សង្កត់គ្រាប់ចុច និយាយ រួចលែងវិញ។ ពាក្យរបស់អ្នកនឹងបង្ហាញនៅត្រង់ទស្សន៍ទ្រនិច ក្នុងគ្រប់កម្មវិធី Windows។</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>ទាញយកសម្រាប់ Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/km/">⁦kamikazi951.github.io/TinyDictation/km/⁩</a><br>
-ឥតគិតថ្លៃ និងប្រភពកូដបើកចំហ។ ⁦2.8 MB⁩ មិនបាច់មានគណនី។</p>
+ឥតគិតថ្លៃ និងប្រភពកូដបើកចំហ។ ⁦2.9 MB⁩ មិនបាច់មានគណនី។</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

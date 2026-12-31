@@ -6,7 +6,7 @@
 ခလုတ်ကို ဖိထားပါ၊ ပြောပါ၊ လွှတ်ပါ။ မည်သည့် Windows ပရိုဂရမ်တွင်မဆို ကာဆာရှိရာနေရာ၌ သင့်စကားများ ပေါ်လာမည်။</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows အတွက် ဒေါင်းလုဒ်</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/my/">⁦kamikazi951.github.io/TinyDictation/my/⁩</a><br>
-အခမဲ့ဖြစ်ပြီး အိုးပင်းဆို့စ်ဖြစ်သည်။ ⁦2.8 MB⁩၊ အကောင့်မလိုပါ။</p>
+အခမဲ့ဖြစ်ပြီး အိုးပင်းဆို့စ်ဖြစ်သည်။ ⁦2.9 MB⁩၊ အကောင့်မလိုပါ။</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

@@ -6,7 +6,7 @@
 Баскычты басып туруп сүйлөңүз да, коё бериңиз. Сөздөрүңүз каалаган Windows программасында курсор турган жерде пайда болот.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows үчүн жүктөп алуу</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ky/">⁦kamikazi951.github.io/TinyDictation/ky/⁩</a><br>
-Акысыз жана коду ачык. ⁦2.8 MB⁩, аккаунт керек эмес.</p>
+Акысыз жана коду ачык. ⁦2.9 MB⁩, аккаунт керек эмес.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

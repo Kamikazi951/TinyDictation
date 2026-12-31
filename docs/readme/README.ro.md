@@ -6,7 +6,7 @@
 Țineți apăsată o tastă, vorbiți, eliberați. Cuvintele apar acolo unde este cursorul, în orice program Windows.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Descărcați pentru Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ro/">⁦kamikazi951.github.io/TinyDictation/ro/⁩</a><br>
-Gratuit și open source. ⁦2.8 MB⁩, fără cont.</p>
+Gratuit și open source. ⁦2.9 MB⁩, fără cont.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

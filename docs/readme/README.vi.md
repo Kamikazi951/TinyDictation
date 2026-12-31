@@ -6,7 +6,7 @@
 Giữ một phím, nói, rồi thả ra. Lời của bạn xuất hiện ngay tại con trỏ, trong mọi chương trình Windows.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Tải xuống cho Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/vi/">⁦kamikazi951.github.io/TinyDictation/vi/⁩</a><br>
-Miễn phí và mã nguồn mở. ⁦2.8 MB⁩, không cần tài khoản.</p>
+Miễn phí và mã nguồn mở. ⁦2.9 MB⁩, không cần tài khoản.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

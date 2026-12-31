@@ -6,7 +6,7 @@
 Tugmani bosib turib gapiring va qo‘yib yuboring. So‘zlaringiz istalgan Windows dasturida kursor turgan joyda paydo bo‘ladi.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows uchun yuklab olish</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/uz/">⁦kamikazi951.github.io/TinyDictation/uz/⁩</a><br>
-Bepul va ochiq kodli. ⁦2.8 MB⁩, hisob kerak emas.</p>
+Bepul va ochiq kodli. ⁦2.9 MB⁩, hisob kerak emas.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

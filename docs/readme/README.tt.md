@@ -6,7 +6,7 @@
 Төймәгә басып торып сөйләгез дә ычкындырыгыз. Сүзләрегез теләсә нинди Windows программасында курсор торган урында барлыкка килә.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows өчен йөкләп алу</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/tt/">⁦kamikazi951.github.io/TinyDictation/tt/⁩</a><br>
-Бушлай һәм ачык кодлы. ⁦2.8 MB⁩, аккаунт кирәкми.</p>
+Бушлай һәм ачык кодлы. ⁦2.9 MB⁩, аккаунт кирәкми.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

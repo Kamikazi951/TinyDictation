@@ -6,7 +6,7 @@
 ఒక కీ నొక్కి పట్టుకుని మాట్లాడండి, తర్వాత వదిలేయండి. ఏ Windows ప్రోగ్రామ్‌లోనైనా మీ కర్సర్ ఉన్న చోటే మీ మాటలు కనిపిస్తాయి.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows కోసం డౌన్‌లోడ్ చేయండి</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/te/">⁦kamikazi951.github.io/TinyDictation/te/⁩</a><br>
-ఉచితం, ఓపెన్ సోర్స్. ⁦2.8 MB⁩, ఖాతా అవసరం లేదు.</p>
+ఉచితం, ఓపెన్ సోర్స్. ⁦2.9 MB⁩, ఖాతా అవసరం లేదు.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

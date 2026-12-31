@@ -6,7 +6,7 @@
 החזיקו מקש, דברו, שחררו. המילים מופיעות במקום שבו נמצא הסמן, בכל תוכנה של Windows.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>הורדה ל-Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/he/">⁦kamikazi951.github.io/TinyDictation/he/⁩</a><br>
-חינם ובקוד פתוח. ⁦2.8 MB⁩, בלי חשבון.</p>
+חינם ובקוד פתוח. ⁦2.9 MB⁩, בלי חשבון.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

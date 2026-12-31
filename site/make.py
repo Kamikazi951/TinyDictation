@@ -5,8 +5,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BASE, REPO = "https://kamikazi951.github.io/TinyDictation/", "https://github.com/Kamikazi951/TinyDictation"
 GET = REPO + "/releases/latest/download/TinyDictation-Setup.exe"
-# Each between two marks that keep "2.8 MB" in this order inside Arabic.
-SIZES = {"{size}": "\u20662.8 MB\u2069", "{idle}": "\u20662.3 MB\u2069", "{busy}": "\u206683 MB\u2069"}
+# Each between two marks that keep "2.9 MB" in this order inside Arabic.
+SIZES = {"{size}": "\u20662.9 MB\u2069", "{idle}": "\u20662.3 MB\u2069", "{busy}": "\u206683 MB\u2069"}
 RTL = {"ar", "fa", "ur", "he", "ckb"}
 
 

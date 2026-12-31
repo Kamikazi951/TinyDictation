@@ -126,7 +126,7 @@ web.title=TinyDictation: hold a key, speak, and it is typed
 web.headline=Say it. It is typed.
 web.intro=Hold a key, speak, let go. Your words appear where your cursor is, in any Windows program.
 web.download=Download for Windows
-# {size} is 2.8 MB
+# {size} is 2.9 MB
 web.free=Free and open source. {size}, no account.
 web.code=See the code
 web.all_versions=All versions

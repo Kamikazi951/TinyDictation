@@ -6,7 +6,7 @@
 کلیدی را نگه دارید، صحبت کنید، رها کنید. کلمات شما همان‌جا که مکان‌نما هست ظاهر می‌شوند، در هر برنامهٔ Windows.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>دانلود برای Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/fa/">⁦kamikazi951.github.io/TinyDictation/fa/⁩</a><br>
-رایگان و متن‌باز. ⁦2.8 MB⁩، بدون حساب کاربری.</p>
+رایگان و متن‌باز. ⁦2.9 MB⁩، بدون حساب کاربری.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

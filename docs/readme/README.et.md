@@ -6,7 +6,7 @@
 Hoidke klahvi all, rääkige, laske lahti. Teie sõnad ilmuvad sinna, kus on kursor, igas Windowsi programmis.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Laadi alla Windowsile</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/et/">⁦kamikazi951.github.io/TinyDictation/et/⁩</a><br>
-Tasuta ja avatud lähtekoodiga. ⁦2.8 MB⁩, kontot pole vaja.</p>
+Tasuta ja avatud lähtekoodiga. ⁦2.9 MB⁩, kontot pole vaja.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

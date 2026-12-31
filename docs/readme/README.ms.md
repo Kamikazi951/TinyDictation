@@ -6,7 +6,7 @@
 Tahan kekunci, bercakap, lepaskan. Kata-kata anda muncul di tempat kursor berada, dalam mana-mana program Windows.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Muat turun untuk Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ms/">⁦kamikazi951.github.io/TinyDictation/ms/⁩</a><br>
-Percuma dan sumber terbuka. ⁦2.8 MB⁩, tanpa akaun.</p>
+Percuma dan sumber terbuka. ⁦2.9 MB⁩, tanpa akaun.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

@@ -6,7 +6,7 @@
 Düwmä basyp saklaň, gürläň, goýberiň. Sözleriňiz islendik Windows programmasynda kursoryň duran ýerinde peýda bolýar.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows üçin ýükläň</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/tk/">⁦kamikazi951.github.io/TinyDictation/tk/⁩</a><br>
-Mugt we açyk kodly. ⁦2.8 MB⁩, hasap gerek däl.</p>
+Mugt we açyk kodly. ⁦2.9 MB⁩, hasap gerek däl.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

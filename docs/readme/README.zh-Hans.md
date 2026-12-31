@@ -6,7 +6,7 @@
 按住按键，说话，松开。在任何 Windows 程序中，你说的话都会出现在光标所在的位置。</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>下载 Windows 版</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/zh-Hans/">⁦kamikazi951.github.io/TinyDictation/zh-Hans/⁩</a><br>
-免费且开源。⁦2.8 MB⁩，无需账号。</p>
+免费且开源。⁦2.9 MB⁩，无需账号。</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

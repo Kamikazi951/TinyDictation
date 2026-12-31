@@ -6,7 +6,7 @@
 Podržte kláves, hovorte, pustite. Slová sa objavia tam, kde máte kurzor, v ktoromkoľvek programe vo Windows.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Stiahnuť pre Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/sk/">⁦kamikazi951.github.io/TinyDictation/sk/⁩</a><br>
-Zadarmo a s otvoreným kódom. ⁦2.8 MB⁩, bez účtu.</p>
+Zadarmo a s otvoreným kódom. ⁦2.9 MB⁩, bez účtu.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

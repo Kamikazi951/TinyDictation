@@ -6,7 +6,7 @@
 Սեղմած պահեք ստեղնը, խոսեք, բաց թողեք։ Ձեր բառերը կհայտնվեն այնտեղ, որտեղ կուրսորն է՝ Windows-ի ցանկացած ծրագրում։</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Ներբեռնել Windows-ի համար</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/hy/">⁦kamikazi951.github.io/TinyDictation/hy/⁩</a><br>
-Անվճար և բաց կոդով։ ⁦2.8 MB⁩, առանց հաշվի։</p>
+Անվճար և բաց կոդով։ ⁦2.9 MB⁩, առանց հաշվի։</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

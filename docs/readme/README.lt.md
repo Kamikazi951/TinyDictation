@@ -6,7 +6,7 @@
 Laikykite nuspaudę klavišą, kalbėkite, atleiskite. Jūsų žodžiai atsiranda ten, kur yra žymeklis, bet kurioje Windows programoje.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Atsisiųsti Windows sistemai</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/lt/">⁦kamikazi951.github.io/TinyDictation/lt/⁩</a><br>
-Nemokama ir atvirojo kodo. ⁦2.8 MB⁩, be paskyros.</p>
+Nemokama ir atvirojo kodo. ⁦2.9 MB⁩, be paskyros.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

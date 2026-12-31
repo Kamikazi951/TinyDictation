@@ -6,7 +6,7 @@
 Taste halten, sprechen, loslassen. Ihre Worte erscheinen dort, wo Ihr Cursor steht, in jedem Windows-Programm.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Für Windows herunterladen</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/de/">⁦kamikazi951.github.io/TinyDictation/de/⁩</a><br>
-Kostenlos und Open Source. ⁦2.8 MB⁩, kein Konto.</p>
+Kostenlos und Open Source. ⁦2.9 MB⁩, kein Konto.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

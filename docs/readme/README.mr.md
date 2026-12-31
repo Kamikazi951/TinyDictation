@@ -6,7 +6,7 @@
 की दाबून ठेवा, बोला, सोडा. Windows च्या कोणत्याही प्रोग्राममध्ये, जिथे तुमचा कर्सर आहे तिथे तुमचे शब्द उमटतात.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows साठी डाउनलोड करा</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/mr/">⁦kamikazi951.github.io/TinyDictation/mr/⁩</a><br>
-मोफत आणि मुक्त स्रोत. ⁦2.8 MB⁩, खात्याची गरज नाही.</p>
+मोफत आणि मुक्त स्रोत. ⁦2.9 MB⁩, खात्याची गरज नाही.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

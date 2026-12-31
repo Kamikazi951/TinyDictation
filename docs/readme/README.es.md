@@ -6,7 +6,7 @@
 Mantén una tecla, habla y suelta. Tus palabras aparecen donde está el cursor, en cualquier programa de Windows.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Descargar para Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/es/">⁦kamikazi951.github.io/TinyDictation/es/⁩</a><br>
-Gratis y de código abierto. ⁦2.8 MB⁩, sin cuenta.</p>
+Gratis y de código abierto. ⁦2.9 MB⁩, sin cuenta.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

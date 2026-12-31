@@ -6,7 +6,7 @@
 Κρατήστε ένα πλήκτρο, μιλήστε, αφήστε το. Τα λόγια σας εμφανίζονται εκεί που είναι ο δρομέας, σε κάθε πρόγραμμα των Windows.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Λήψη για Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/el/">⁦kamikazi951.github.io/TinyDictation/el/⁩</a><br>
-Δωρεάν και ανοιχτού κώδικα. ⁦2.8 MB⁩, χωρίς λογαριασμό.</p>
+Δωρεάν και ανοιχτού κώδικα. ⁦2.9 MB⁩, χωρίς λογαριασμό.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

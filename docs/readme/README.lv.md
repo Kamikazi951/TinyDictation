@@ -6,7 +6,7 @@
 Turiet taustiņu, runājiet, atlaidiet. Jūsu vārdi parādās tur, kur ir kursors, jebkurā Windows programmā.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Lejupielādēt sistēmai Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/lv/">⁦kamikazi951.github.io/TinyDictation/lv/⁩</a><br>
-Bezmaksas un atvērtā koda. ⁦2.8 MB⁩, bez konta.</p>
+Bezmaksas un atvērtā koda. ⁦2.9 MB⁩, bez konta.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

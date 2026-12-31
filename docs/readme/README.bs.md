@@ -6,7 +6,7 @@
 Držite tipku, govorite, pustite. Vaše riječi se pojavljuju tamo gdje je kursor, u bilo kojem programu za Windows.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Preuzmi za Windows</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/bs/">⁦kamikazi951.github.io/TinyDictation/bs/⁩</a><br>
-Besplatno i otvorenog koda. ⁦2.8 MB⁩, bez računa.</p>
+Besplatno i otvorenog koda. ⁦2.9 MB⁩, bez računa.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

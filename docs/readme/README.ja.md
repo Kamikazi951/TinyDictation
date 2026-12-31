@@ -6,7 +6,7 @@
 キーを押して、話して、離すだけ。どの Windows アプリでも、カーソルの位置に言葉が入力されます。</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows 版をダウンロード</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ja/">⁦kamikazi951.github.io/TinyDictation/ja/⁩</a><br>
-無料のオープンソース。⁦2.8 MB⁩、アカウント不要。</p>
+無料のオープンソース。⁦2.9 MB⁩、アカウント不要。</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

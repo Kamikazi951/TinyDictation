@@ -6,7 +6,7 @@
 ಒಂದು ಕೀಲಿಯನ್ನು ಒತ್ತಿ ಹಿಡಿದು ಮಾತನಾಡಿ, ನಂತರ ಬಿಡಿ. ಯಾವುದೇ Windows ಪ್ರೋಗ್ರಾಂನಲ್ಲಿ, ನಿಮ್ಮ ಕರ್ಸರ್ ಇರುವಲ್ಲಿಯೇ ನಿಮ್ಮ ಮಾತುಗಳು ಮೂಡುತ್ತವೆ.</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows ಗಾಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/kn/">⁦kamikazi951.github.io/TinyDictation/kn/⁩</a><br>
-ಉಚಿತ ಮತ್ತು ಮುಕ್ತ ಮೂಲ. ⁦2.8 MB⁩, ಖಾತೆ ಬೇಕಿಲ್ಲ.</p>
+ಉಚಿತ ಮತ್ತು ಮುಕ್ತ ಮೂಲ. ⁦2.9 MB⁩, ಖಾತೆ ಬೇಕಿಲ್ಲ.</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

@@ -6,7 +6,7 @@
 ایک کلید دبائے رکھیں، بولیں، چھوڑ دیں۔ آپ کے الفاظ Windows کے کسی بھی پروگرام میں وہیں آ جاتے ہیں جہاں آپ کا کرسر ہو۔</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows کے لیے ڈاؤن لوڈ کریں</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/ur/">⁦kamikazi951.github.io/TinyDictation/ur/⁩</a><br>
-مفت اور اوپن سورس۔ ⁦2.8 MB⁩، کوئی اکاؤنٹ نہیں۔</p>
+مفت اور اوپن سورس۔ ⁦2.9 MB⁩، کوئی اکاؤنٹ نہیں۔</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 

@@ -6,7 +6,7 @@
 कुंजी दबाए रखें, बोलें, छोड़ दें। Windows के किसी भी प्रोग्राम में, जहाँ आपका कर्सर है, वहीं आपके शब्द आ जाते हैं।</p>
 
 <p align="center"><a href="https://github.com/Kamikazi951/TinyDictation/releases/latest/download/TinyDictation-Setup.exe"><b>Windows के लिए डाउनलोड करें</b></a> · <a href="https://kamikazi951.github.io/TinyDictation/hi/">⁦kamikazi951.github.io/TinyDictation/hi/⁩</a><br>
-मुफ़्त और ओपन सोर्स। ⁦2.8 MB⁩, कोई खाता नहीं।</p>
+मुफ़्त और ओपन सोर्स। ⁦2.9 MB⁩, कोई खाता नहीं।</p>
 
 <p align="center"><img src="../screens/1-demo.gif" width="880" alt=""></p>
 
