@@ -27,6 +27,8 @@ const CLEAR: u32 = WM_APP + 5;
 const MIC_GONE: u32 = WM_APP + 6;
 /// The program was started once more: show the settings.
 const OPEN_NOW: u32 = WM_APP + 7;
+/// A button of a deck asks or tells something, see `App::deck`. deck/src/main.rs knows this number.
+const DECK: u32 = WM_APP + 8;
 const KEY: i32 = 1;
 const CANCEL_KEY: i32 = 2;
 /// Esc with Ctrl and Shift held belongs to Windows (Task Manager), so while the keys are down Backspace cancels.
@@ -71,7 +73,8 @@ enum Phase {
 /// `first` to `id` are the dictations that count: the user can speak on while the last words of the one before still come.
 /// `before` is the text of those that are done, and is typed together with the last one.
 struct App { window: HWND, engine: Engine, wav: Option<PathBuf>, overlay: Option<Overlay>, phase: Phase, id: u32, first: u32, before: String, eating: bool, target: HWND, scene: Scene, last: String, used: Instant, smooth: bool, settings: Settings, panel: Option<Panel>, /// Why the shortcut does not work, if so.
-    trouble: Option<String>, beat: u32 }
+    trouble: Option<String>, beat: u32, /// The button of a deck is down; when we last heard so.
+    deck: Option<Instant> }
 
 impl App {
     fn key(&mut self) {
@@ -83,6 +86,22 @@ impl App {
             Phase::Finishing => self.start(true),
             Phase::Typing { text, .. } => { self.before = format!("{text} "); self.start(true); }
             Phase::Idle | Phase::Stuck { .. } | Phase::Notice { .. } => self.start(false),
+        }
+    }
+    /// 1 when a deck's button goes down, 2 when it goes up; it works like the shortcut. The answer says what is going on: bit 16 always,
+    /// then 0 idle, 1 listening with the loudness in bits 8 to 15, 2 working, 3 something to look at on the screen.
+    fn deck(&mut self, what: usize) -> usize {
+        match what {
+            1 => { self.deck = Some(Instant::now()); self.key(); }
+            2 => self.deck = None,
+            _ => if let Some(d) = &mut self.deck { *d = Instant::now(); }, // the plugin is still there, so the button is still down
+        }
+        1 << 16 | match &self.phase {
+            Phase::Listening { .. } => 1 | ((overlay::loud(self.scene.level) * 255.0) as usize) << 8,
+            Phase::Finishing | Phase::Typing { .. } => 2,
+            Phase::Stuck { .. } => 3,
+            Phase::Notice { .. } if self.scene.warning => 3,
+            Phase::Notice { .. } | Phase::Idle => 0,
         }
     }
     /// `on` when the text before belongs to it.
@@ -197,6 +216,7 @@ impl App {
     }
     fn tick(&mut self) {
         let key = VIRTUAL_KEY(self.settings.key as u16);
+        let down = target::down(key) || self.deck.is_some_and(|d| d.elapsed() < Duration::from_secs(1));
         if self.eating && !target::down(key) {
             self.eating = false;
             for id in (EAT..EAT + 16).chain([CANCEL_HELD]) { unsafe { let _ = UnregisterHotKey(Some(self.window), id); } }
@@ -214,7 +234,7 @@ impl App {
                 self.scene.level = mic.level().unwrap_or(0.0);
                 self.scene.buttons = !*held;
                 if !*held && news.elapsed() > FORGOTTEN { mic.finish(); self.phase = Phase::Finishing; return; }
-                if *held && !target::down(key) {
+                if *held && !down {
                     *held = false;
                     if since.elapsed() >= TAP { mic.finish(); self.phase = Phase::Finishing; }
                 }
@@ -394,6 +414,7 @@ unsafe extern "system" fn proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRE
     match msg {
         TRAY if lp.0 as u32 == WM_LBUTTONUP => { with(App::open_panel); }
         TRAY => if lp.0 as u32 == WM_RBUTTONUP { menu(h); },
+        DECK => return LRESULT(with(|a| a.deck(wp.0)).unwrap_or(0) as isize),
         OPEN_NOW => { with(App::open_panel); }
         WM_COMMAND if wp.0 & 0xffff == OPEN => { with(App::open_panel); }
         WM_COMMAND if wp.0 & 0xffff == COPY_LAST => { with(|a| if matches!(a.phase, Phase::Idle | Phase::Stuck { .. } | Phase::Notice { .. }) { a.copy_last() }); }
@@ -513,7 +534,7 @@ fn main() -> windows::core::Result<()> {
         let window = CreateWindowExW(WINDOW_EX_STYLE(0), w!("TinyDictation"), w!("TinyDictation"), WS_POPUP, 0, 0, 0, 0, None, None, Some(me.into()), None)?;
         let (dir, to) = (models(), window.0 as isize);
         let engine = Engine::new(Files { asr: dir.join("ar.tzf"), vad: dir.join("silero_vad.onnx") }, move |id, u| { MAIL.lock().unwrap().push((id, u)); post(to, ENGINE, id); });
-        APP.set(Some(App { window, engine, wav, overlay: None, phase: Phase::Idle, id: 0, first: 1, before: String::new(), eating: false, target: HWND::default(), scene: Scene::default(), last: String::new(), used: Instant::now(), smooth: true, settings: Settings::load(), panel: None, trouble: None, beat: 0 }));
+        APP.set(Some(App { window, engine, wav, overlay: None, phase: Phase::Idle, id: 0, first: 1, before: String::new(), eating: false, target: HWND::default(), scene: Scene::default(), last: String::new(), used: Instant::now(), smooth: true, settings: Settings::load(), panel: None, trouble: None, beat: 0, deck: None }));
         add_tray(window);
         let _ = WTSRegisterSessionNotification(window, NOTIFY_FOR_THIS_SESSION);
         with(|a| if !a.bind() {

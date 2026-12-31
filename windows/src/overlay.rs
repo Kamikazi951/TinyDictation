@@ -53,7 +53,7 @@ pub fn right_to_left(s: &str) -> bool {
 }
 
 /// Loudness as people hear it: a quiet room is 0, a clear voice near 1.
-fn loud(peak: f32) -> f32 { ((20.0 * peak.max(1e-5).log10() + 46.0) / 36.0).clamp(0.0, 1.0) }
+pub fn loud(peak: f32) -> f32 { ((20.0 * peak.max(1e-5).log10() + 46.0) / 36.0).clamp(0.0, 1.0) }
 
 /// Heights of the bars, 0 to 1, `t` seconds after the start. Without a voice a small wave runs through them; a voice lifts the middle most.
 fn wave(t: f32, voice: f32, working: bool) -> [f32; BARS] {

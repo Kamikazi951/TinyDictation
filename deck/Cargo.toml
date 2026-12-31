@@ -1,0 +1,11 @@
+[package]
+name = "tinydictation-deck"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "A TinyDictation button for Stream Deck and OpenDeck."
+publish = false
+
+[dependencies]
+serde_json = "1"
+tungstenite = { version = "=0.28.0", default-features = false, features = ["handshake"] }

@@ -1,0 +1,27 @@
+{
+  "Name": "TinyDictation",
+  "UUID": "com.kamikazi951.tinydictation",
+  "Version": "0.1.0.0",
+  "Author": "Kamikazi951",
+  "Description": "A button that listens while you hold it and types what you said. TinyDictation must be running.",
+  "URL": "https://github.com/Kamikazi951/TinyDictation",
+  "Category": "TinyDictation",
+  "CategoryIcon": "imgs/category",
+  "Icon": "imgs/plugin",
+  "CodePath": "tinydictation-deck.exe",
+  "CodePathWin": "tinydictation-deck.exe",
+  "SDKVersion": 2,
+  "Software": { "MinimumVersion": "6.4" },
+  "OS": [{ "Platform": "windows", "MinimumVersion": "10" }],
+  "Actions": [
+    {
+      "UUID": "com.kamikazi951.tinydictation.dictate",
+      "Name": "Dictate",
+      "Tooltip": "Hold it and speak, or tap once to start and once to end",
+      "Icon": "imgs/a-dictate",
+      "Controllers": ["Keypad"],
+      "DisableAutomaticStates": true,
+      "States": [{ "Image": "imgs/dictate", "TitleAlignment": "bottom", "FontSize": 12 }]
+    }
+  ]
+}

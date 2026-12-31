@@ -12,6 +12,12 @@ It uses Segoe UI, or [Thmanyah's font](https://font.thmanyah.com/) if you instal
 
 Works today on Windows, in 12 kinds of Arabic.
 
+## A button on a Stream Deck or OpenDeck
+
+One small plugin works in both. Hold its key and speak, or tap it once to start and once to end. The key moves with your voice, shows a check mark once the text is typed, and `!` when there is something to read on the screen. TinyDictation must be running.
+
+`cargo build --release`, then `python deck/pack.py`, makes `target/TinyDictation.streamDeckPlugin`. **Stream Deck**: open that file. **OpenDeck**: *Plugins*, then *Install from file*.
+
 ## Build
 
 `models/` needs `ar.tzf` and `silero_vad.onnx`, unpacked from `models/*.gz` of TinyASR at the commit named in `vendor/README.md`.
