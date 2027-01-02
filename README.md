@@ -90,7 +90,7 @@ Measured on 31 December 2026 with version 0.1.0, on a Ryzen 9 5950X with Windows
 | Waiting beside the clock | **2.3 MB** | 0 % |
 | While you speak | **83 MB** | about half of one core |
 
-RAM is the program's private memory. The program is one file of 2.1 MB, and each language is a download of 30 to 40 MB that takes a little more on disk (English: 38 MB). It needs no graphics card.
+RAM is the program's private memory. The program is one file of 2.3 MB, and each language is a download of 30 to 40 MB that takes a little more on disk (English: 38 MB). It needs no graphics card.
 
 ## Privacy
 

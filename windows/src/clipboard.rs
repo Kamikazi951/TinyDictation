@@ -69,13 +69,15 @@ fn to_keep(all: &[(u32, String)]) -> Option<Vec<u32>> {
         // What a password manager put there it also wants to take away again. The next are pieces of an open document or of a mail, and the last say without any data that a whole line was copied.
         _ => matches!(name, "ExcludeClipboardContentFromMonitorProcessing" | "Clipboard Viewer Ignore" | "FileContents" | "Embed Source" | "Link Source" | "ObjectLink" | "OwnerLink" | "Native" | "MSDEVLineSelect" | "MSDEVColumnSelect" | "VisualStudioEditorOperationsLineCutCopyClipboardTag"),
     };
+    // Addresses in the other program, which may be there even when there is nothing else.
+    let all: Vec<_> = all.iter().filter(|(_, name)| !matches!(name.as_str(), "DataObject" | "Ole Private Data")).collect();
     if all.iter().any(|(f, name)| fixed(*f, name)) || !all.is_empty() && !all.iter().any(|(f, _)| *f == TEXT || PICTURES.contains(f)) { return None; }
     let picture = all.iter().map(|a| a.0).find(|f| PICTURES.contains(f));
-    Some(all.iter().filter(|(f, name)| match f {
+    Some(all.iter().map(|a| a.0).filter(|f| match f {
         1 | 2 | 7 | 9 | 16 => false, // Windows makes these from the others
         8 | 17 => Some(*f) == picture,
-        _ => !matches!(name.as_str(), "DataObject" | "Ole Private Data"), // addresses in the other program
-    }).map(|a| a.0).collect())
+        _ => true,
+    }).collect())
 }
 /// Copies what the clipboard has, if it can be put back. Asks the program that it comes from, so it can take a while: call it on a thread of its own.
 pub fn look() -> Option<Old> {
@@ -148,7 +150,7 @@ mod tests {
     fn kept(all: &[(u32, &str)]) -> Option<Vec<u32>> { to_keep(&all.iter().map(|a| (a.0, a.1.to_string())).collect::<Vec<_>>()) }
     #[test]
     fn only_a_clipboard_that_can_be_put_back_is_touched() {
-        assert_eq!(kept(&[]), Some(vec![]));
+        assert_eq!((kept(&[]), kept(&[(0xc003, "DataObject"), (0xc008, "Ole Private Data")])), (Some(vec![]), Some(vec![])));
         assert_eq!(kept(&[(0xc001, "HTML Format"), (13, ""), (16, ""), (1, ""), (7, "")]), Some(vec![0xc001, 13]));
         assert_eq!(kept(&[(2, ""), (17, ""), (8, ""), (0xc002, "PNG"), (0xc003, "DataObject")]), Some(vec![17, 0xc002]));
         for bad in [&[(15, "")][..], &[(15, ""), (13, "")], &[(13, ""), (14, "")], &[(13, ""), (0xc004, "Embed Source")], &[(13, ""), (0xc007, "MSDEVLineSelect")], &[(13, ""), (0xc005, "ExcludeClipboardContentFromMonitorProcessing")], &[(0xc006, "Something")]] { assert_eq!(kept(bad), None, "{bad:?}"); }
