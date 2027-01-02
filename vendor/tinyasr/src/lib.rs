@@ -38,6 +38,7 @@
 
 #![cfg_attr(all(not(feature = "std"), not(test)), no_std)]
 #![deny(unsafe_code)]
+#![allow(dead_code)] // TinyDictation: what its changes leave unused
 
 #[macro_use] // vec! in every module, also without std
 extern crate alloc;

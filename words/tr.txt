@@ -65,6 +65,8 @@ not_saved=Ayarlar kaydedilemedi.
 not_opened=Ayarlar açılmadı: {why}
 startup_refused=Windows değişikliği kabul etmedi.
 menu_copy=Son metni kopyala
+menu_words=Sözcüklerim
+words_help=Her satıra bir sözcük ya da ad yazın, örneğin Claude Code. Yanlış çıkan bir sözcüğü düzeltmek için: duyulan = doğrusu
 menu_settings=Ayarlar
 menu_quit=Çıkış
 no_place=Windows indirilen dosyanın nerede saklanacağını bildirmedi.
@@ -91,7 +93,7 @@ web.private=Konuşma kendi bilgisayarınızda tanınır. Hiçbir şey gönderilm
 web.light_title=Unutacağınız kadar hafif
 web.light=Beklerken {idle} bellek ve işlemcinin %0 kadarını, siz konuşurken {busy} bellek kullanır. Ekran kartı gerekmez.
 web.small_title=Her gün için yapıldı
-web.small=Koyu ve açık tema, kendi kısayolunuz, Stream Deck ve OpenDeck için bir düğme ve dokunulmayan bir pano.
+web.small=Koyu ve açık tema, kendi kısayolunuz, kendi sözcüklerinizin listesi ve Stream Deck ile OpenDeck için bir düğme. Daha önce kopyaladıklarınız panoda kalır.
 web.install_title=Üç adım
 web.install_1=Yükleyiciyi indirip açın. Yönetici izni istemez.
 web.install_2=Konuştuğunuz dili seçin. Bir kez indirilir.

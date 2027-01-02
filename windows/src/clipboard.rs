@@ -1,0 +1,152 @@
+//! The clipboard: copying, and lending it for a moment to put a text into another program at once.
+use std::{sync::Mutex, time::Duration};
+use windows::{Win32::{Foundation::{ERROR_SUCCESS, GlobalFree, HANDLE, HGLOBAL, HWND, SetLastError}, System::{DataExchange::{CloseClipboard, EmptyClipboard, EnumClipboardFormats, GetClipboardData, GetClipboardFormatNameW, GetClipboardOwner, GetClipboardSequenceNumber, OpenClipboard, RegisterClipboardFormatW, SetClipboardData}, Memory::{GMEM_MOVEABLE, GlobalAlloc, GlobalLock, GlobalSize, GlobalUnlock}}, UI::WindowsAndMessaging::IsHungAppWindow}, core::{PCWSTR, Result, w}};
+
+const TEXT: u32 = 13;
+/// Two kinds of the same picture: Windows makes the one from the other.
+const PICTURES: [u32; 2] = [8, 17];
+/// More than this is not copied to be put back.
+const MOST: usize = 64 << 20;
+/// Marks what history, cloud and clipboard managers should not look at. Password managers use it too.
+const PRIVATE: PCWSTR = w!("ExcludeClipboardContentFromMonitorProcessing");
+
+/// The text that is promised and that nobody has read yet. Windows asks for it, see `hand_over`, and so we know when somebody does.
+static PROMISED: Mutex<Option<String>> = Mutex::new(None);
+
+/// The clipboard is ours to use until this goes.
+struct Open;
+impl Drop for Open { fn drop(&mut self) { unsafe { let _ = CloseClipboard(); } } }
+fn open(owner: Option<HWND>) -> Option<Open> {
+    // Another program may have it for a moment.
+    (0..10).any(|i| { if i > 0 { std::thread::sleep(Duration::from_millis(10)); } unsafe { OpenClipboard(owner) }.is_ok() }).then_some(Open)
+}
+fn put(format: u32, data: &[u8]) -> Result<()> {
+    // SAFETY: the memory is as long as `data`; once SetClipboardData worked it belongs to Windows.
+    unsafe {
+        let m = GlobalAlloc(GMEM_MOVEABLE, data.len())?;
+        std::ptr::copy_nonoverlapping(data.as_ptr(), GlobalLock(m).cast(), data.len());
+        let _ = GlobalUnlock(m);
+        if let Err(e) = SetClipboardData(format, Some(HANDLE(m.0))) { let _ = GlobalFree(Some(m)); return Err(e); }
+    }
+    Ok(())
+}
+/// What it has in this format. None when there is nothing, or when it is no plain memory.
+fn get(format: u32) -> Option<Vec<u8>> {
+    // SAFETY: the memory belongs to Windows and is read only while it is locked, up to its size.
+    unsafe {
+        let m = HGLOBAL(GetClipboardData(format).ok()?.0);
+        let (p, n) = (GlobalLock(m) as *const u8, GlobalSize(m));
+        if p.is_null() { return None; }
+        let data = (n <= MOST).then(|| std::slice::from_raw_parts(p, n).to_vec());
+        let _ = GlobalUnlock(m);
+        data
+    }
+}
+fn bytes(text: &str) -> Vec<u8> { text.encode_utf16().chain([0]).flat_map(u16::to_ne_bytes).collect() }
+
+pub fn copy(owner: HWND, text: &str) -> bool {
+    let Some(_open) = open(Some(owner)) else { return false };
+    unsafe { EmptyClipboard() }.is_ok() && put(TEXT, &bytes(text)).is_ok()
+}
+/// The text in the clipboard, if there is one.
+pub fn read(owner: HWND) -> Option<String> {
+    let _open = open(Some(owner))?;
+    let all: Vec<u16> = get(TEXT)?.chunks_exact(2).map(|b| u16::from_ne_bytes([b[0], b[1]])).take_while(|c| *c != 0).collect();
+    Some(String::from_utf16_lossy(&all))
+}
+
+/// What the clipboard had, and the number that Windows gave this state of it.
+pub struct Old { all: Vec<(u32, Vec<u8>)>, number: u32 }
+
+/// Of all formats in the clipboard, those to copy so that it can be put back. None when that cannot be done well, and then it must not be touched.
+fn to_keep(all: &[(u32, String)]) -> Option<Vec<u32>> {
+    let fixed = |f: u32, name: &str| match f {
+        3 | 14 | 15 | 128..=143 | 0x200..=0x3ff => true, // drawings, files, and what only the program it comes from can show
+        // What a password manager put there it also wants to take away again. The others are pieces of an open document or of a mail.
+        _ => matches!(name, "ExcludeClipboardContentFromMonitorProcessing" | "Clipboard Viewer Ignore" | "FileContents" | "Embed Source" | "Link Source" | "ObjectLink" | "OwnerLink" | "Native"),
+    };
+    if all.iter().any(|(f, name)| fixed(*f, name)) || !all.is_empty() && !all.iter().any(|(f, _)| *f == TEXT || PICTURES.contains(f)) { return None; }
+    let picture = all.iter().map(|a| a.0).find(|f| PICTURES.contains(f));
+    Some(all.iter().filter(|(f, name)| match f {
+        1 | 2 | 7 | 9 | 16 => false, // Windows makes these from the others
+        8 | 17 => Some(*f) == picture,
+        _ => !matches!(name.as_str(), "DataObject" | "Ole Private Data"), // addresses in the other program
+    }).map(|a| a.0).collect())
+}
+/// Copies what the clipboard has, if it can be put back. Asks the program that it comes from, so it can take a while: call it on a thread of its own.
+pub fn look() -> Option<Old> {
+    // SAFETY: plain calls, while the clipboard is open.
+    unsafe {
+        if GetClipboardOwner().is_ok_and(|w| IsHungAppWindow(w).as_bool()) { return None; } // Windows would wait half a minute for it
+        let _open = open(None)?;
+        let (mut all, mut f) = (Vec::new(), 0);
+        loop {
+            f = EnumClipboardFormats(f);
+            if f == 0 { break; }
+            let mut name = [0; 80];
+            let n = GetClipboardFormatNameW(f, &mut name);
+            all.push((f, String::from_utf16_lossy(&name[..n.max(0) as usize])));
+        }
+        let all: Vec<_> = to_keep(&all)?.into_iter().map(|f| (f, get(f))).collect();
+        // One of the many small formats may be missing, but not the text or the picture itself.
+        if all.iter().any(|(f, data)| data.is_none() && (*f == TEXT || PICTURES.contains(f))) { return None; }
+        let all: Vec<_> = all.into_iter().filter_map(|(f, data)| Some((f, data.filter(|d| !d.is_empty())?))).collect();
+        (all.iter().map(|a| a.1.len()).sum::<usize>() <= MOST).then(|| Old { all, number: GetClipboardSequenceNumber() })
+    }
+}
+/// Asks the clipboard's history and the cloud to leave out what is there now.
+fn unseen() { for name in [w!("CanIncludeInClipboardHistory"), w!("CanUploadToCloudClipboard")] { let _ = put(unsafe { RegisterClipboardFormatW(name) }, &[0; 4]); } }
+
+/// Promises the text to the clipboard. With `old` it is there only for a moment and private. False when something else came into it meanwhile, or another program has it open.
+pub fn promise(window: HWND, text: &str, old: Option<&Old>) -> bool {
+    let Some(_open) = open(Some(window)) else { return false };
+    // SAFETY: plain calls, while the clipboard is open.
+    unsafe {
+        if old.is_some_and(|o| o.number != GetClipboardSequenceNumber()) || EmptyClipboard().is_err() { return false; }
+        if old.is_some() { unseen(); let _ = put(RegisterClipboardFormatW(PRIVATE), &[0; 4]); }
+        *PROMISED.lock().unwrap() = Some(text.into());
+        SetLastError(ERROR_SUCCESS);
+        // For a promise it answers with nothing even when it worked, and the library takes that for an error.
+        SetClipboardData(TEXT, None).map_or_else(|e| e.code().is_ok(), |_| true)
+    }
+}
+/// For WM_RENDERFORMAT: somebody reads the promised text. Windows has the clipboard open for us.
+pub fn hand_over() { if let Some(text) = PROMISED.lock().unwrap().take() { let _ = put(TEXT, &bytes(&text)); } }
+/// Whether somebody has read the promised text.
+pub fn taken() -> bool { PROMISED.lock().unwrap().is_none() }
+
+/// How long the other program may take to read the text, even on a busy PC, if nothing else says that it is done.
+const LONGEST: Duration = Duration::from_secs(8);
+/// Whether to put back now what was there. `keys` when the user holds Ctrl, Shift, Alt, the Windows key or the right mouse button, and may be about to paste it:
+/// that somebody has read our text is no proof that it was the right program, so this alone does not count.
+pub fn over(since: Duration, taken: bool, keys: bool) -> bool { since >= LONGEST || taken && keys && since >= Duration::from_millis(300) }
+/// Puts it back, unless something newer was copied meanwhile. False when another program has the clipboard open just now.
+pub fn put_back(window: HWND, old: &Old) -> bool {
+    let ours = || unsafe { GetClipboardOwner() }.is_ok_and(|w| w == window);
+    if !ours() { return true; }
+    let Some(_open) = open(Some(window)) else { return false };
+    if !ours() { return true; }
+    if unsafe { EmptyClipboard() }.is_err() { return false; }
+    for (f, data) in &old.all { let _ = put(*f, data); }
+    if !old.all.is_empty() { unseen(); }
+    true
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn kept(all: &[(u32, &str)]) -> Option<Vec<u32>> { to_keep(&all.iter().map(|a| (a.0, a.1.to_string())).collect::<Vec<_>>()) }
+    #[test]
+    fn only_a_clipboard_that_can_be_put_back_is_touched() {
+        assert_eq!(kept(&[]), Some(vec![]));
+        assert_eq!(kept(&[(0xc001, "HTML Format"), (13, ""), (16, ""), (1, ""), (7, "")]), Some(vec![0xc001, 13]));
+        assert_eq!(kept(&[(2, ""), (17, ""), (8, ""), (0xc002, "PNG"), (0xc003, "DataObject")]), Some(vec![17, 0xc002]));
+        for bad in [&[(15, "")][..], &[(15, ""), (13, "")], &[(13, ""), (14, "")], &[(13, ""), (0xc004, "Embed Source")], &[(13, ""), (0xc005, "ExcludeClipboardContentFromMonitorProcessing")], &[(0xc006, "Something")]] { assert_eq!(kept(bad), None, "{bad:?}"); }
+    }
+    #[test]
+    fn the_old_clipboard_comes_back_when_it_may_be_needed_but_not_too_soon() {
+        let ms = Duration::from_millis;
+        assert!(!over(ms(100), true, true) && !over(ms(5000), true, false) && !over(ms(5000), false, true));
+        assert!(over(ms(300), true, true) && over(ms(8000), true, false) && over(ms(8000), false, false));
+    }
+}

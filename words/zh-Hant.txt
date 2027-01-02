@@ -65,6 +65,8 @@ not_saved=無法儲存設定。
 not_opened=無法開啟設定：{why}
 startup_refused=Windows 沒有接受這項變更。
 menu_copy=複製上一段文字
+menu_words=我的詞彙
+words_help=每行一個詞或名稱，例如 Claude Code。要修正辨識錯誤的詞：聽到的 = 正確的
 menu_settings=設定
 menu_quit=結束
 no_place=Windows 沒有告知下載內容該存放在哪裡。
@@ -91,7 +93,7 @@ web.private=語音辨識在你自己的電腦上完成。不傳送任何內容�
 web.light_title=輕巧到讓你忘了它
 web.light=等候時使用 {idle} 記憶體和 0% 的處理器，說話時使用 {busy}。不需要顯示卡。
 web.small_title=為每一天而做
-web.small=深色和淺色佈景主題、自訂快速鍵、適用於 Stream Deck 和 OpenDeck 的按鈕，而且不會動到你的剪貼簿。
+web.small=深色和淺色佈景主題、自訂快速鍵、你自己的詞彙清單，以及適用於 Stream Deck 和 OpenDeck 的按鈕。你原本複製的內容仍會留在剪貼簿裡。
 web.install_title=三個步驟
 web.install_1=下載安裝程式並開啟。它不需要系統管理員權限。
 web.install_2=選擇你說的語言。只需下載一次。

@@ -65,6 +65,8 @@ not_saved=Cilësimet nuk u ruajtën dot.
 not_opened=Cilësimet nuk u hapën: {why}
 startup_refused=Windows nuk e pranoi ndryshimin.
 menu_copy=Kopjo tekstin e fundit
+menu_words=Fjalët e mia
+words_help=Një fjalë ose emër në çdo rresht, si Claude Code. Për të korrigjuar diçka që del gabim: e dëgjuara = e sakta
 menu_settings=Cilësimet
 menu_quit=Dil
 no_place=Windows nuk tregoi ku të ruhet shkarkimi.
@@ -91,7 +93,7 @@ web.private=E folura njihet në vetë PC-në tuaj. Asgjë nuk dërgohet, asgjë 
 web.light_title=Aq i lehtë sa e harroni
 web.light=Pret me {idle} memorie dhe 0% të procesorit, dhe përdor {busy} ndërsa flisni. Nuk duhet kartë grafike.
 web.small_title=I bërë për çdo ditë
-web.small=Temë e errët dhe e çelët, shkurtorja juaj, një buton për Stream Deck dhe OpenDeck, dhe një kujtesë fragmentesh që nuk preket.
+web.small=Temë e errët dhe e çelët, shkurtorja juaj, një listë me fjalët tuaja dhe një buton për Stream Deck dhe OpenDeck. Ajo që kishit kopjuar mbetet në kujtesën e fragmenteve.
 web.install_title=Tre hapa
 web.install_1=Shkarkoni instaluesin dhe hapeni. Nuk kërkon të drejta administratori.
 web.install_2=Zgjidhni gjuhën që flisni. Ajo shkarkohet vetëm një herë.

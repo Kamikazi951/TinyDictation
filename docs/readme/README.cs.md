@@ -34,7 +34,7 @@ Když čeká, zabírá ⁦2.3 MB⁩ paměti a 0 % procesoru, a když mluvíte, 
 
 ## Vytvořený pro každý den
 
-Tmavý a světlý motiv, vlastní klávesová zkratka, tlačítko pro Stream Deck a OpenDeck a schránka, jejíž obsah zůstane nedotčený.
+Tmavý a světlý motiv, vlastní klávesová zkratka, seznam vlastních slov a tlačítko pro Stream Deck a OpenDeck. Co jste měli ve schránce, tam zůstane.
 
 ## Klávesy
 

@@ -34,7 +34,7 @@ Gdy czeka, zajmuje ⁦2.3 MB⁩ pamięci i 0% procesora, a gdy mówisz, ⁦83 
 
 ## Stworzony na co dzień
 
-Ciemny i jasny motyw, własny skrót klawiszowy, przycisk do Stream Deck i OpenDeck oraz schowek, którego zawartość pozostaje nienaruszona.
+Ciemny i jasny motyw, własny skrót klawiszowy, lista własnych słów oraz przycisk do Stream Deck i OpenDeck. To, co było wcześniej skopiowane, zostaje w schowku.
 
 ## Klawisze
 

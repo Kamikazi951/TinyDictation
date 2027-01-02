@@ -65,6 +65,8 @@ not_saved=No se pudo guardar la configuración.
 not_opened=No se abrió la configuración: {why}
 startup_refused=Windows no aceptó el cambio.
 menu_copy=Copiar el último texto
+menu_words=Mis palabras
+words_help=Una palabra o un nombre en cada línea, como Claude Code. Para corregir una palabra que sale mal: oído = correcto
 menu_settings=Configuración
 menu_quit=Salir
 no_place=Windows no indicó dónde guardar la descarga.
@@ -91,7 +93,7 @@ web.private=La voz se reconoce en tu propio equipo. No se envía nada, no se gra
 web.light_title=Tan ligero que te olvidas de él
 web.light=Espera con {idle} de memoria y un 0 % del procesador, y usa {busy} mientras hablas. No hace falta tarjeta gráfica.
 web.small_title=Hecho para el día a día
-web.small=Tema oscuro y claro, tu propio atajo, un botón para Stream Deck y OpenDeck, y un portapapeles que se queda como estaba.
+web.small=Tema oscuro y claro, tu propio atajo, una lista con tus propias palabras, y un botón para Stream Deck y OpenDeck. Lo que habías copiado sigue en el portapapeles.
 web.install_title=Tres pasos
 web.install_1=Descarga el instalador y ábrelo. No pide permisos de administrador.
 web.install_2=Elige el idioma que hablas. Se descarga una sola vez.

@@ -65,6 +65,8 @@ not_saved=Sazlamalary ýatda saklap bolmady.
 not_opened=Sazlamalar açylmady: {why}
 startup_refused=Windows üýtgetmäni kabul etmedi.
 menu_copy=Soňky teksti göçür
+menu_words=Meniň sözlerim
+words_help=Her setirde bir söz ýa-da at, meselem Claude Code. Ýalňyş ýazylýan sözi düzetmek üçin: eşidilen = dogry
 menu_settings=Sazlamalar
 menu_quit=Çykyş
 no_place=Windows ýüklenen faýly nirede saklamalydygyny aýtmady.
@@ -91,7 +93,7 @@ web.private=Gürleýşiňiz öz kompýuteriňizde tanalýar. Hiç zat ugradylma�
 web.light_title=Ýadyňyzdan çykar ýaly ýeňil
 web.light=Garaşýarka {idle} ýat we prosessoryň 0%-ni, siz gürleýärkäňiz bolsa {busy} ýat ulanýar. Wideokarta gerek däl.
 web.small_title=Her gün üçin döredilen
-web.small=Garaňky we ýagty tema, öz gysga ýoluňyz, Stream Deck we OpenDeck üçin düwme hem-de el degrilmeýän alyş-çalyş buferi.
+web.small=Garaňky we ýagty tema, öz gysga ýoluňyz, öz sözleriňiziň sanawy, şeýle hem Stream Deck we OpenDeck üçin düwme. Öň göçüren zadyňyz alyş-çalyş buferinde galýar.
 web.install_title=Üç ädim
 web.install_1=Gurnaýjyny ýükläň we açyň. Ol administrator hukugyny soramaýar.
 web.install_2=Gürleýän diliňizi saýlaň. Ol bir gezek ýüklenýär.

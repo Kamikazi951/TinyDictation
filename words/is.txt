@@ -65,6 +65,8 @@ not_saved=Ekki tókst að vista stillingarnar.
 not_opened=Ekki tókst að opna stillingarnar: {why}
 startup_refused=Windows samþykkti ekki breytinguna.
 menu_copy=Afrita síðasta texta
+menu_words=Orðin mín
+words_help=Eitt orð eða nafn í hverri línu, til dæmis Claude Code. Til að leiðrétta orð sem kemur rangt út: heyrt = rétt
 menu_settings=Stillingar
 menu_quit=Hætta
 no_place=Windows gaf ekki upp hvar á að geyma niðurhalið.
@@ -91,7 +93,7 @@ web.private=Talið er greint í þinni eigin tölvu. Ekkert er sent, ekkert er t
 web.light_title=Svo létt að það gleymist
 web.light=Það bíður með {idle} af minni og 0 % af örgjörvanum og notar {busy} á meðan þú talar. Ekki þarf skjákort.
 web.small_title=Gert fyrir hvern dag
-web.small=Dökkt og ljóst þema, þinn eigin flýtilykill, hnappur fyrir Stream Deck og OpenDeck og klemmuspjald sem fær að vera í friði.
+web.small=Dökkt og ljóst þema, þinn eigin flýtilykill, listi yfir þín eigin orð og hnappur fyrir Stream Deck og OpenDeck. Það sem þú hafðir afritað er áfram á klemmuspjaldinu.
 web.install_title=Þrjú skref
 web.install_1=Sæktu uppsetningarforritið og opnaðu það. Það biður ekki um stjórnandaréttindi.
 web.install_2=Veldu tungumálið sem þú talar. Það er sótt einu sinni.

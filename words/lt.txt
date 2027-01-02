@@ -65,6 +65,8 @@ not_saved=Parametrų įrašyti nepavyko.
 not_opened=Parametrų atverti nepavyko: {why}
 startup_refused=Windows nepriėmė pakeitimo.
 menu_copy=Kopijuoti paskutinį tekstą
+menu_words=Mano žodžiai
+words_help=Kiekvienoje eilutėje vienas žodis, vardas ar pavadinimas, pavyzdžiui, Claude Code. Jei kas nors parašoma neteisingai, taisykite taip: išgirsta = teisinga
 menu_settings=Parametrai
 menu_quit=Išeiti
 no_place=Windows nenurodė, kur laikyti atsisiųstą failą.
@@ -91,7 +93,7 @@ web.private=Kalba atpažįstama jūsų pačių kompiuteryje. Niekas nesiunčiama
 web.light_title=Tokia lengva, kad pamiršite
 web.light=Laukdama programa naudoja {idle} atminties ir 0 % procesoriaus, o kol kalbate – {busy} atminties. Vaizdo plokštės nereikia.
 web.small_title=Sukurta kiekvienai dienai
-web.small=Tamsi ir šviesi tema, jūsų pačių klavišų derinys, mygtukas programoms Stream Deck ir OpenDeck ir mainų sritis, kuri paliekama ramybėje.
+web.small=Tamsi ir šviesi tema, jūsų pačių klavišų derinys, jūsų žodžių sąrašas ir mygtukas programoms Stream Deck ir OpenDeck. Tai, ką buvote nukopijavę, lieka mainų srityje.
 web.install_title=Trys žingsniai
 web.install_1=Atsisiųskite diegimo programą ir atverkite ją. Administratoriaus teisių ji neprašo.
 web.install_2=Pasirinkite kalbą, kuria kalbate. Ji atsisiunčiama vieną kartą.

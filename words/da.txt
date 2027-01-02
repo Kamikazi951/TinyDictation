@@ -65,6 +65,8 @@ not_saved=Indstillingerne kunne ikke gemmes.
 not_opened=Indstillingerne kunne ikke åbnes: {why}
 startup_refused=Windows accepterede ikke ændringen.
 menu_copy=Kopiér seneste tekst
+menu_words=Mine ord
+words_help=Ét ord eller navn på hver linje, for eksempel Claude Code. Sådan retter du et, der bliver forkert: hørt = rigtigt
 menu_settings=Indstillinger
 menu_quit=Afslut
 no_place=Windows oplyste ikke, hvor downloaden skal gemmes.
@@ -91,7 +93,7 @@ web.private=Talen genkendes på din egen pc. Intet bliver sendt, intet bliver op
 web.light_title=Så let, at du glemmer det
 web.light=Det venter med {idle} hukommelse og 0 % af processoren og bruger {busy}, mens du taler. Der kræves intet grafikkort.
 web.small_title=Lavet til hver dag
-web.small=Mørkt og lyst tema, din egen genvejstast, en knap til Stream Deck og OpenDeck og en udklipsholder, der får lov at være i fred.
+web.small=Mørkt og lyst tema, din egen genvejstast, en liste med dine egne ord og en knap til Stream Deck og OpenDeck. Det, du havde kopieret, ligger stadig i Udklipsholder.
 web.install_title=Tre trin
 web.install_1=Download installationsprogrammet, og åbn det. Det beder ikke om administratorrettigheder.
 web.install_2=Vælg det sprog, du taler. Det hentes én gang.

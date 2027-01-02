@@ -65,6 +65,8 @@ not_saved=Nastavení se nepodařilo uložit.
 not_opened=Nastavení se nepodařilo otevřít: {why}
 startup_refused=Systém Windows změnu nepřijal.
 menu_copy=Kopírovat poslední text
+menu_words=Moje slova
+words_help=Na každý řádek napište jedno slovo nebo jméno, například Claude Code. Když se některé napíše špatně, opravte ho takto: slyšené = správné
 menu_settings=Nastavení
 menu_quit=Ukončit
 no_place=Systém Windows nesdělil, kam stažený soubor uložit.
@@ -91,7 +93,7 @@ web.private=Řeč se rozpoznává ve vašem počítači. Nic se neodesílá, nic
 web.light_title=Tak lehký, že na něj zapomenete
 web.light=Když čeká, zabírá {idle} paměti a 0 % procesoru, a když mluvíte, {busy}. Grafická karta není potřeba.
 web.small_title=Vytvořený pro každý den
-web.small=Tmavý a světlý motiv, vlastní klávesová zkratka, tlačítko pro Stream Deck a OpenDeck a schránka, jejíž obsah zůstane nedotčený.
+web.small=Tmavý a světlý motiv, vlastní klávesová zkratka, seznam vlastních slov a tlačítko pro Stream Deck a OpenDeck. Co jste měli ve schránce, tam zůstane.
 web.install_title=Tři kroky
 web.install_1=Stáhněte instalátor a otevřete ho. Nevyžaduje práva správce.
 web.install_2=Vyberte jazyk, kterým mluvíte. Stáhne se jen jednou.

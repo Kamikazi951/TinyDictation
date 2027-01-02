@@ -34,7 +34,7 @@ Așteaptă cu ⁦2.3 MB⁩ de memorie și 0% din procesor și folosește ⁦83�
 
 ## Făcut pentru fiecare zi
 
-Temă întunecată și luminoasă, propria comandă rapidă, un buton pentru Stream Deck și OpenDeck și un clipboard care rămâne neatins.
+Temă întunecată și luminoasă, propria comandă rapidă, o listă cu propriile cuvinte și un buton pentru Stream Deck și OpenDeck. Ce ați copiat înainte rămâne în clipboard.
 
 ## Tastele
 

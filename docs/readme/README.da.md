@@ -34,7 +34,7 @@ Det venter med ⁦2.3 MB⁩ hukommelse og 0 % af processoren og bruger ⁦83 M
 
 ## Lavet til hver dag
 
-Mørkt og lyst tema, din egen genvejstast, en knap til Stream Deck og OpenDeck og en udklipsholder, der får lov at være i fred.
+Mørkt og lyst tema, din egen genvejstast, en liste med dine egne ord og en knap til Stream Deck og OpenDeck. Det, du havde kopieret, ligger stadig i Udklipsholder.
 
 ## Tasterne
 

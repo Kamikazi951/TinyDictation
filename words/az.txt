@@ -65,6 +65,8 @@ not_saved=Parametrləri saxlamaq mümkün olmadı.
 not_opened=Parametrlər açılmadı: {why}
 startup_refused=Windows dəyişikliyi qəbul etmədi.
 menu_copy=Son mətni kopyala
+menu_words=Mənim sözlərim
+words_help=Hər sətirdə bir söz və ya ad, məsələn, Claude Code. Səhv yazılanı düzəltmək üçün: eşidilən = düzgün
 menu_settings=Parametrlər
 menu_quit=Çıxış
 no_place=Windows endirilən faylın harada saxlanacağını bildirmədi.
@@ -91,7 +93,7 @@ web.private=Nitq öz kompüterinizdə tanınır. Heç nə göndərilmir, diskə 
 web.light_title=Unudacağınız qədər yüngül
 web.light=Gözləyərkən {idle} yaddaş və prosessorun 0%-ni, siz danışarkən isə {busy} yaddaş işlədir. Videokart lazım deyil.
 web.small_title=Hər gün üçün yaradılıb
-web.small=Tünd və açıq mövzu, öz qısayolunuz, Stream Deck və OpenDeck üçün düymə və toxunulmayan mübadilə buferi.
+web.small=Tünd və açıq mövzu, öz qısayolunuz, öz sözlərinizin siyahısı, həmçinin Stream Deck və OpenDeck üçün düymə. Əvvəl kopyaladıqlarınız mübadilə buferində qalır.
 web.install_title=Üç addım
 web.install_1=Quraşdırıcını endirin və açın. İnzibatçı hüququ istəmir.
 web.install_2=Danışdığınız dili seçin. O, bir dəfə endirilir.

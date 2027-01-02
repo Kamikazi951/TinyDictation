@@ -34,7 +34,7 @@ Dit wag met ⁦2.3 MB⁩ geheue en 0% van die verwerker, en gebruik ⁦83 MB�
 
 ## Gemaak vir elke dag
 
-’n Donker en ’n ligte tema, jou eie kortpad, ’n knoppie vir Stream Deck en OpenDeck, en ’n knipbord wat met rus gelaat word.
+’n Donker en ’n ligte tema, jou eie kortpad, ’n lys van jou eie woorde, en ’n knoppie vir Stream Deck en OpenDeck. Wat jy vooraf gekopieer het, bly op die knipbord.
 
 ## Die sleutels
 

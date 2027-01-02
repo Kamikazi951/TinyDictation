@@ -34,7 +34,7 @@ Pret me ⁦2.3 MB⁩ memorie dhe 0% të procesorit, dhe përdor ⁦83 MB⁩ nd
 
 ## I bërë për çdo ditë
 
-Temë e errët dhe e çelët, shkurtorja juaj, një buton për Stream Deck dhe OpenDeck, dhe një kujtesë fragmentesh që nuk preket.
+Temë e errët dhe e çelët, shkurtorja juaj, një listë me fjalët tuaja dhe një buton për Stream Deck dhe OpenDeck. Ajo që kishit kopjuar mbetet në kujtesën e fragmenteve.
 
 ## Tastet
 

@@ -65,6 +65,8 @@ not_saved=Iestatījumus neizdevās saglabāt.
 not_opened=Iestatījumus neizdevās atvērt: {why}
 startup_refused=Windows nepieņēma izmaiņas.
 menu_copy=Kopēt pēdējo tekstu
+menu_words=Mani vārdi
+words_help=Katrā rindā viens vārds vai nosaukums, piemēram, Claude Code. Lai izlabotu vārdu, kas tiek uzrakstīts nepareizi: dzirdētais = pareizais
 menu_settings=Iestatījumi
 menu_quit=Iziet
 no_place=Windows nenorādīja, kur glabāt lejupielādi.
@@ -91,7 +93,7 @@ web.private=Runa tiek atpazīta jūsu datorā. Nekas netiek sūtīts, nekas neti
 web.light_title=Tik viegla, ka to var aizmirst
 web.light=Gaidot programma izmanto {idle} atmiņas un 0 % procesora, bet, kamēr runājat, – {busy} atmiņas. Videokarte nav vajadzīga.
 web.small_title=Radīta katrai dienai
-web.small=Tumšs un gaišs dizains, jūsu pašu īsinājumtaustiņi, poga programmām Stream Deck un OpenDeck un starpliktuve, kas tiek likta mierā.
+web.small=Tumšs un gaišs dizains, jūsu pašu īsinājumtaustiņi, jūsu pašu vārdu saraksts un poga programmām Stream Deck un OpenDeck. Iepriekš nokopētais paliek starpliktuvē.
 web.install_title=Trīs soļi
 web.install_1=Lejupielādējiet instalētāju un atveriet to. Tas neprasa administratora tiesības.
 web.install_2=Izvēlieties valodu, kurā runājat. Tā tiek lejupielādēta vienreiz.

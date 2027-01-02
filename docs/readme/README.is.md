@@ -34,7 +34,7 @@ Talið er greint í þinni eigin tölvu. Ekkert er sent, ekkert er tekið upp á
 
 ## Gert fyrir hvern dag
 
-Dökkt og ljóst þema, þinn eigin flýtilykill, hnappur fyrir Stream Deck og OpenDeck og klemmuspjald sem fær að vera í friði.
+Dökkt og ljóst þema, þinn eigin flýtilykill, listi yfir þín eigin orð og hnappur fyrir Stream Deck og OpenDeck. Það sem þú hafðir afritað er áfram á klemmuspjaldinu.
 
 ## Lyklarnir
 

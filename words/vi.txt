@@ -65,6 +65,8 @@ not_saved=Không lưu được cài đặt.
 not_opened=Không mở được phần cài đặt: {why}
 startup_refused=Windows không chấp nhận thay đổi này.
 menu_copy=Sao chép đoạn chữ gần nhất
+menu_words=Từ riêng của tôi
+words_help=Mỗi dòng một từ hoặc tên riêng, ví dụ Claude Code. Để sửa từ bị ghi sai: từ nghe được = từ đúng
 menu_settings=Cài đặt
 menu_quit=Thoát
 no_place=Windows không cho biết nơi lưu bản tải xuống.
@@ -91,7 +93,7 @@ web.private=Giọng nói được nhận dạng ngay trên PC của bạn. Khôn
 web.light_title=Nhẹ đến mức bạn quên mất nó
 web.light=Khi chờ, chương trình chỉ dùng {idle} bộ nhớ và 0% bộ xử lý; khi bạn nói thì dùng {busy}. Không cần card đồ họa.
 web.small_title=Dành cho mỗi ngày
-web.small=Chủ đề tối và sáng, phím tắt của riêng bạn, một nút cho Stream Deck và OpenDeck, và bảng tạm được giữ nguyên.
+web.small=Chủ đề tối và sáng, phím tắt của riêng bạn, danh sách từ của riêng bạn, và một nút cho Stream Deck và OpenDeck. Những gì bạn đã sao chép trước đó vẫn còn trong bảng tạm.
 web.install_title=Ba bước
 web.install_1=Tải bộ cài đặt xuống rồi mở ra. Không cần quyền quản trị viên.
 web.install_2=Chọn ngôn ngữ bạn nói. Chỉ tải một lần.

@@ -65,6 +65,8 @@ not_saved=Sozlamalarni saqlab bo‘lmadi.
 not_opened=Sozlamalar ochilmadi: {why}
 startup_refused=Windows o‘zgarishni qabul qilmadi.
 menu_copy=Oxirgi matnni nusxalash
+menu_words=Mening so‘zlarim
+words_help=Har bir qatorga bitta so‘z yoki nom yozing, masalan, Claude Code. Xato chiqqanini tuzatish uchun: eshitilgani = to‘g‘risi
 menu_settings=Sozlamalar
 menu_quit=Chiqish
 no_place=Windows yuklangan faylni qayerda saqlashni aytmadi.
@@ -91,7 +93,7 @@ web.private=Nutq o‘z kompyuteringizda taniladi. Hech narsa yuborilmaydi, diskk
 web.light_title=Borligi sezilmaydigan darajada yengil
 web.light=Kutib turganda {idle} xotira va protsessorning 0 % quvvatini, gapirayotganingizda esa {busy} xotira ishlatadi. Videokarta kerak emas.
 web.small_title=Har kungi ish uchun
-web.small=Qorong‘i va yorug‘ mavzu, o‘zingiz tanlagan tezkor tugmalar, Stream Deck va OpenDeck uchun tugma, almashish buferingizga ham tegmaydi.
+web.small=Qorong‘i va yorug‘ mavzu, o‘zingiz tanlagan tezkor tugmalar, o‘z so‘zlaringiz ro‘yxati, Stream Deck va OpenDeck uchun tugma. Avval nusxalaganingiz almashish buferida qoladi.
 web.install_title=Uch qadam
 web.install_1=O‘rnatgichni yuklab olib, oching. U administrator huquqini so‘ramaydi.
 web.install_2=Gapiradigan tilingizni tanlang. U bir marta yuklanadi.

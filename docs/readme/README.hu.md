@@ -34,7 +34,7 @@ Várakozás közben ⁦2.3 MB⁩ memóriát és 0% processzort használ, beszé
 
 ## Mindennapi használatra
 
-Sötét és világos téma, saját billentyűparancs, gomb a Stream Deckhez és az OpenDeckhez, és egy vágólap, amelyhez nem nyúl hozzá.
+Sötét és világos téma, saját billentyűparancs, saját szólista, valamint gomb a Stream Deckhez és az OpenDeckhez. Amit előzőleg a vágólapra másolt, az ott is marad.
 
 ## A billentyűk
 

@@ -65,6 +65,8 @@ not_saved=설정을 저장하지 못했어요.
 not_opened=설정을 열지 못했어요: {why}
 startup_refused=Windows가 변경을 받아들이지 않았어요.
 menu_copy=마지막 텍스트 복사
+menu_words=내 단어
+words_help=Claude Code처럼 한 줄에 단어나 이름을 하나씩 적으세요. 잘못 입력되는 말을 고치려면: 들린 말 = 올바른 말
 menu_settings=설정
 menu_quit=끝내기
 no_place=다운로드를 저장할 위치를 Windows에서 알려 주지 않았어요.
@@ -91,7 +93,7 @@ web.private=음성은 내 PC에서 바로 인식돼요. 아무것도 전송하�
 web.light_title=잊고 지낼 만큼 가벼워요
 web.light=기다리는 동안 메모리 {idle}, 프로세서 0%를 쓰고, 말하는 동안에는 {busy}를 써요. 그래픽 카드는 필요 없어요.
 web.small_title=매일 쓰도록 만들었어요
-web.small=어두운 테마와 밝은 테마, 나만의 바로 가기 키, Stream Deck과 OpenDeck용 버튼까지. 클립보드는 건드리지 않아요.
+web.small=어두운 테마와 밝은 테마, 나만의 바로 가기 키, 나만의 단어 목록, Stream Deck과 OpenDeck용 버튼까지. 전에 복사해 둔 내용은 클립보드에 그대로 남아 있어요.
 web.install_title=세 단계
 web.install_1=설치 프로그램을 다운로드해서 여세요. 관리자 권한은 필요 없어요.
 web.install_2=말하는 언어를 고르세요. 한 번만 다운로드해요.

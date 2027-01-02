@@ -65,6 +65,8 @@ not_saved=Mîheng nehatin tomarkirin.
 not_opened=Mîheng venebûn: {why}
 startup_refused=Windows guhertin qebûl nekir.
 menu_copy=Nivîsa dawî kopî bike
+menu_words=Peyvên min
+words_help=Di her rêzê de peyvek an navek binivîsin, wekî Claude Code. Ji bo rastkirina peyva ku şaş derdikeve: bihîstî = rast
 menu_settings=Mîheng
 menu_quit=Derkeve
 no_place=Windows negot ku daxistin li ku bê parastin.
@@ -91,7 +93,7 @@ web.private=Axaftin li ser komputera we bi xwe tê naskirin. Tiştek nayê şand
 web.light_title=Ewqas sivik ku hûn wê ji bîr dikin
 web.light=Dema li bendê ye {idle} bîr û 0% ji pêvajokerê bi kar tîne, û dema hûn diaxivin {busy}. Karta grafîkê ne pêwîst e.
 web.small_title=Ji bo her rojê hatiye çêkirin
-web.small=Temaya tarî û ronî, kurterêya we bi xwe, bişkokek ji bo Stream Deck û OpenDeck, û panoyek ku dest lê nayê dan.
+web.small=Temaya tarî û ronî, kurterêya we bi xwe, lîsteya peyvên we, û bişkokek ji bo Stream Deck û OpenDeck. Tiştê ku we berê kopî kiribû, di panoyê de dimîne.
 web.install_title=Sê gav
 web.install_1=Sazkerê daxin û vekin. Ew mafên rêveber naxwaze.
 web.install_2=Zimanê ku hûn pê diaxivin hilbijêrin. Ew carekê tê daxistin.

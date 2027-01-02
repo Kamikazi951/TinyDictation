@@ -34,7 +34,7 @@ Espera con ⁦2.3 MB⁩ de memoria y un 0 % del procesador, y usa ⁦83 MB⁩
 
 ## Hecho para el día a día
 
-Tema oscuro y claro, tu propio atajo, un botón para Stream Deck y OpenDeck, y un portapapeles que se queda como estaba.
+Tema oscuro y claro, tu propio atajo, una lista con tus propias palabras, y un botón para Stream Deck y OpenDeck. Lo que habías copiado sigue en el portapapeles.
 
 ## Las teclas
 

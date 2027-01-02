@@ -34,7 +34,7 @@ Semasa menunggu, ia menggunakan ⁦2.3 MB⁩ memori dan 0% pemproses, dan ⁦83
 
 ## Dibuat untuk setiap hari
 
-Tema gelap dan cerah, pintasan anda sendiri, butang untuk Stream Deck dan OpenDeck, serta papan klip yang tidak diusik.
+Tema gelap dan cerah, pintasan anda sendiri, senarai perkataan anda sendiri, serta butang untuk Stream Deck dan OpenDeck. Apa yang anda salin sebelum ini kekal dalam papan klip.
 
 ## Kekunci
 

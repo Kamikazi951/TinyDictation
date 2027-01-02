@@ -65,6 +65,8 @@ not_saved=Nie udało się zapisać ustawień.
 not_opened=Nie udało się otworzyć ustawień: {why}
 startup_refused=System Windows nie przyjął tej zmiany.
 menu_copy=Kopiuj ostatni tekst
+menu_words=Moje słowa
+words_help=Jedno słowo lub nazwa w każdym wierszu, na przykład Claude Code. Aby poprawić słowo, które wychodzi źle: usłyszane = poprawne
 menu_settings=Ustawienia
 menu_quit=Zakończ
 no_place=System Windows nie podał, gdzie zapisać pobrany plik.
@@ -91,7 +93,7 @@ web.private=Mowa jest rozpoznawana na Twoim komputerze. Nic nie jest wysyłane, 
 web.light_title=Tak lekki, że się o nim zapomina
 web.light=Gdy czeka, zajmuje {idle} pamięci i 0% procesora, a gdy mówisz, {busy}. Karta graficzna nie jest potrzebna.
 web.small_title=Stworzony na co dzień
-web.small=Ciemny i jasny motyw, własny skrót klawiszowy, przycisk do Stream Deck i OpenDeck oraz schowek, którego zawartość pozostaje nienaruszona.
+web.small=Ciemny i jasny motyw, własny skrót klawiszowy, lista własnych słów oraz przycisk do Stream Deck i OpenDeck. To, co było wcześniej skopiowane, zostaje w schowku.
 web.install_title=Trzy kroki
 web.install_1=Pobierz instalator i otwórz go. Nie prosi o uprawnienia administratora.
 web.install_2=Wybierz język, w którym mówisz. Pobiera się go tylko raz.

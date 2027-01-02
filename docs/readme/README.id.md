@@ -34,7 +34,7 @@ Saat menunggu, program ini memakai ⁦2.3 MB⁩ memori dan 0% prosesor, lalu �
 
 ## Dibuat untuk sehari-hari
 
-Tema gelap dan terang, pintasan pilihan Anda sendiri, tombol untuk Stream Deck dan OpenDeck, dan clipboard yang tidak diutak-atik.
+Tema gelap dan terang, pintasan pilihan Anda sendiri, daftar kata Anda sendiri, serta tombol untuk Stream Deck dan OpenDeck. Yang sudah Anda salin sebelumnya tetap ada di clipboard.
 
 ## Tombol
 

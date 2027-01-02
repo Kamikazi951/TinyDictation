@@ -34,7 +34,7 @@ Kutib turganda ⁦2.3 MB⁩ xotira va protsessorning 0 % quvvatini, gapirayotga
 
 ## Har kungi ish uchun
 
-Qorong‘i va yorug‘ mavzu, o‘zingiz tanlagan tezkor tugmalar, Stream Deck va OpenDeck uchun tugma, almashish buferingizga ham tegmaydi.
+Qorong‘i va yorug‘ mavzu, o‘zingiz tanlagan tezkor tugmalar, o‘z so‘zlaringiz ro‘yxati, Stream Deck va OpenDeck uchun tugma. Avval nusxalaganingiz almashish buferida qoladi.
 
 ## Tugmalar
 

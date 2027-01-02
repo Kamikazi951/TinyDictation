@@ -34,7 +34,7 @@ Med čakanjem porabi ⁦2.3 MB⁩ pomnilnika in 0 % procesorja, med govorom pa 
 
 ## Narejen za vsak dan
 
-Temna in svetla tema, lastna bližnjica, gumb za Stream Deck in OpenDeck ter odložišče, katerega vsebina ostane nedotaknjena.
+Temna in svetla tema, lastna bližnjica, seznam lastnih besed ter gumb za Stream Deck in OpenDeck. Kar ste prej kopirali, ostane v odložišču.
 
 ## Tipke
 

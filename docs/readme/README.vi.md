@@ -34,7 +34,7 @@ Khi chờ, chương trình chỉ dùng ⁦2.3 MB⁩ bộ nhớ và 0% bộ xử
 
 ## Dành cho mỗi ngày
 
-Chủ đề tối và sáng, phím tắt của riêng bạn, một nút cho Stream Deck và OpenDeck, và bảng tạm được giữ nguyên.
+Chủ đề tối và sáng, phím tắt của riêng bạn, danh sách từ của riêng bạn, và một nút cho Stream Deck và OpenDeck. Những gì bạn đã sao chép trước đó vẫn còn trong bảng tạm.
 
 ## Các phím
 

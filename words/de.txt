@@ -65,6 +65,8 @@ not_saved=Die Einstellungen konnten nicht gespeichert werden.
 not_opened=Die Einstellungen ließen sich nicht öffnen: {why}
 startup_refused=Windows hat die Änderung nicht angenommen.
 menu_copy=Letzten Text kopieren
+menu_words=Meine Wörter
+words_help=Pro Zeile ein Wort oder ein Name, zum Beispiel Claude Code. Wird etwas falsch geschrieben, korrigieren Sie es so: gehört = richtig
 menu_settings=Einstellungen
 menu_quit=Beenden
 no_place=Windows hat nicht mitgeteilt, wo der Download abgelegt werden soll.
@@ -91,7 +93,7 @@ web.private=Die Sprache wird auf Ihrem eigenen PC erkannt. Nichts wird gesendet,
 web.light_title=So leicht, dass man es vergisst
 web.light=Es wartet mit {idle} Arbeitsspeicher und 0 % Prozessorlast und belegt {busy}, während Sie sprechen. Eine Grafikkarte ist nicht nötig.
 web.small_title=Für jeden Tag gemacht
-web.small=Dunkles und helles Design, Ihr eigenes Tastenkürzel, eine Taste für Stream Deck und OpenDeck und eine Zwischenablage, die unangetastet bleibt.
+web.small=Dunkles und helles Design, Ihr eigenes Tastenkürzel, eine Liste mit Ihren eigenen Wörtern und eine Taste für Stream Deck und OpenDeck. Was Sie vorher kopiert haben, bleibt in der Zwischenablage.
 web.install_title=Drei Schritte
 web.install_1=Laden Sie das Installationsprogramm herunter und öffnen Sie es. Es verlangt keine Administratorrechte.
 web.install_2=Wählen Sie die Sprache, die Sie sprechen. Sie wird einmal heruntergeladen.

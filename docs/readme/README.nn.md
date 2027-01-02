@@ -34,7 +34,7 @@ Det ventar med ⁦2.3 MB⁩ minne og 0 % av prosessoren, og bruker ⁦83 MB⁩
 
 ## Laga for kvar dag
 
-Mørkt og lyst tema, din eigen snøggtast, ein knapp for Stream Deck og OpenDeck, og ei utklippstavle som får vere i fred.
+Mørkt og lyst tema, din eigen snøggtast, ei liste med dine eigne ord, og ein knapp for Stream Deck og OpenDeck. Det du hadde kopiert, ligg framleis på utklippstavla.
 
 ## Tastane
 

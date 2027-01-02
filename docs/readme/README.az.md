@@ -34,7 +34,7 @@ Gözləyərkən ⁦2.3 MB⁩ yaddaş və prosessorun 0%-ni, siz danışarkən i
 
 ## Hər gün üçün yaradılıb
 
-Tünd və açıq mövzu, öz qısayolunuz, Stream Deck və OpenDeck üçün düymə və toxunulmayan mübadilə buferi.
+Tünd və açıq mövzu, öz qısayolunuz, öz sözlərinizin siyahısı, həmçinin Stream Deck və OpenDeck üçün düymə. Əvvəl kopyaladıqlarınız mübadilə buferində qalır.
 
 ## Düymələr
 

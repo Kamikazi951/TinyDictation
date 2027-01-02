@@ -34,7 +34,7 @@ Het wacht met ⁦2.3 MB⁩ geheugen en 0% van de processor, en gebruikt ⁦83 
 
 ## Gemaakt voor elke dag
 
-Een donker en een licht thema, je eigen sneltoets, een knop voor Stream Deck en OpenDeck, en een klembord dat met rust wordt gelaten.
+Een donker en een licht thema, je eigen sneltoets, een lijst met je eigen woorden, en een knop voor Stream Deck en OpenDeck. Wat je al had gekopieerd, blijft op het klembord staan.
 
 ## De toetsen
 

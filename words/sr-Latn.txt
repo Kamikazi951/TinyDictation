@@ -65,6 +65,8 @@ not_saved=Čuvanje podešavanja nije uspelo.
 not_opened=Podešavanja se nisu otvorila: {why}
 startup_refused=Windows nije prihvatio promenu.
 menu_copy=Kopiraj poslednji tekst
+menu_words=Moje reči
+words_help=U svakom redu jedna reč ili ime, na primer Claude Code. Ako neka ispadne pogrešno, ispravite je ovako: čuto = tačno
 menu_settings=Podešavanja
 menu_quit=Izlaz
 no_place=Windows nije javio gde treba sačuvati preuzimanje.
@@ -91,7 +93,7 @@ web.private=Govor se prepoznaje na vašem računaru. Ništa se ne šalje, ništa
 web.light_title=Toliko lagan da ga zaboravite
 web.light=Dok čeka, zauzima {idle} memorije i 0 % procesora, a dok govorite koristi {busy}. Grafička kartica nije potrebna.
 web.small_title=Napravljen za svaki dan
-web.small=Tamna i svetla tema, vaša sopstvena prečica, dugme za Stream Deck i OpenDeck i ostava koja ostaje netaknuta.
+web.small=Tamna i svetla tema, vaša sopstvena prečica, lista vaših reči i dugme za Stream Deck i OpenDeck. Ono što ste ranije kopirali ostaje u ostavi.
 web.install_title=Tri koraka
 web.install_1=Preuzmite instalacioni program i otvorite ga. Ne traži administratorska prava.
 web.install_2=Izaberite jezik koji govorite. Preuzima se jednom.

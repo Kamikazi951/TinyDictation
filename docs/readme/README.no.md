@@ -34,7 +34,7 @@ Det venter med ⁦2.3 MB⁩ minne og 0 % av prosessoren, og bruker ⁦83 MB⁩
 
 ## Laget for hver dag
 
-Mørkt og lyst tema, din egen hurtigtast, en knapp for Stream Deck og OpenDeck, og en utklippstavle som får være i fred.
+Mørkt og lyst tema, din egen hurtigtast, en liste med dine egne ord og en knapp for Stream Deck og OpenDeck. Det du hadde kopiert, ligger fortsatt på utklippstavlen.
 
 ## Tastene
 

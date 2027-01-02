@@ -34,7 +34,7 @@ Garaşýarka ⁦2.3 MB⁩ ýat we prosessoryň 0%-ni, siz gürleýärkäňiz bo
 
 ## Her gün üçin döredilen
 
-Garaňky we ýagty tema, öz gysga ýoluňyz, Stream Deck we OpenDeck üçin düwme hem-de el degrilmeýän alyş-çalyş buferi.
+Garaňky we ýagty tema, öz gysga ýoluňyz, öz sözleriňiziň sanawy, şeýle hem Stream Deck we OpenDeck üçin düwme. Öň göçüren zadyňyz alyş-çalyş buferinde galýar.
 
 ## Düwmeler
 

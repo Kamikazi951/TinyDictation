@@ -113,6 +113,10 @@ not_saved=The settings could not be saved.
 not_opened=The settings did not open: {why}
 startup_refused=Windows did not accept the change.
 menu_copy=Copy last text
+# Opens a small text file with the user's own words and names
+menu_words=My words
+# The first line of that file. "heard = right" shows the form to write: what the program hears, an equals sign, and what it should write instead
+words_help=One word or name on each line, such as Claude Code. To correct one that comes out wrong: heard = right
 menu_settings=Settings
 menu_quit=Quit
 
@@ -146,7 +150,7 @@ web.light_title=Light enough to forget
 # {idle} is 2.3 MB, {busy} is 83 MB
 web.light=It waits with {idle} of memory and 0 % of the processor, and uses {busy} while you speak. No graphics card is needed.
 web.small_title=Made for every day
-web.small=Dark and light theme, your own shortcut, a button for Stream Deck and OpenDeck, and a clipboard that is left alone.
+web.small=Dark and light theme, your own shortcut, a list of your own words, and a button for Stream Deck and OpenDeck. What you had copied stays copied.
 web.install_title=Three steps
 web.install_1=Download the installer and open it. It asks for no administrator rights.
 web.install_2=Choose the language you speak. It is downloaded once.

@@ -34,7 +34,7 @@ Beklerken ⁦2.3 MB⁩ bellek ve işlemcinin %0 kadarını, siz konuşurken ⁦
 
 ## Her gün için yapıldı
 
-Koyu ve açık tema, kendi kısayolunuz, Stream Deck ve OpenDeck için bir düğme ve dokunulmayan bir pano.
+Koyu ve açık tema, kendi kısayolunuz, kendi sözcüklerinizin listesi ve Stream Deck ile OpenDeck için bir düğme. Daha önce kopyaladıklarınız panoda kalır.
 
 ## Tuşlar
 

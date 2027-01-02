@@ -252,6 +252,7 @@ impl Overlay {
     fn render(&self, c: &Canvas, s: &Scene, label: Option<&Text>, (before, now): (Instant, Instant), smooth: bool, blink: bool) -> Result<()> {
         let a = self.shown;
         let (pen, paper, live) = (self.pen(), if self.light { PAPER } else { INK }, if self.light { GREEN } else { MINT });
+        let warn = if self.light { RUST } else { AMBER };
         let (x, y) = (WIDTH / 2.0, HEIGHT - PILL_UP);
         let pill = Rect::middle(x, y, self.pill[0].now, self.pill[1].now);
         c.shade(pill, PILL / 2.0, a * 0.6);
@@ -261,7 +262,7 @@ impl Overlay {
         c.inside(pill.grow(-2.0), || {
             if let Some(t) = label {
                 let left = x - (t.w + 14.0) / 2.0;
-                c.fill(Rect::middle(left + 3.0, y, 6.0, 6.0), 3.0, see(match (s.warning, self.light) { (true, false) => AMBER, (true, true) => RUST, _ => live }, a));
+                c.fill(Rect::middle(left + 3.0, y, 6.0, 6.0), 3.0, see(if s.warning { warn } else { live }, a));
                 c.put(t, left + 14.0, y - t.h / 2.0 - 0.5, see(pen, a));
                 return Ok(());
             }
@@ -269,7 +270,7 @@ impl Overlay {
             for (i, h) in self.bars.iter().enumerate() {
                 let at = x + (i as f32 - (BARS as f32 - 1.0) / 2.0) * 4.6;
                 let lit = if s.mode == Mode::Listening { (h * 5.0).min(1.0) } else { 0.0 };
-                c.fill(Rect::middle(at, y, 2.4, 3.0 + 16.0 * h), 1.2, see(mix(pen, live, lit), a * (quiet + (1.0 - quiet) * lit)));
+                c.fill(Rect::middle(at, y, 2.4, 3.0 + 16.0 * h), 1.2, see(if s.warning { warn } else { mix(pen, live, lit) }, a * (quiet + (1.0 - quiet) * lit)));
             }
             let b = a * self.buttons;
             if s.mode == Mode::Paused {

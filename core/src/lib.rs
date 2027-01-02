@@ -21,6 +21,8 @@ pub struct Job {
     pub choices: Vec<(String, PathBuf)>,
     pub vad: PathBuf,
     pub lid: Option<PathBuf>,
+    /// Names and words to expect. The recognizer takes the first 64.
+    pub words: Vec<String>,
 }
 
 /// What the engine says, in order. Every dictation ends in exactly one `Done` or `Failed`, unless it is cancelled or dropped by a new one.
@@ -188,7 +190,7 @@ fn dictate(loaded: &mut Loaded, id: u32, job: &Job, inbox: &mut Inbox, out: &imp
             loaded.asr = None; // two at once would take twice the memory
             loaded.asr = Some((asr.clone(), load(asr, &job.vad)?));
         }
-        let mut d = Dictation::new(&loaded.asr.as_ref().unwrap().1, lang)?;
+        let mut d = Dictation::new(&loaded.asr.as_ref().unwrap().1, lang, &job.words)?;
         if let Some(l) = &listener && !l.kept.is_empty() { d.push(&l.kept)?; if !ended { out(d.text.live()); } }
         loop {
             // Everything that waited goes in at once, or a slow start would show old words one after the other.
@@ -217,16 +219,20 @@ fn dictate(loaded: &mut Loaded, id: u32, job: &Job, inbox: &mut Inbox, out: &imp
 }
 
 /// `low_cpu` costs a third of the work and gives the last text twice as fast; on our recordings it also lost fewer words.
-fn options() -> Options { Options { low_cpu: true, ..Options::default() } }
+fn session<'m>(m: &'m Models, lang: &str, words: &[String]) -> Result<Session<'m>, String> {
+    let mut s = Session::new(m, lang, Options { low_cpu: true, ..Options::default() })?;
+    s.set_context_phrases(&words.iter().map(String::as_str).collect::<Vec<_>>(), 0.0); // 0: as strong as TinyASR advises
+    Ok(s)
+}
 
 /// One dictation, from the first sound to the final text.
-pub struct Dictation<'m> { m: &'m Models, lang: String, session: Session<'m>, text: Transcript, deaf: usize, recent: Vec<f32> }
+pub struct Dictation<'m> { m: &'m Models, lang: String, words: Vec<String>, session: Session<'m>, text: Transcript, deaf: usize, recent: Vec<f32> }
 
 impl<'m> Dictation<'m> {
-    pub fn new(m: &'m Models, lang: &str) -> Result<Self, String> {
-        let mut session = Session::new(m, lang, options())?;
+    pub fn new(m: &'m Models, lang: &str, words: &[String]) -> Result<Self, String> {
+        let mut session = session(m, lang, words)?;
         session.push(&[0.0; LEAD]);
-        Ok(Dictation { m, lang: lang.into(), session, text: Transcript::default(), deaf: 0, recent: Vec::new() })
+        Ok(Dictation { m, lang: lang.into(), words: words.into(), session, text: Transcript::default(), deaf: 0, recent: Vec::new() })
     }
     /// The new text, when it changed.
     pub fn push(&mut self, audio: &[f32]) -> Result<Option<Update>, String> {
@@ -239,7 +245,7 @@ impl<'m> Dictation<'m> {
         if self.deaf > DEAF {
             let events = self.session.finish();
             self.text.end(events);
-            self.session = Session::new(self.m, &self.lang, options())?;
+            self.session = session(self.m, &self.lang, &self.words)?;
             self.session.push(&self.recent);
             self.deaf = 0;
         }
@@ -315,7 +321,7 @@ mod tests {
 
     fn job(codes: &[&str], auto: bool) -> Job {
         let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../models");
-        Job { choices: codes.iter().map(|c| (c.to_string(), root.join(langs::find(c).unwrap().model.name))).collect(), vad: root.join("silero_vad.onnx"), lid: auto.then(|| root.join("tinylid.bin")) }
+        Job { choices: codes.iter().map(|c| (c.to_string(), root.join(langs::find(c).unwrap().model.name))).collect(), vad: root.join("silero_vad.onnx"), lid: auto.then(|| root.join("tinylid.bin")), words: Vec::new() }
     }
 
     #[test]
@@ -351,7 +357,7 @@ mod tests {
         let (tx, rx) = channel();
         let mut e = Engine::new(move |id, u| tx.send((id, u)).unwrap());
         for want in 1..=2 {
-            let v = e.start(Job { choices: vec![("ar-MA".into(), "none.tzf".into())], vad: "none.onnx".into(), lid: None }, false);
+            let v = e.start(Job { choices: vec![("ar-MA".into(), "none.tzf".into())], vad: "none.onnx".into(), lid: None, words: Vec::new() }, false);
             v.audio(vec![0.0; 100]);
             v.finish();
             let (id, u) = rx.recv_timeout(Duration::from_secs(5)).unwrap();

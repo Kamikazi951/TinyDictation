@@ -65,6 +65,8 @@ not_saved=Sätteid ei saanud salvestada.
 not_opened=Sätteid ei saanud avada: {why}
 startup_refused=Windows ei võtnud muudatust vastu.
 menu_copy=Kopeeri viimane tekst
+menu_words=Minu sõnad
+words_help=Igal real üks sõna või nimi, näiteks Claude Code. Kui mõni tuleb valesti, parandage nii: kuuldud = õige
 menu_settings=Sätted
 menu_quit=Välju
 no_place=Windows ei öelnud, kuhu allalaaditud fail salvestada.
@@ -91,7 +93,7 @@ web.private=Kõne tuvastatakse teie enda arvutis. Midagi ei saadeta, midagi ei s
 web.light_title=Nii kerge, et ununeb
 web.light=Oodates kasutab see {idle} mälu ja 0% protsessorist, teie rääkimise ajal {busy} mälu. Graafikakaarti pole vaja.
 web.small_title=Tehtud igaks päevaks
-web.small=Tume ja hele kujundus, teie enda kiirklahv, nupp Stream Decki ja OpenDecki jaoks ning lõikelaud, mis jäetakse rahule.
+web.small=Tume ja hele kujundus, teie enda kiirklahv, teie oma sõnade loend ning nupp Stream Decki ja OpenDecki jaoks. Varem kopeeritu jääb lõikelauale alles.
 web.install_title=Kolm sammu
 web.install_1=Laadige installiprogramm alla ja avage see. Administraatoriõigusi see ei küsi.
 web.install_2=Valige keel, mida räägite. See laaditakse alla üks kord.

@@ -34,7 +34,7 @@ Odottaessaan se käyttää muistia ⁦2.3 MB⁩ ja suorittimesta 0 %, ja puhues
 
 ## Tehty joka päivään
 
-Tumma ja vaalea teema, oma pikanäppäin, painike Stream Deckille ja OpenDeckille sekä leikepöytä, joka jätetään rauhaan.
+Tumma ja vaalea teema, oma pikanäppäin, luettelo omista sanoistasi sekä painike Stream Deckille ja OpenDeckille. Aiemmin kopioimasi sisältö pysyy leikepöydällä.
 
 ## Näppäimet
 

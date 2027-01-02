@@ -34,7 +34,7 @@ Oodates kasutab see ⁦2.3 MB⁩ mälu ja 0% protsessorist, teie rääkimise aj
 
 ## Tehtud igaks päevaks
 
-Tume ja hele kujundus, teie enda kiirklahv, nupp Stream Decki ja OpenDecki jaoks ning lõikelaud, mis jäetakse rahule.
+Tume ja hele kujundus, teie enda kiirklahv, teie oma sõnade loend ning nupp Stream Decki ja OpenDecki jaoks. Varem kopeeritu jääb lõikelauale alles.
 
 ## Klahvid
 

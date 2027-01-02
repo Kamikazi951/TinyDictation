@@ -65,6 +65,8 @@ not_saved=Innstillingane kunne ikkje lagrast.
 not_opened=Innstillingane kunne ikkje opnast: {why}
 startup_refused=Windows godtok ikkje endringa.
 menu_copy=Kopier siste tekst
+menu_words=Orda mine
+words_help=Eitt ord eller namn på kvar linje, til dømes Claude Code. Slik rettar du eit ord som blir feil: høyrt = rett
 menu_settings=Innstillingar
 menu_quit=Avslutt
 no_place=Windows sa ikkje kvar nedlastinga skal lagrast.
@@ -91,7 +93,7 @@ web.private=Talen blir kjend att på din eigen PC. Ingenting blir sendt, ingenti
 web.light_title=Så lett at du gløymer det
 web.light=Det ventar med {idle} minne og 0 % av prosessoren, og bruker {busy} medan du snakkar. Du treng ikkje skjermkort.
 web.small_title=Laga for kvar dag
-web.small=Mørkt og lyst tema, din eigen snøggtast, ein knapp for Stream Deck og OpenDeck, og ei utklippstavle som får vere i fred.
+web.small=Mørkt og lyst tema, din eigen snøggtast, ei liste med dine eigne ord, og ein knapp for Stream Deck og OpenDeck. Det du hadde kopiert, ligg framleis på utklippstavla.
 web.install_title=Tre steg
 web.install_1=Last ned installasjonsprogrammet og opne det. Det ber ikkje om administratorrettar.
 web.install_2=Vel språket du snakkar. Det blir lasta ned éin gong.

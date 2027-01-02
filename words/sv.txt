@@ -65,6 +65,8 @@ not_saved=Det gick inte att spara inställningarna.
 not_opened=Det gick inte att öppna inställningarna: {why}
 startup_refused=Windows godtog inte ändringen.
 menu_copy=Kopiera senaste texten
+menu_words=Mina ord
+words_help=Ett ord eller namn på varje rad, till exempel Claude Code. Så rättar du ett ord som blir fel: hört = rätt
 menu_settings=Inställningar
 menu_quit=Avsluta
 no_place=Windows angav inte var nedladdningen ska sparas.
@@ -91,7 +93,7 @@ web.private=Talet tolkas på din egen dator. Ingenting skickas, ingenting spelas
 web.light_title=Så lätt att du glömmer det
 web.light=Det väntar med {idle} minne och 0 % av processorn, och använder {busy} medan du talar. Inget grafikkort behövs.
 web.small_title=Gjort för varje dag
-web.small=Mörkt och ljust tema, ditt eget kortkommando, en knapp för Stream Deck och OpenDeck, och ett Urklipp som lämnas i fred.
+web.small=Mörkt och ljust tema, ditt eget kortkommando, en lista med dina egna ord och en knapp för Stream Deck och OpenDeck. Det du hade kopierat finns kvar i Urklipp.
 web.install_title=Tre steg
 web.install_1=Ladda ned installationsprogrammet och öppna det. Det ber inte om administratörsrättigheter.
 web.install_2=Välj språket du talar. Det laddas ned en gång.

@@ -65,6 +65,8 @@ not_saved=Nastavitev ni bilo mogoče shraniti.
 not_opened=Nastavitev ni bilo mogoče odpreti: {why}
 startup_refused=Sistem Windows ni sprejel spremembe.
 menu_copy=Kopiraj zadnje besedilo
+menu_words=Moje besede
+words_help=V vsako vrstico napišite eno besedo ali ime, na primer Claude Code. Če se beseda izpiše narobe, jo popravite tako: slišano = pravilno
 menu_settings=Nastavitve
 menu_quit=Izhod
 no_place=Sistem Windows ni sporočil, kam shraniti preneseno datoteko.
@@ -91,7 +93,7 @@ web.private=Govor se prepoznava v vašem računalniku. Nič se ne pošilja, nič
 web.light_title=Tako lahek, da nanj pozabite
 web.light=Med čakanjem porabi {idle} pomnilnika in 0 % procesorja, med govorom pa {busy}. Grafična kartica ni potrebna.
 web.small_title=Narejen za vsak dan
-web.small=Temna in svetla tema, lastna bližnjica, gumb za Stream Deck in OpenDeck ter odložišče, katerega vsebina ostane nedotaknjena.
+web.small=Temna in svetla tema, lastna bližnjica, seznam lastnih besed ter gumb za Stream Deck in OpenDeck. Kar ste prej kopirali, ostane v odložišču.
 web.install_title=Trije koraki
 web.install_1=Prenesite namestitveni program in ga odprite. Ne zahteva skrbniških pravic.
 web.install_2=Izberite jezik, ki ga govorite. Prenese se samo enkrat.

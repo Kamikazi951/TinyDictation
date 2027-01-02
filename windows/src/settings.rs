@@ -31,17 +31,21 @@ pub struct Settings {
     pub theme: String,
     /// The language of the program's own texts, see `words`; empty for that of Windows.
     pub display: String,
+    /// The newer version that the user has been told of.
+    pub told: String,
 }
-impl Default for Settings { fn default() -> Self { Settings { mods: CTRL | SHIFT, key: 0x20, mic: String::new(), mic_name: String::new(), lang: AUTO.into(), kinds: Vec::new(), heard: String::new(), live: true, copy: false, theme: THEMES[0].0.into(), display: String::new() } } }
+impl Default for Settings { fn default() -> Self { Settings { mods: CTRL | SHIFT, key: 0x20, mic: String::new(), mic_name: String::new(), lang: AUTO.into(), kinds: Vec::new(), heard: String::new(), live: true, copy: false, theme: THEMES[0].0.into(), display: String::new(), told: String::new() } } }
 
-fn file() -> Option<PathBuf> { Some(PathBuf::from(std::env::var_os("APPDATA")?).join("TinyDictation").join("settings.txt")) }
+/// Where a file of the user's own choices is.
+pub fn file(name: &str) -> Option<PathBuf> { Some(PathBuf::from(std::env::var_os("APPDATA")?).join("TinyDictation").join(name)) }
 
 impl Settings {
-    pub fn load() -> Settings { file().and_then(|f| fs::read_to_string(f).ok()).map_or_else(Settings::default, |t| Settings::read(&t)) }
-    pub fn save(&self) -> bool { file().is_some_and(|f| f.parent().is_some_and(|d| fs::create_dir_all(d).is_ok()) && fs::write(f, self.write()).is_ok()) }
+    pub fn load() -> Settings { file("settings.txt").and_then(|f| fs::read_to_string(f).ok()).map_or_else(Settings::default, |t| Settings::read(&t)) }
+    /// Under its own name only once it is whole, so a PC that goes off just then loses nothing.
+    pub fn save(&self) -> bool { file("settings.txt").is_some_and(|f| { let part = f.with_extension("part"); f.parent().is_some_and(|d| fs::create_dir_all(d).is_ok()) && fs::write(&part, self.write()).and_then(|_| fs::rename(part, f)).is_ok() }) }
     fn write(&self) -> String {
         let one = |s: &str| s.replace(['\r', '\n'], " ");
-        format!("key={},{}\nmicrophone={}\nmicrophone name={}\nlanguage={}\nkinds={}\nheard={}\nlive text={}\nclipboard={}\ntheme={}\ndisplay language={}\n", self.mods, self.key, one(&self.mic), one(&self.mic_name), self.lang, self.kinds.join(","), self.heard, self.live, self.copy, self.theme, self.display)
+        format!("key={},{}\nmicrophone={}\nmicrophone name={}\nlanguage={}\nkinds={}\nheard={}\nlive text={}\nclipboard={}\ntheme={}\ndisplay language={}\ntold={}\n", self.mods, self.key, one(&self.mic), one(&self.mic_name), self.lang, self.kinds.join(","), self.heard, self.live, self.copy, self.theme, self.display, self.told)
     }
     /// Lines it does not understand keep their default, so a damaged file never stops the program.
     fn read(text: &str) -> Settings {
@@ -57,6 +61,7 @@ impl Settings {
                 "clipboard" => s.copy = v == "true",
                 "theme" => if THEMES.iter().any(|t| t.0 == v) { s.theme = v.into(); },
                 "display language" => if words::all().any(|w| w.0 == v) { s.display = v.into(); },
+                "told" => s.told = v.into(),
                 "live text" => s.live = v != "false",
                 _ => {}
             }
@@ -156,7 +161,7 @@ mod tests {
     use super::*;
     #[test]
     fn settings_come_back_and_damage_is_survived() {
-        let s = Settings { mods: ALT, key: 0x51, mic: "{0.0.1}.{ab=c}".into(), mic_name: "Mic = (USB)".into(), lang: "ar-EG".into(), kinds: vec!["ar-EG".into(), "sr_latn".into()], heard: "en".into(), live: false, copy: true, theme: "light".into(), display: "ar".into() };
+        let s = Settings { mods: ALT, key: 0x51, mic: "{0.0.1}.{ab=c}".into(), mic_name: "Mic = (USB)".into(), lang: "ar-EG".into(), kinds: vec!["ar-EG".into(), "sr_latn".into()], heard: "en".into(), live: false, copy: true, theme: "light".into(), display: "ar".into(), told: "0.5.0".into() };
         assert_eq!(Settings::read(&s.write()), s);
         for bad in ["", "key=", "key=0,65\nlanguage=xx", "key=99,32", "\u{0}\u{1}=="] { assert_eq!(Settings::read(bad), Settings::default(), "{bad:?}"); }
     }

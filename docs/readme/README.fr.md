@@ -34,7 +34,7 @@ En attente, il occupe ⁦2.3 MB⁩ de mémoire et 0 % du processeur ; pendant
 
 ## Pensé pour tous les jours
 
-Un thème sombre et un thème clair, votre propre raccourci, un bouton pour Stream Deck et OpenDeck, et un presse-papiers laissé tel quel.
+Un thème sombre et un thème clair, votre propre raccourci, votre liste de mots, et un bouton pour Stream Deck et OpenDeck. Ce que vous aviez copié reste dans le presse-papiers.
 
 ## Les touches
 

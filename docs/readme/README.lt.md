@@ -34,7 +34,7 @@ Laukdama programa naudoja ⁦2.3 MB⁩ atminties ir 0 % procesoriaus, o kol kal
 
 ## Sukurta kiekvienai dienai
 
-Tamsi ir šviesi tema, jūsų pačių klavišų derinys, mygtukas programoms Stream Deck ir OpenDeck ir mainų sritis, kuri paliekama ramybėje.
+Tamsi ir šviesi tema, jūsų pačių klavišų derinys, jūsų žodžių sąrašas ir mygtukas programoms Stream Deck ir OpenDeck. Tai, ką buvote nukopijavę, lieka mainų srityje.
 
 ## Klavišai
 

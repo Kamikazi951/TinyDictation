@@ -65,6 +65,8 @@ not_saved=Setările nu au putut fi salvate.
 not_opened=Setările nu s-au deschis: {why}
 startup_refused=Windows nu a acceptat modificarea.
 menu_copy=Copiați ultimul text
+menu_words=Cuvintele mele
+words_help=Un cuvânt sau un nume pe fiecare rând, de exemplu Claude Code. Ca să corectați unul care iese greșit: auzit = corect
 menu_settings=Setări
 menu_quit=Ieșire
 no_place=Windows nu a indicat unde să fie păstrată descărcarea.
@@ -91,7 +93,7 @@ web.private=Vorbirea este recunoscută chiar pe PC-ul dvs. Nimic nu este trimis,
 web.light_title=Atât de ușor, încât uitați de el
 web.light=Așteaptă cu {idle} de memorie și 0% din procesor și folosește {busy} cât timp vorbiți. Nu este nevoie de placă grafică.
 web.small_title=Făcut pentru fiecare zi
-web.small=Temă întunecată și luminoasă, propria comandă rapidă, un buton pentru Stream Deck și OpenDeck și un clipboard care rămâne neatins.
+web.small=Temă întunecată și luminoasă, propria comandă rapidă, o listă cu propriile cuvinte și un buton pentru Stream Deck și OpenDeck. Ce ați copiat înainte rămâne în clipboard.
 web.install_title=Trei pași
 web.install_1=Descărcați programul de instalare și deschideți-l. Nu cere drepturi de administrator.
 web.install_2=Alegeți limba pe care o vorbiți. Se descarcă o singură dată.

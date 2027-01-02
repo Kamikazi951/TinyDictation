@@ -65,6 +65,8 @@ not_saved=Impossibile salvare le impostazioni.
 not_opened=Le impostazioni non si sono aperte: {why}
 startup_refused=Windows non ha accettato la modifica.
 menu_copy=Copia l’ultimo testo
+menu_words=Le mie parole
+words_help=Una parola o un nome per riga, per esempio Claude Code. Se una parola esce sbagliata, correggila così: sentita = giusta
 menu_settings=Impostazioni
 menu_quit=Esci
 no_place=Windows non ha indicato dove conservare il download.
@@ -91,7 +93,7 @@ web.private=La voce viene riconosciuta sul tuo PC. Nulla viene inviato, nulla vi
 web.light_title=Così leggero che te ne dimentichi
 web.light=In attesa occupa {idle} di memoria e lo 0% del processore, e usa {busy} mentre parli. Non serve una scheda grafica.
 web.small_title=Fatto per ogni giorno
-web.small=Tema scuro e chiaro, una scorciatoia tutta tua, un pulsante per Stream Deck e OpenDeck, e gli Appunti che restano come sono.
+web.small=Tema scuro e chiaro, una scorciatoia tutta tua, un elenco delle tue parole e un pulsante per Stream Deck e OpenDeck. Quello che avevi copiato resta negli Appunti.
 web.install_title=Tre passaggi
 web.install_1=Scarica il programma di installazione e aprilo. Non chiede diritti di amministratore.
 web.install_2=Scegli la lingua che parli. Viene scaricata una sola volta.

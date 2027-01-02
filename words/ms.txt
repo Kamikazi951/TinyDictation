@@ -65,6 +65,8 @@ not_saved=Tetapan tidak dapat disimpan.
 not_opened=Tetapan tidak dapat dibuka: {why}
 startup_refused=Windows tidak menerima perubahan itu.
 menu_copy=Salin teks terakhir
+menu_words=Senarai perkataan saya
+words_help=Satu perkataan atau nama pada setiap baris, seperti Claude Code. Jika hasilnya salah, betulkan begini: didengar = betul
 menu_settings=Tetapan
 menu_quit=Keluar
 no_place=Windows tidak memberitahu tempat untuk menyimpan muat turun.
@@ -91,7 +93,7 @@ web.private=Pertuturan dikecam pada PC anda sendiri. Tiada apa-apa yang dihantar
 web.light_title=Begitu ringan sehingga terlupa
 web.light=Semasa menunggu, ia menggunakan {idle} memori dan 0% pemproses, dan {busy} semasa anda bercakap. Kad grafik tidak diperlukan.
 web.small_title=Dibuat untuk setiap hari
-web.small=Tema gelap dan cerah, pintasan anda sendiri, butang untuk Stream Deck dan OpenDeck, serta papan klip yang tidak diusik.
+web.small=Tema gelap dan cerah, pintasan anda sendiri, senarai perkataan anda sendiri, serta butang untuk Stream Deck dan OpenDeck. Apa yang anda salin sebelum ini kekal dalam papan klip.
 web.install_title=Tiga langkah
 web.install_1=Muat turun pemasang dan buka. Ia tidak meminta hak pentadbir.
 web.install_2=Pilih bahasa yang anda tuturkan. Ia dimuat turun sekali sahaja.

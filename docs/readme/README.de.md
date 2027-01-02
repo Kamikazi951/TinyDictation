@@ -34,7 +34,7 @@ Es wartet mit ⁦2.3 MB⁩ Arbeitsspeicher und 0 % Prozessorlast und belegt �
 
 ## Für jeden Tag gemacht
 
-Dunkles und helles Design, Ihr eigenes Tastenkürzel, eine Taste für Stream Deck und OpenDeck und eine Zwischenablage, die unangetastet bleibt.
+Dunkles und helles Design, Ihr eigenes Tastenkürzel, eine Liste mit Ihren eigenen Wörtern und eine Taste für Stream Deck und OpenDeck. Was Sie vorher kopiert haben, bleibt in der Zwischenablage.
 
 ## Die Tasten
 

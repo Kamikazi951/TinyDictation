@@ -1,6 +1,6 @@
 //! The microphone, open only while the user dictates.
 use dictation_core::{RATE, Voice};
-use std::{collections::VecDeque, path::PathBuf, sync::{Arc, atomic::{AtomicU8, AtomicU32, Ordering::Relaxed}}, time::{Duration, Instant}};
+use std::{cell::Cell, collections::VecDeque, path::PathBuf, sync::{Arc, atomic::{AtomicU8, AtomicU32, Ordering::Relaxed}}, time::{Duration, Instant}};
 use wasapi::{DeviceEnumerator, Direction, SampleType, StreamMode, WaveFormat, initialize_mta};
 
 const RUN: u8 = 0;
@@ -17,15 +17,19 @@ impl Mic {
         let m = Mic { state: Arc::default(), level: Arc::new(AtomicU32::new(f32::NAN.to_bits())) };
         let (state, level) = (m.state.clone(), m.level.clone());
         std::thread::spawn(move || {
-            let mut heard = false;
+            let heard = Cell::new(false);
             let got = |a: Vec<f32>| {
-                heard = true;
+                heard.set(true);
                 level.store(a.iter().fold(0f32, |m, s| m.max(s.abs())).to_bits(), Relaxed);
                 voice.audio(a);
             };
-            let result = match wav { Some(p) => play(p, &state, got), None => listen(&id, &state, got) };
-            // A microphone that went away in the middle ends the dictation, and what was said is kept.
-            if result.is_err() && state.load(Relaxed) == RUN { if heard { voice.finish() } else { voice.cancel() } gone(heard); return; }
+            let result = match wav {
+                Some(p) => play(p, &state, got),
+                // A microphone that went away in the middle: the one that Windows uses now may still hear them.
+                None => listen(&id, &state, got).or_else(|e| { if !heard.get() || state.load(Relaxed) != RUN { return Err(e); } std::thread::sleep(TAIL); listen("", &state, got) }),
+            };
+            // If not, that ends the dictation, and what was said is kept.
+            if result.is_err() && state.load(Relaxed) == RUN { if heard.get() { voice.finish() } else { voice.cancel() } gone(heard.get()); return; }
             while state.load(Relaxed) == RUN { std::thread::sleep(Duration::from_millis(20)); }
             if state.load(Relaxed) == CANCEL { voice.cancel() } else { voice.finish() }
         });
@@ -53,7 +57,7 @@ pub fn list() -> Vec<(String, String)> {
     std::thread::spawn(move || look().unwrap_or_default()).join().unwrap_or_default()
 }
 
-fn listen(id: &str, state: &AtomicU8, mut got: impl FnMut(Vec<f32>)) -> Result<(), Box<dyn std::error::Error>> {
+fn listen(id: &str, state: &AtomicU8, got: impl Fn(Vec<f32>)) -> Result<(), Box<dyn std::error::Error>> {
     let _ = initialize_mta().ok();
     let all = DeviceEnumerator::new()?;
     // The chosen one may be unplugged: then the default one is better than none.
@@ -79,7 +83,7 @@ fn listen(id: &str, state: &AtomicU8, mut got: impl FnMut(Vec<f32>)) -> Result<(
     Ok(())
 }
 
-fn play(path: PathBuf, state: &AtomicU8, mut got: impl FnMut(Vec<f32>)) -> Result<(), Box<dyn std::error::Error>> {
+fn play(path: PathBuf, state: &AtomicU8, got: impl Fn(Vec<f32>)) -> Result<(), Box<dyn std::error::Error>> {
     let (audio, start, mut since) = (dictation_core::read_wav(&path)?, Instant::now(), None);
     for (i, a) in audio.chunks(RATE / 50).enumerate() {
         std::thread::sleep((start + Duration::from_millis(20 * i as u64)).saturating_duration_since(Instant::now()));

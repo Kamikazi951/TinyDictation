@@ -1,6 +1,6 @@
 //! Every language there is a speech model for, and where the models come from. A model file holds one or a few languages.
 
-/// The commit of TinyASR whose models these are; the code in `vendor/tinyasr` is from the same one.
+/// The commit of TinyASR whose models these are; the code in `vendor/tinyasr` is newer, see its README.
 const SOURCE: &str = "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/";
 
 /// A file to download: packed with gzip. `git` is the number git gives its content, which GitHub shows too.
@@ -80,7 +80,7 @@ pub static LANGS: [Lang; 94] = [
     Lang { code: "ar-MR", name: "Arabic (Mauritania)", own: "العربية (موريتانيا)", model: &MODELS[5] },
     Lang { code: "ar-EG", name: "Arabic (Egypt)", own: "العربية (مصر)", model: &MODELS[5] },
     Lang { code: "ar-SD", name: "Arabic (Sudan)", own: "العربية (السودان)", model: &MODELS[5] },
-    Lang { code: "ar-Levant", name: "Arabic (Levant)", own: "العربية (الشام)", model: &MODELS[5] },
+    Lang { code: "ar-Levantine", name: "Arabic (Levant)", own: "العربية (الشام)", model: &MODELS[5] },
     Lang { code: "ar-IQ", name: "Arabic (Iraq)", own: "العربية (العراق)", model: &MODELS[5] },
     Lang { code: "ar-Gulf", name: "Arabic (Gulf)", own: "العربية (الخليج)", model: &MODELS[5] },
     Lang { code: "ar-YE", name: "Arabic (Yemen)", own: "العربية (اليمن)", model: &MODELS[5] },

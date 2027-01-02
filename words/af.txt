@@ -65,6 +65,8 @@ not_saved=Die instellings kon nie gestoor word nie.
 not_opened=Die instellings het nie oopgemaak nie: {why}
 startup_refused=Windows het nie die verandering aanvaar nie.
 menu_copy=Kopieer laaste teks
+menu_words=My woorde
+words_help=Een woord of naam op elke reël, soos Claude Code. Om een te verbeter wat verkeerd uitkom: gehoor = reg
 menu_settings=Instellings
 menu_quit=Sluit af
 no_place=Windows het nie gesê waar om die aflaai te hou nie.
@@ -91,7 +93,7 @@ web.private=Spraak word op jou eie rekenaar herken. Niks word gestuur nie, niks 
 web.light_title=So lig dat jy daarvan vergeet
 web.light=Dit wag met {idle} geheue en 0% van die verwerker, en gebruik {busy} terwyl jy praat. Geen grafiese kaart is nodig nie.
 web.small_title=Gemaak vir elke dag
-web.small=’n Donker en ’n ligte tema, jou eie kortpad, ’n knoppie vir Stream Deck en OpenDeck, en ’n knipbord wat met rus gelaat word.
+web.small=’n Donker en ’n ligte tema, jou eie kortpad, ’n lys van jou eie woorde, en ’n knoppie vir Stream Deck en OpenDeck. Wat jy vooraf gekopieer het, bly op die knipbord.
 web.install_title=Drie stappe
 web.install_1=Laai die installeerder af en maak dit oop. Dit vra geen administrateurregte nie.
 web.install_2=Kies die taal wat jy praat. Dit word een keer afgelaai.

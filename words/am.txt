@@ -65,6 +65,8 @@ not_saved=ቅንብሮቹን ማስቀመጥ አልተቻለም።
 not_opened=ቅንብሮቹ አልተከፈቱም፦ {why}
 startup_refused=Windows ለውጡን አልተቀበለም።
 menu_copy=የመጨረሻውን ጽሑፍ ይቅዱ
+menu_words=የእኔ ቃላት
+words_help=በእያንዳንዱ መስመር አንድ ቃል ወይም ስም ይጻፉ፣ ለምሳሌ Claude Code። ተሳስቶ የሚጻፈውን ለማስተካከል፦ የተሰማው = ትክክለኛው
 menu_settings=ቅንብሮች
 menu_quit=ይውጡ
 no_place=የወረደውን ፋይል የት ማስቀመጥ እንደሚቻል Windows አልገለጸም።
@@ -91,7 +93,7 @@ web.private=ንግግርዎ ወደ ጽሑፍ የሚቀየረው በራስዎ PC 
 web.light_title=መኖሩን እስኪረሱ ድረስ ቀላል
 web.light=ሲጠብቅ {idle} ማህደረ ትውስታ እና 0% ፕሮሰሰር ይጠቀማል፣ ሲናገሩ ደግሞ {busy} ይጠቀማል። የግራፊክስ ካርድ አያስፈልግም።
 web.small_title=ለዕለት ተዕለት አጠቃቀም የተሠራ
-web.small=ጨለማና ብርሃን ገጽታ፣ የራስዎ አቋራጭ፣ ለStream Deck እና ለOpenDeck የሚሆን አዝራር፣ እንዲሁም ሳይነካ የሚቆይ ቅንጥብ ሰሌዳ።
+web.small=ጨለማና ብርሃን ገጽታ፣ የራስዎ አቋራጭ፣ የራስዎ ቃላት ዝርዝር፣ እንዲሁም ለStream Deck እና ለOpenDeck የሚሆን አዝራር። አስቀድመው የቀዱት ነገር በቅንጥብ ሰሌዳው ላይ እንዳለ ይቆያል።
 web.install_title=ሦስት ደረጃዎች
 web.install_1=መጫኛውን አውርደው ይክፈቱት። የአስተዳዳሪ መብት አይጠይቅም።
 web.install_2=የሚናገሩትን ቋንቋ ይምረጡ። የሚወርደው አንዴ ብቻ ነው።

@@ -65,6 +65,8 @@ not_saved=A beállításokat nem sikerült menteni.
 not_opened=A beállítások nem nyíltak meg: {why}
 startup_refused=A Windows nem fogadta el a módosítást.
 menu_copy=Utolsó szöveg másolása
+menu_words=Saját szavak
+words_help=Soronként egy szó vagy név, például Claude Code. Ha valamelyik rosszul jelenik meg, így javíthatja: hallott = helyes
 menu_settings=Beállítások
 menu_quit=Kilépés
 no_place=A Windows nem adta meg, hová kerüljön a letöltés.
@@ -91,7 +93,7 @@ web.private=A beszédet a saját számítógépe ismeri fel. Semmit nem küld el
 web.light_title=Olyan könnyű, hogy el is felejti
 web.light=Várakozás közben {idle} memóriát és 0% processzort használ, beszéd közben pedig {busy} memóriát. Videokártya nem kell hozzá.
 web.small_title=Mindennapi használatra
-web.small=Sötét és világos téma, saját billentyűparancs, gomb a Stream Deckhez és az OpenDeckhez, és egy vágólap, amelyhez nem nyúl hozzá.
+web.small=Sötét és világos téma, saját billentyűparancs, saját szólista, valamint gomb a Stream Deckhez és az OpenDeckhez. Amit előzőleg a vágólapra másolt, az ott is marad.
 web.install_title=Három lépés
 web.install_1=Töltse le a telepítőt, és nyissa meg. Nem kér rendszergazdai jogokat.
 web.install_2=Válassza ki, milyen nyelven beszél. Ezt csak egyszer kell letölteni.

@@ -1,29 +1,53 @@
 //! The window the text goes to, and how it gets there.
 use std::mem::size_of;
-use windows::{Win32::{Foundation::{HANDLE, HGLOBAL, HWND}, Security::{GetTokenInformation, TOKEN_ELEVATION, TOKEN_QUERY, TokenElevation}, System::{Com::{CLSCTX_INPROC_SERVER, COINIT_MULTITHREADED, CoCreateInstance, CoInitializeEx, CoUninitialize}, DataExchange::{CloseClipboard, EmptyClipboard, GetClipboardData, OpenClipboard, SetClipboardData}, Memory::{GMEM_MOVEABLE, GlobalAlloc, GlobalLock, GlobalSize, GlobalUnlock}, Ole::CF_UNICODETEXT, Threading::{GetCurrentProcess, OpenProcess, OpenProcessToken, PROCESS_QUERY_LIMITED_INFORMATION}}, UI::{Accessibility::{CUIAutomation, IUIAutomation}, Input::KeyboardAndMouse::{GetAsyncKeyState, INPUT, INPUT_0, INPUT_KEYBOARD, KEYBDINPUT, KEYEVENTF_KEYUP, KEYEVENTF_UNICODE, SendInput, VIRTUAL_KEY}, WindowsAndMessaging::GetWindowThreadProcessId}}, core::{Owned, Result}};
+use windows::{Win32::{Foundation::{HANDLE, HWND}, Security::{GetTokenInformation, TOKEN_ELEVATION, TOKEN_QUERY, TokenElevation}, System::{Com::{CLSCTX_INPROC_SERVER, COINIT_MULTITHREADED, CoCreateInstance, CoInitializeEx, CoUninitialize}, Threading::{GetCurrentProcess, OpenProcess, OpenProcessToken, PROCESS_QUERY_LIMITED_INFORMATION}}, UI::{Accessibility::{CUIAutomation, IUIAutomation}, Input::KeyboardAndMouse::{GetAsyncKeyState, INPUT, INPUT_0, INPUT_KEYBOARD, KEYBDINPUT, KEYEVENTF_KEYUP, KEYEVENTF_UNICODE, MAPVK_VK_TO_VSC, MapVirtualKeyW, SendInput, VIRTUAL_KEY}, WindowsAndMessaging::{GetClassNameW, GetWindowThreadProcessId}}}, core::{Owned, Result}};
 
 pub fn down(key: VIRTUAL_KEY) -> bool { unsafe { GetAsyncKeyState(key.0 as i32) < 0 } }
 /// Typing while one of these is held would press shortcuts in the other program.
 pub fn modifiers_down() -> bool { [0x10, 0x11, 0x12, 0x5b, 0x5c].into_iter().any(|k| down(VIRTUAL_KEY(k))) }
 
-/// The text as key presses: down and up for every UTF-16 unit. Nothing that could act as a key (Enter, Tab) is let through.
-fn units(text: &str) -> Vec<(u16, bool)> {
-    let safe: String = text.chars().map(|c| if c.is_control() { ' ' } else { c }).collect();
-    safe.encode_utf16().flat_map(|u| [(u, false), (u, true)]).collect()
-}
+/// Nothing that could act as a key (Enter, Tab) is let through: in a terminal a line break would run what was said.
+pub fn safe(text: &str) -> String { text.chars().map(|c| if c.is_control() { ' ' } else { c }).collect() }
+/// The text as key presses: down and up for every UTF-16 unit.
+fn units(text: &str) -> Vec<(u16, bool)> { safe(text).encode_utf16().flat_map(|u| [(u, false), (u, true)]).collect() }
 
-/// Our shortcut keeps its key from the other program, which then sees Alt go down and up alone and opens its menu. An unused key in between prevents that.
-pub fn not_alt_alone() {
-    let key = |up: bool| INPUT { r#type: INPUT_KEYBOARD, Anonymous: INPUT_0 { ki: KEYBDINPUT { wVk: VIRTUAL_KEY(0xe8), dwFlags: if up { KEYEVENTF_KEYUP } else { Default::default() }, ..Default::default() } } };
-    // SAFETY: as in `type_text`.
-    unsafe { SendInput(&[key(false), key(true)], size_of::<INPUT>() as i32); }
-}
-
-/// Types into whatever has the keyboard; the clipboard is not touched. False when Windows did not take all of it.
-pub fn type_text(text: &str) -> bool {
-    let keys: Vec<INPUT> = units(text).into_iter().map(|(unit, up)| INPUT { r#type: INPUT_KEYBOARD, Anonymous: INPUT_0 { ki: KEYBDINPUT { wScan: unit, dwFlags: if up { KEYEVENTF_UNICODE | KEYEVENTF_KEYUP } else { KEYEVENTF_UNICODE }, ..Default::default() } } }).collect();
+fn send(keys: impl IntoIterator<Item = KEYBDINPUT>) -> bool {
+    let keys: Vec<INPUT> = keys.into_iter().map(|ki| INPUT { r#type: INPUT_KEYBOARD, Anonymous: INPUT_0 { ki } }).collect();
     // SAFETY: the slice carries its length, and the size is that of one entry.
     unsafe { SendInput(&keys, size_of::<INPUT>() as i32) as usize == keys.len() }
+}
+fn press(key: u16, up: bool) -> KEYBDINPUT { KEYBDINPUT { wVk: VIRTUAL_KEY(key), wScan: unsafe { MapVirtualKeyW(key as u32, MAPVK_VK_TO_VSC) } as u16, dwFlags: if up { KEYEVENTF_KEYUP } else { Default::default() }, ..Default::default() } }
+
+/// Our shortcut keeps its key from the other program, which then sees only Alt, or Ctrl and Shift, go down and up. With Alt it opens its menu, and with Ctrl and Shift
+/// a browser turns the writing direction around if Windows has an Arabic or Hebrew keyboard. An unused key in between prevents both.
+pub fn not_alone() { send([press(0xe8, false), press(0xe8, true)]); }
+
+/// Types into whatever has the keyboard. False when Windows did not take all of it.
+pub fn type_text(text: &str) -> bool { send(units(text).into_iter().map(|(unit, up)| KEYBDINPUT { wScan: unit, dwFlags: if up { KEYEVENTF_UNICODE | KEYEVENTF_KEYUP } else { KEYEVENTF_UNICODE }, ..Default::default() })) }
+
+/// Windows Terminal.
+const TERMINAL: &str = "CASCADIA_HOSTING_WINDOW_CLASS";
+fn class(w: HWND) -> String {
+    let mut b = [0; 64];
+    // SAFETY: the buffer is given with its length.
+    let n = unsafe { GetClassNameW(w, &mut b) };
+    String::from_utf16_lossy(&b[..n.max(0) as usize])
+}
+/// Whether this text can be pasted into this window.
+pub fn pastes(w: HWND, text: &str) -> bool { fits(&class(w), text.chars().count()) }
+fn fits(class: &str, length: usize) -> bool {
+    match class {
+        // Where Ctrl+V means something else; Excel, where a second text would replace the first; and another PC, which has its own clipboard.
+        "ConsoleWindowClass" | "mintty" | "PuTTY" | "XLMAIN" | "TscShellContainerClass" => false,
+        // Claude Code shows a longer paste only as "[Pasted text]", and a chat page makes a file of it.
+        TERMINAL => length <= 700,
+        _ => length <= 2000,
+    }
+}
+/// Ctrl+V, which Windows Terminal has with Shift. By the key's number, so it is the same on every keyboard.
+pub fn press_paste(w: HWND) {
+    let keys: &[u16] = if class(w) == TERMINAL { &[0x11, 0x10, 0x56] } else { &[0x11, 0x56] };
+    send(keys.iter().map(|k| press(*k, false)).chain(keys.iter().rev().map(|k| press(*k, true))));
 }
 
 fn elevated(process: HANDLE) -> Result<bool> {
@@ -45,6 +69,7 @@ pub fn ours(w: HWND) -> bool {
 }
 /// Windows silently drops what we type into a program that runs as administrator, unless we do too.
 pub fn out_of_reach(w: HWND) -> bool {
+    if w.is_invalid() { return false; } // for a moment no window has the keyboard
     // SAFETY: plain calls; the process handle closes itself.
     unsafe {
         if elevated(GetCurrentProcess()).unwrap_or(false) { return false; }
@@ -70,47 +95,14 @@ pub fn in_password_field() -> bool {
     }
 }
 
-pub fn copy(owner: HWND, text: &str) -> bool {
-    let w: Vec<u16> = text.encode_utf16().chain([0]).collect();
-    // SAFETY: the memory is as long as `w`; once SetClipboardData worked it belongs to Windows.
-    unsafe {
-        // Another program may have it for a moment.
-        if !(0..10).any(|i| { if i > 0 { std::thread::sleep(std::time::Duration::from_millis(10)); } OpenClipboard(Some(owner)).is_ok() }) { return false; }
-        let done = (|| -> Result<()> {
-            EmptyClipboard()?;
-            let m: HGLOBAL = GlobalAlloc(GMEM_MOVEABLE, w.len() * 2)?;
-            std::ptr::copy_nonoverlapping(w.as_ptr(), GlobalLock(m).cast(), w.len());
-            let _ = GlobalUnlock(m);
-            SetClipboardData(CF_UNICODETEXT.0 as u32, Some(HANDLE(m.0)))?;
-            Ok(())
-        })();
-        let _ = CloseClipboard();
-        done.is_ok()
-    }
-}
-
-/// The text in the clipboard, if there is one.
-pub fn paste(owner: HWND) -> Option<String> {
-    // SAFETY: the memory belongs to Windows and is read only while it is locked, up to its size.
-    unsafe {
-        OpenClipboard(Some(owner)).ok()?;
-        let s = GetClipboardData(CF_UNICODETEXT.0 as u32).ok().and_then(|h| {
-            let m = HGLOBAL(h.0);
-            let p = GlobalLock(m) as *const u16;
-            if p.is_null() { return None; }
-            let all = std::slice::from_raw_parts(p, GlobalSize(m) / 2);
-            let s = String::from_utf16_lossy(&all[..all.iter().position(|c| *c == 0).unwrap_or(all.len())]);
-            let _ = GlobalUnlock(m);
-            Some(s)
-        });
-        let _ = CloseClipboard();
-        s
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn a_paste_goes_only_where_it_works() {
+        assert!(fits("Chrome_WidgetWin_1", 2000) && fits(TERMINAL, 700));
+        assert!(!fits("Chrome_WidgetWin_1", 2001) && !fits(TERMINAL, 701) && !fits("mintty", 1));
+    }
     #[test]
     fn typed_text_never_presses_enter_and_keeps_every_character() {
         let u = units("سير\r\nClaude\t😀");

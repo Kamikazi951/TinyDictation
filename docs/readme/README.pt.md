@@ -34,7 +34,7 @@ Ele espera com ⁦2.3 MB⁩ de memória e 0% do processador, e usa ⁦83 MB⁩
 
 ## Feito para o dia a dia
 
-Tema escuro e claro, seu próprio atalho, um botão para Stream Deck e OpenDeck, e uma área de transferência que fica como estava.
+Tema escuro e claro, seu próprio atalho, uma lista com as suas palavras e um botão para Stream Deck e OpenDeck. O que você já tinha copiado continua na área de transferência.
 
 ## As teclas
 

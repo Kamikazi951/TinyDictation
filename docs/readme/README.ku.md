@@ -34,7 +34,7 @@ Dema li bendê ye ⁦2.3 MB⁩ bîr û 0% ji pêvajokerê bi kar tîne, û dema
 
 ## Ji bo her rojê hatiye çêkirin
 
-Temaya tarî û ronî, kurterêya we bi xwe, bişkokek ji bo Stream Deck û OpenDeck, û panoyek ku dest lê nayê dan.
+Temaya tarî û ronî, kurterêya we bi xwe, lîsteya peyvên we, û bişkokek ji bo Stream Deck û OpenDeck. Tiştê ku we berê kopî kiribû, di panoyê de dimîne.
 
 ## Bişkok
 

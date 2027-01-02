@@ -65,6 +65,8 @@ not_saved=Asetuksia ei voitu tallentaa.
 not_opened=Asetuksia ei voitu avata: {why}
 startup_refused=Windows ei hyväksynyt muutosta.
 menu_copy=Kopioi viimeisin teksti
+menu_words=Omat sanat
+words_help=Yksi sana tai nimi joka riville, esimerkiksi Claude Code. Jos jokin kirjoittuu väärin, korjaa se näin: kuultu = oikea
 menu_settings=Asetukset
 menu_quit=Lopeta
 no_place=Windows ei kertonut, mihin lataus tallennetaan.
@@ -91,7 +93,7 @@ web.private=Puhe tunnistetaan omalla tietokoneellasi. Mitään ei lähetetä, mi
 web.light_title=Niin kevyt, että sen unohtaa
 web.light=Odottaessaan se käyttää muistia {idle} ja suorittimesta 0 %, ja puhuessasi muistia {busy}. Näytönohjainta ei tarvita.
 web.small_title=Tehty joka päivään
-web.small=Tumma ja vaalea teema, oma pikanäppäin, painike Stream Deckille ja OpenDeckille sekä leikepöytä, joka jätetään rauhaan.
+web.small=Tumma ja vaalea teema, oma pikanäppäin, luettelo omista sanoistasi sekä painike Stream Deckille ja OpenDeckille. Aiemmin kopioimasi sisältö pysyy leikepöydällä.
 web.install_title=Kolme vaihetta
 web.install_1=Lataa asennusohjelma ja avaa se. Se ei pyydä järjestelmänvalvojan oikeuksia.
 web.install_2=Valitse kieli, jota puhut. Se ladataan kerran.

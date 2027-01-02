@@ -28,7 +28,8 @@ Private dictation for Windows in 73 languages, recognized on your own PC. <b>Abo
 - **Fix it before it is typed.** Click the live text to stop and change it. Put the cursor anywhere, press **Speak**, and new words go in there.
 - **73 languages, or Auto.** Some come in several kinds, such as 12 of Arabic. Auto listens and picks among the languages you have on your PC.
 - **Bars that hear you.** They stay still in silence and turn green with your voice, so you see at once that your microphone works.
-- **Leaves your clipboard alone.** Switch on *Copy to clipboard* if you want every text there too.
+- **The whole text lands at once.** And what you had copied stays copied: your clipboard gets it back. Switch on *Copy to clipboard* if you want every text to stay there instead.
+- **Your own words.** Names such as *Claude Code* or *GitHub* come out right once you [put them in a small list](#your-own-words).
 - **Speaks your language too.** The program is in 77 languages, and Arabic, Persian, Urdu, Hebrew and Kurdish run from right to left. It follows Windows, or choose *Display language* in the settings. These texts were translated by AI, so [tell us](https://github.com/Kamikazi951/TinyDictation/issues) if one sounds wrong.
 - **Light, dark, or the same as Windows.**
 - **Stream Deck and OpenDeck.** One small plugin for both, with a key that moves with your voice. [How to add it](#a-button-on-a-stream-deck-or-opendeck)
@@ -66,6 +67,20 @@ To switch between the languages on your PC, right-click the icon beside the cloc
 
 While you still hold the shortcut, press **Backspace** instead of Esc, because Ctrl+Shift+Esc opens Windows' Task Manager. If you forget a dictation that you began with a tap, it stops by itself after a minute without words, or after 20 minutes in all. Then it shows the text to copy instead of typing it. You can choose another shortcut in the settings: open the program, or click its icon beside the clock.
 
+### Your own words
+
+Right-click the icon beside the clock and choose **My words**. A text file opens. Write one word or name on each line, save it, and the next dictation knows them:
+
+```
+Claude Code
+GitHub
+git hub = GitHub
+كلود كود = Claude Code
+```
+
+- A line without `=` is a name to expect. It helps the recognizer, which still decides by what it hears. It takes the first 64.
+- A line with `=` always works: whenever the words on the left are heard, the ones on the right are written. Only whole words count, and capital letters make no difference.
+
 ## How light is it?
 
 Measured on 31 December 2026 with version 0.1.0, on a Ryzen 9 5950X with Windows 11, with *Auto* on and a recording in place of the microphone.
@@ -81,7 +96,7 @@ RAM is the program's private memory. The program is one file of 2.1 MB, and each
 
 - **Your voice never leaves your PC.** It is recognized there, stays in memory, and is never written to disk.
 - **No account, no ads, no tracking.** The program goes online for two things, both on GitHub: to download a language when you choose it, from [TinyASR's page](https://github.com/dkaraush/tinyasr/tree/main/models), and to ask once a day whether there is a newer version. Each file is checked before it is used. GitHub sees your IP address, as with any web page.
-- **It never updates by itself.** When there is a newer version, the settings show a button for it. Your settings and languages stay.
+- **It never updates by itself.** When there is a newer version, it tells you once, and the settings and the menu beside the clock have a button for it. Your settings and languages stay.
 - **The microphone is open only while you dictate.**
 - **It refuses password fields** when the other program says that a field is one.
 - For the shortcut, Windows tells the program only about the keys you chose. It does not read what you type elsewhere.
@@ -99,6 +114,7 @@ TinyDictation must be running. The plugin has not been tested on a real Stream D
 ## Good to know
 
 - Recognition makes mistakes, and some languages and accents do better than others. *Auto* is new: if it picks the wrong language, choose yours in the settings.
+- The text is pasted with Ctrl+V. TinyDictation puts it into the clipboard for a moment, marked so that the clipboard history and the cloud leave it out, and then puts back what was there. It types letter by letter where a paste would not do: in old console windows, Git Bash, PuTTY, Excel and remote desktops, for very long texts, and when the clipboard has files, a password from a password manager or something else that it could not put back.
 - If you go to another window before the text is ready, it is not typed there. It waits on the screen for 15 seconds, and a click copies it. After that, right-click the icon beside the clock and choose *Copy last text*.
 - Windows does not let a normal program type into one that runs as administrator. There TinyDictation says so and does not listen.
 - Settings are in `%APPDATA%\TinyDictation`, languages in `%LOCALAPPDATA%\TinyDictation\models`.

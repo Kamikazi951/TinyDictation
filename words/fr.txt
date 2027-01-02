@@ -65,6 +65,8 @@ not_saved=Impossible d’enregistrer les paramètres.
 not_opened=Les paramètres ne se sont pas ouverts : {why}
 startup_refused=Windows n’a pas accepté la modification.
 menu_copy=Copier le dernier texte
+menu_words=Mes mots
+words_help=Un mot ou un nom par ligne, comme Claude Code. Pour corriger un mot mal reconnu : entendu = correct
 menu_settings=Paramètres
 menu_quit=Quitter
 no_place=Windows n’a pas indiqué où conserver le téléchargement.
@@ -91,7 +93,7 @@ web.private=La parole est reconnue sur votre propre PC. Rien n’est envoyé, ri
 web.light_title=Si léger qu’on l’oublie
 web.light=En attente, il occupe {idle} de mémoire et 0 % du processeur ; pendant que vous parlez, il utilise {busy}. Aucune carte graphique n’est nécessaire.
 web.small_title=Pensé pour tous les jours
-web.small=Un thème sombre et un thème clair, votre propre raccourci, un bouton pour Stream Deck et OpenDeck, et un presse-papiers laissé tel quel.
+web.small=Un thème sombre et un thème clair, votre propre raccourci, votre liste de mots, et un bouton pour Stream Deck et OpenDeck. Ce que vous aviez copié reste dans le presse-papiers.
 web.install_title=Trois étapes
 web.install_1=Téléchargez le programme d’installation et ouvrez-le. Il ne demande aucun droit d’administrateur.
 web.install_2=Choisissez la langue que vous parlez. Elle n’est téléchargée qu’une fois.

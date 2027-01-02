@@ -34,7 +34,7 @@ Gaidot programma izmanto ⁦2.3 MB⁩ atmiņas un 0 % procesora, bet, kamēr ru
 
 ## Radīta katrai dienai
 
-Tumšs un gaišs dizains, jūsu pašu īsinājumtaustiņi, poga programmām Stream Deck un OpenDeck un starpliktuve, kas tiek likta mierā.
+Tumšs un gaišs dizains, jūsu pašu īsinājumtaustiņi, jūsu pašu vārdu saraksts un poga programmām Stream Deck un OpenDeck. Iepriekš nokopētais paliek starpliktuvē.
 
 ## Taustiņi
 

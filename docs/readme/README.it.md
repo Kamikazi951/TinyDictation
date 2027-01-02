@@ -34,7 +34,7 @@ In attesa occupa ⁦2.3 MB⁩ di memoria e lo 0% del processore, e usa ⁦83 M
 
 ## Fatto per ogni giorno
 
-Tema scuro e chiaro, una scorciatoia tutta tua, un pulsante per Stream Deck e OpenDeck, e gli Appunti che restano come sono.
+Tema scuro e chiaro, una scorciatoia tutta tua, un elenco delle tue parole e un pulsante per Stream Deck e OpenDeck. Quello che avevi copiato resta negli Appunti.
 
 ## I tasti
 

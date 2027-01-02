@@ -34,7 +34,7 @@ Det väntar med ⁦2.3 MB⁩ minne och 0 % av processorn, och använder ⁦83 
 
 ## Gjort för varje dag
 
-Mörkt och ljust tema, ditt eget kortkommando, en knapp för Stream Deck och OpenDeck, och ett Urklipp som lämnas i fred.
+Mörkt och ljust tema, ditt eget kortkommando, en lista med dina egna ord och en knapp för Stream Deck och OpenDeck. Det du hade kopierat finns kvar i Urklipp.
 
 ## Tangenterna
 

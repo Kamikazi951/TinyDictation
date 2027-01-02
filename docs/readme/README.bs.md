@@ -34,7 +34,7 @@ Dok čeka, zauzima ⁦2.3 MB⁩ memorije i 0 % procesora, a dok govorite korist
 
 ## Napravljen za svaki dan
 
-Tamna i svijetla tema, vaša vlastita prečica, dugme za Stream Deck i OpenDeck i međuspremnik koji ostaje netaknut.
+Tamna i svijetla tema, vaša vlastita prečica, lista vaših riječi i dugme za Stream Deck i OpenDeck. Ono što ste ranije kopirali ostaje u međuspremniku.
 
 ## Tipke
 

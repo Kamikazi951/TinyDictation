@@ -65,6 +65,8 @@ not_saved=Não foi possível salvar as configurações.
 not_opened=As configurações não abriram: {why}
 startup_refused=O Windows não aceitou a alteração.
 menu_copy=Copiar o último texto
+menu_words=Minhas palavras
+words_help=Uma palavra ou um nome por linha, como Claude Code. Para corrigir o que sai errado: ouvido = certo
 menu_settings=Configurações
 menu_quit=Sair
 no_place=O Windows não informou onde guardar o download.
@@ -91,7 +93,7 @@ web.private=A fala é reconhecida no seu próprio PC. Nada é enviado, nada é g
 web.light_title=Tão leve que você se esquece dele
 web.light=Ele espera com {idle} de memória e 0% do processador, e usa {busy} enquanto você fala. Não precisa de placa de vídeo.
 web.small_title=Feito para o dia a dia
-web.small=Tema escuro e claro, seu próprio atalho, um botão para Stream Deck e OpenDeck, e uma área de transferência que fica como estava.
+web.small=Tema escuro e claro, seu próprio atalho, uma lista com as suas palavras e um botão para Stream Deck e OpenDeck. O que você já tinha copiado continua na área de transferência.
 web.install_title=Três passos
 web.install_1=Baixe o instalador e abra. Ele não pede direitos de administrador.
 web.install_2=Escolha o idioma que você fala. Ele é baixado uma única vez.
