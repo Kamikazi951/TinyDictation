@@ -49,6 +49,8 @@ const NEWER: u32 = WM_APP + 11;
 const FREE: u32 = WM_APP + 12;
 /// The text that was cancelled was not for a password field, and may be kept.
 const KEEP_IT: u32 = WM_APP + 13;
+/// It is known where the user writes: see `WRITES`.
+const PLACE: u32 = WM_APP + 14;
 const KEY: i32 = 1;
 const CANCEL_KEY: i32 = 2;
 /// Esc with Ctrl and Shift held belongs to Windows (Task Manager), so while the keys are down Backspace cancels.
@@ -91,6 +93,7 @@ static MAIL: Mutex<Vec<(u32, Update)>> = Mutex::new(Vec::new());
 static FETCHED: Mutex<Vec<(String, Result<(), String>)>> = Mutex::new(Vec::new());
 /// Why the update that the user asked for did not happen.
 static REFUSED: Mutex<Option<String>> = Mutex::new(None);
+static WRITES: Mutex<Option<(u32, target::Place)>> = Mutex::new(None);
 static TASKBAR: AtomicU32 = AtomicU32::new(0);
 thread_local! { static APP: RefCell<Option<App>> = const { RefCell::new(None) }; }
 
@@ -190,8 +193,20 @@ impl App {
         let (none, gone) = (self.poster(NO_MIC), self.poster(MIC_GONE));
         let mic = Mic::start(voice, self.settings.mic.clone(), self.wav.clone(), move |heard| if heard { gone() } else { none() });
         if !self.editing {
-            let password = self.poster(PASSWORD);
-            std::thread::spawn(move || if target::in_password_field() { password() });
+            let (password, window, id, target) = (self.poster(PASSWORD), self.window.0 as isize, self.id, self.target.0 as isize);
+            std::thread::spawn(move || {
+                if target::in_password_field() { return password(); }
+                // A browser knows its text fields only a moment after somebody has asked for the first time.
+                for wait in [0, 200, 800] {
+                    std::thread::sleep(Duration::from_millis(wait));
+                    // Another window says nothing about this one, and our own can have the keyboard too.
+                    if unsafe { GetForegroundWindow() }.0 as isize != target { break; }
+                    let Some(at) = target::place(wait == 0) else { continue };
+                    *WRITES.lock().unwrap() = Some((id, at));
+                    post(window, PLACE, id);
+                    if at.line.is_some() { break; } // so it does not move again later
+                }
+            });
         }
         self.phase = Phase::Listening { mic, since: Instant::now(), held: true, news: Instant::now() };
         self.sync();
@@ -814,6 +829,7 @@ unsafe extern "system" fn proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRE
             if a.dropped.as_ref().is_some_and(|d| d.0.contains(&id)) { a.dropped = None; }
             if a.id != 0 && (a.first..=a.id).contains(&id) && !matches!(a.phase, Phase::Idle) { a.doc = Doc::default(); a.idle(); a.notice(t("password")); }
         }); }
+        PLACE => if let Some((id, at)) = WRITES.lock().unwrap().take() { with(|a| if a.id != 0 && (a.first..=a.id).contains(&id) && !a.editing && let Some(o) = &mut a.overlay { o.avoid(at); }); }
         KEEP_IT => { with(|a| if a.dropped.as_ref().is_some_and(|d| *d.0.end() == id) && let Some(d) = a.dropped.take() { a.keep(d.0, d.1); }); }
         FREE => return LRESULT(with(|a| a.free()).unwrap_or(false) as isize),
         LEAVE => if with(|a| a.free()) == Some(true) { unsafe { PostQuitMessage(0) } },

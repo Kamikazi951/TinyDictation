@@ -28,6 +28,7 @@ Private dictation for Windows in 73 languages, recognized on your own PC. <b>Abo
 - **Fix it before it is typed.** Click the live text to stop and change it. Put the cursor anywhere, press **Speak**, and new words go in there.
 - **73 languages, or Auto.** Some come in several kinds, such as 12 of Arabic. Auto listens and picks among the languages you have on your PC.
 - **Bars that hear you.** They stay still in silence and turn green with your voice, so you see at once that your microphone works.
+- **It does not cover what you write.** When your text box is at the bottom of the screen, the pill goes above it.
 - **The whole text lands at once.** And what you had copied stays copied: your clipboard gets it back. Switch on *Copy to clipboard* if you want every text to stay there instead.
 - **Your own words.** Names such as *Claude Code* or *GitHub* come out right once you [put them in a small list](#your-own-words).
 - **Speaks your language too.** The program is in 77 languages, and Arabic, Persian, Urdu, Hebrew and Kurdish run from right to left. It follows Windows, or choose *Display language* in the settings. These texts were translated by AI, so [tell us](https://github.com/Kamikazi951/TinyDictation/issues) if one sounds wrong.

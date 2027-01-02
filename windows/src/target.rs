@@ -1,6 +1,6 @@
 //! The window the text goes to, and how it gets there.
 use std::mem::size_of;
-use windows::{Win32::{Foundation::{HANDLE, HWND}, Security::{GetTokenInformation, TOKEN_ELEVATION, TOKEN_QUERY, TokenElevation}, System::{Com::{CLSCTX_INPROC_SERVER, COINIT_MULTITHREADED, CoCreateInstance, CoInitializeEx, CoUninitialize}, Threading::{GetCurrentProcess, OpenProcess, OpenProcessToken, PROCESS_NAME_WIN32, PROCESS_QUERY_LIMITED_INFORMATION, QueryFullProcessImageNameW}}, UI::{Accessibility::{CUIAutomation, IUIAutomation}, Input::KeyboardAndMouse::{GetAsyncKeyState, INPUT, INPUT_0, INPUT_KEYBOARD, KEYBDINPUT, KEYEVENTF_KEYUP, KEYEVENTF_UNICODE, MAPVK_VK_TO_VSC, MapVirtualKeyW, SendInput, VIRTUAL_KEY}, WindowsAndMessaging::{GetClassNameW, GetWindowThreadProcessId, IsWindow, SMTO_ABORTIFHUNG, SendMessageTimeoutW, WM_NULL}}}, core::{Owned, PWSTR, Result}};
+use windows::{Win32::{Foundation::{HANDLE, HWND, RECT}, Security::{GetTokenInformation, TOKEN_ELEVATION, TOKEN_QUERY, TokenElevation}, System::{Com::{CLSCTX_INPROC_SERVER, COINIT_MULTITHREADED, CoCreateInstance, CoInitializeEx, CoUninitialize}, Ole::{SafeArrayDestroy, SafeArrayGetElement}, Threading::{GetCurrentProcess, OpenProcess, OpenProcessToken, PROCESS_NAME_WIN32, PROCESS_QUERY_LIMITED_INFORMATION, QueryFullProcessImageNameW}}, UI::{Accessibility::{AccessibleObjectFromWindow, CUIAutomation, IAccessible, IUIAutomation, IUIAutomationElement, IUIAutomationTextPattern, TextUnit_Line, UIA_TextPatternId}, Input::KeyboardAndMouse::{GetAsyncKeyState, INPUT, INPUT_0, INPUT_KEYBOARD, KEYBDINPUT, KEYEVENTF_KEYUP, KEYEVENTF_UNICODE, MAPVK_VK_TO_VSC, MapVirtualKeyW, SendInput, VIRTUAL_KEY}, WindowsAndMessaging::{GUITHREADINFO, GetClassNameW, GetClientRect, GetGUIThreadInfo, GetWindowThreadProcessId, IsWindow, OBJID_CARET, SMTO_ABORTIFHUNG, SendMessageTimeoutW, WM_NULL}}}, core::{Error, Interface, Owned, PWSTR, Result}};
 
 pub fn down(key: VIRTUAL_KEY) -> bool { unsafe { GetAsyncKeyState(key.0 as i32) < 0 } }
 /// Typing while one of these is held would press shortcuts in the other program.
@@ -92,17 +92,61 @@ pub fn out_of_reach(w: HWND) -> bool {
     !elevated(unsafe { GetCurrentProcess() }).unwrap_or(false) && process(w).is_none_or(|p| elevated(*p).unwrap_or(true))
 }
 
-/// Asks the other program, so it can take a while: call it on a thread of its own.
-pub fn in_password_field() -> bool {
+/// Asks the other program about what has the keyboard there, so it can take a while: call it on a thread of its own.
+fn focused<R>(ask: impl FnOnce(IUIAutomationElement) -> Result<R>) -> Result<R> {
     // SAFETY: COM is opened and closed on this thread, and the objects are gone before it closes.
     unsafe {
-        if CoInitializeEx(None, COINIT_MULTITHREADED).is_err() { return false; }
-        let is = (|| -> Result<bool> {
-            let a: IUIAutomation = CoCreateInstance(&CUIAutomation, None, CLSCTX_INPROC_SERVER)?;
-            Ok(a.GetFocusedElement()?.CurrentIsPassword()?.as_bool())
-        })();
+        CoInitializeEx(None, COINIT_MULTITHREADED).ok()?;
+        let said = CoCreateInstance::<_, IUIAutomation>(&CUIAutomation, None, CLSCTX_INPROC_SERVER).and_then(|a| a.GetFocusedElement()).and_then(ask);
         CoUninitialize();
-        is.unwrap_or(false)
+        said
+    }
+}
+/// Like all that asks the other program, for a thread of its own.
+pub fn in_password_field() -> bool { focused(|e| unsafe { e.CurrentIsPassword() }).is_ok_and(|p| p.as_bool()) }
+
+/// Where the user writes, on the screen: the field, and the line in it where the cursor is, as far as the program tells.
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub struct Place { pub field: Option<RECT>, pub line: Option<RECT> }
+/// Like all that asks the other program, for a thread of its own. `first` is the first question of a dictation.
+pub fn place(first: bool) -> Option<Place> {
+    focused(|e| {
+        // SAFETY: both calls write into locals; without an answer there is no window, and nothing is known.
+        let (field, mut g, mut all) = (unsafe { e.CurrentBoundingRectangle() }?, GUITHREADINFO { cbSize: size_of::<GUITHREADINFO>() as u32, ..Default::default() }, RECT::default());
+        unsafe { GetGUIThreadInfo(0, &mut g)?; GetClientRect(g.hwndFocus, &mut all)?; }
+        let (wide, web) = (field.right - field.left, class(g.hwndFocus).starts_with("Chrome_"));
+        Ok(Place {
+            // A web page, also as a program, finds its fields only after it has been asked once; until then it gives the whole window. And the terminal of VS Code gives the place of one letter.
+            field: Some(field).filter(|f| f.bottom > f.top && wide > 40 && !(web && wide >= all.right)),
+            line: match web {
+                true if first => None,
+                // Asked for the line in its text, VS Code would take the user for blind and change how it works.
+                true => caret(g.hwndFocus).ok(),
+                false => caret(g.hwndFocus).or_else(|_| line(&e)).ok(),
+            },
+        })
+    }).ok()
+}
+/// The cursor, as most programs tell it to Windows.
+fn caret(at: HWND) -> Result<RECT> {
+    let (mut a, mut x, mut y, mut w, mut h) = (None::<IAccessible>, 0, 0, 0, 0);
+    // SAFETY: all calls write into locals, and the object is of the kind that is asked for.
+    unsafe { AccessibleObjectFromWindow(at, OBJID_CARET.0 as u32, &IAccessible::IID, (&raw mut a).cast())?; }
+    let a = a.ok_or_else(Error::empty)?;
+    unsafe { a.accLocation(&mut x, &mut y, &mut w, &mut h, &0.into())?; }
+    // A hidden one has no width.
+    if w > 0 && h > 0 { Ok(RECT { left: x, top: y, right: x + w, bottom: y + h }) } else { Err(Error::empty()) }
+}
+fn line(e: &IUIAutomationElement) -> Result<RECT> {
+    // SAFETY: the array has four numbers for each box, left, top, width and height; a place that it does not have is an error.
+    unsafe {
+        let range = e.GetCurrentPatternAs::<IUIAutomationTextPattern>(UIA_TextPatternId)?.GetSelection()?.GetElement(0)?;
+        range.ExpandToEnclosingUnit(TextUnit_Line)?;
+        let all = range.GetBoundingRectangles()?;
+        let n = |i: i32| { let mut v = 0f64; SafeArrayGetElement(all, &i, (&raw mut v).cast()).map(|_| v) };
+        let r = (|| Ok(RECT { left: n(0)? as i32, top: n(1)? as i32, right: (n(0)? + n(2)?) as i32, bottom: (n(1)? + n(3)?) as i32 }))();
+        let _ = SafeArrayDestroy(all);
+        r
     }
 }
 

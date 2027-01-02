@@ -1,12 +1,14 @@
 //! The pill that listens, and above it the live text, which a click opens for editing. Only then it takes the keyboard, and the mouse goes through it everywhere except over what is drawn.
-use crate::{doc::{byte, units}, gfx::{AMBER, CREAM, Canvas, Colour, GREEN, INK, MINT, PAPER, RUST, Rect, Spring, Text, mix, see}};
+use crate::{target::Place, doc::{byte, units}, gfx::{AMBER, CREAM, Canvas, Colour, GREEN, INK, MINT, PAPER, RUST, Rect, Spring, Text, mix, see}};
 use std::{ops::Range, sync::atomic::{AtomicBool, Ordering::Relaxed}, time::{Duration, Instant}};
-use windows::{Win32::{Foundation::{HWND, LPARAM, LRESULT, POINT, WPARAM}, Graphics::{Gdi::{GetMonitorInfoW, MONITOR_DEFAULTTOPRIMARY, MONITORINFO, MonitorFromWindow}}, System::LibraryLoader::GetModuleHandleW, UI::{HiDpi::{GetDpiForMonitor, MDT_EFFECTIVE_DPI}, Input::KeyboardAndMouse::{GetCapture, ReleaseCapture, SetCapture}, WindowsAndMessaging::*}}, core::{Result, w}};
+use windows::{Win32::{Foundation::{HWND, LPARAM, LRESULT, POINT, RECT, WPARAM}, Graphics::{Gdi::{GetMonitorInfoW, MONITOR_DEFAULTTOPRIMARY, MONITORINFO, MonitorFromWindow}}, System::LibraryLoader::GetModuleHandleW, UI::{HiDpi::{GetDpiForMonitor, MDT_EFFECTIVE_DPI}, Input::KeyboardAndMouse::{GetCapture, ReleaseCapture, SetCapture}, WindowsAndMessaging::*}}, core::{Result, w}};
 
 /// Sizes in units of 1/96 inch. The window is larger than what is drawn and otherwise empty.
 const WIDTH: f32 = 500.0;
 const HEIGHT: f32 = 224.0;
 const ABOVE_TASKBAR: f32 = 6.0;
+/// The same above the field where the user writes, which mostly has a frame around it.
+const ABOVE_FIELD: f32 = 10.0;
 const PILL: f32 = 32.0;
 /// From the bottom of the window to the middle of the pill.
 const PILL_UP: f32 = 28.0;
@@ -58,7 +60,10 @@ pub enum Part { Cancel, Done, Rest, Card }
 struct Words { text: Text, all: String, unsure: Range<usize>, rtl: bool, born: Vec<(u32, u32, Instant)> }
 
 pub struct Overlay { window: HWND, canvas: Canvas, words: Option<Words>, pill: [Spring; 2], card: [Spring; 2], scroll: Spring, shown: f32, card_shown: f32, buttons: f32, voice: f32, trail: [f32; BARS / 2], stepped: f32, bars: [f32; BARS], caret: Option<(usize, usize)>, /// Where the text should be scrolled to.
-    view: f32, moved: Instant, drawn: Vec<f32>, done: Scene, label: String, began: Instant, last: Instant, visible: bool, clickable: bool, over: Option<Part>, pub light: bool }
+    view: f32, /// Where the window is when nothing is in its way, and the part of the screen it may use.
+    home: RECT, area: RECT, /// The window that gets the text, and where the user writes in it.
+    near: HWND, writes: Option<Place>, /// How far above `home` it is, in pixels, and how far it should be.
+    up: Spring, lift: i32, moved: Instant, drawn: Vec<f32>, done: Scene, label: String, began: Instant, last: Instant, visible: bool, clickable: bool, over: Option<Part>, pub light: bool }
 
 /// Arabic, Hebrew and their relatives: the first letter with a direction decides for the whole text.
 pub fn right_to_left(s: &str) -> bool {
@@ -107,6 +112,21 @@ fn ages(text: &str, old: &str, before: &[(u32, u32, Instant)], now: Instant) -> 
     }).collect()
 }
 
+/// How far this window has to go up so that it does not cover the place where the user writes. 0 when that is somewhere else, or when there is no room above.
+fn lift(me: &RECT, area: &RECT, at: &Place, gap: i32) -> Option<i32> {
+    let high = |r: &RECT| r.bottom - r.top;
+    let keep = match (at.field, at.line) {
+        (Some(f), _) if high(&f) * 3 <= high(area) => f,
+        // A document or a terminal: only the line with the cursor, and some above it, because a terminal can have a box drawn around the text and more below it.
+        (f, Some(l)) => RECT { top: l.top - 4 * high(&l), bottom: l.bottom, ..f.unwrap_or(*area) },
+        _ => return None, // not known
+    };
+    // Above a text of three lines this window is empty.
+    let covers = keep.left < me.right && keep.right > me.left && keep.top < me.bottom && keep.bottom > me.top + high(me) * 2 / 5;
+    let up = me.bottom - keep.top + gap;
+    Some(if covers && me.top - up >= area.top { up } else { 0 })
+}
+
 unsafe extern "system" fn proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
     // SAFETY: called by Windows with our own window; the owner is the window given at its creation.
     unsafe {
@@ -126,7 +146,7 @@ unsafe extern "system" fn proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRE
 }
 
 impl Overlay {
-    /// On the screen where `near` is, at the bottom in the middle.
+    /// On the screen where `near` is, at the bottom in the middle, or higher if the user writes there: see `avoid`.
     pub fn new(owner: HWND, near: HWND) -> Result<Overlay> {
         // SAFETY: plain calls with static names and our own window.
         unsafe {
@@ -139,7 +159,7 @@ impl Overlay {
             let canvas = match made { Ok(c) => c, Err(e) => { let _ = DestroyWindow(window); return Err(e); } };
             let now = Instant::now();
             // From here on `Drop` closes the window.
-            let mut o = Overlay { window, canvas, words: None, pill: [Spring::default(); 2], card: [Spring::default(); 2], scroll: Spring::default(), shown: 0.0, card_shown: 0.0, buttons: 0.0, voice: 0.0, trail: [0.0; BARS / 2], stepped: 0.0, bars: [0.0; BARS], caret: None, view: 0.0, moved: now, drawn: Vec::new(), done: Scene::default(), label: String::new(), began: now, last: now, visible: false, clickable: false, over: None, light: false };
+            let mut o = Overlay { window, canvas, words: None, pill: [Spring::default(); 2], card: [Spring::default(); 2], scroll: Spring::default(), shown: 0.0, card_shown: 0.0, buttons: 0.0, voice: 0.0, trail: [0.0; BARS / 2], stepped: 0.0, bars: [0.0; BARS], caret: None, view: 0.0, home: RECT::default(), area: RECT::default(), near: HWND::default(), writes: None, up: Spring::default(), lift: 0, moved: now, drawn: Vec::new(), done: Scene::default(), label: String::new(), began: now, last: now, visible: false, clickable: false, over: None, light: false };
             o.place(near)?;
             Ok(o)
         }
@@ -157,13 +177,24 @@ impl Overlay {
             let px = |v: f32| (v * x as f32 / 96.0).round() as i32;
             let (w, h, area) = (px(WIDTH), px(HEIGHT), info.rcWork);
             self.canvas.resize(w, h, x as f32)?;
-            SetWindowPos(self.window, Some(HWND_TOPMOST), (area.left + area.right - w) / 2, area.bottom - h - px(ABOVE_TASKBAR), w, h, SWP_NOACTIVATE)?;
+            let (left, bottom) = ((area.left + area.right - w) / 2, area.bottom - px(ABOVE_TASKBAR));
+            (self.home, self.area) = (RECT { left, top: bottom - h, right: left + w, bottom }, area);
+            // In the same window as the last time the user mostly writes in the same place.
+            if std::mem::replace(&mut self.near, near) != near { self.writes = None; }
+            self.lift = self.writes.and_then(|at| lift(&self.home, &area, &at, px(ABOVE_FIELD))).unwrap_or(0);
+            self.up = Spring::at(self.lift as f32);
+            SetWindowPos(self.window, Some(HWND_TOPMOST), left, self.home.top - self.lift, w, h, SWP_NOACTIVATE)?;
         }
         (self.pill, self.words) = ([Spring::at(34.0), Spring::at(8.0)], None);
         (self.shown, self.card_shown, self.buttons, self.voice, self.trail, self.bars, self.over) = (0.0, 0.0, 0.0, 0.0, [0.0; BARS / 2], [0.0; BARS], None);
         self.drawn.clear();
         (self.began, self.last) = (Instant::now(), Instant::now());
         Ok(())
+    }
+
+    /// Goes up if it would cover the place where the user writes.
+    pub fn avoid(&mut self, at: Place) {
+        if let Some(up) = lift(&self.home, &self.area, &at, (ABOVE_FIELD * self.canvas.dpi / 96.0).round() as i32) { (self.writes, self.lift) = (Some(at), up); }
     }
 
     fn read(&mut self, s: &Scene, now: Instant) -> Result<()> {
@@ -209,6 +240,10 @@ impl Overlay {
         };
         let go = |v: &mut Spring, to: f32, pull: f32, damp: f32| if smooth { v.go(to, pull, damp, dt) } else { *v = Spring::at(to) };
         for (v, to) in self.pill.iter_mut().zip(size) { go(v, to, 24.0, 0.78); }
+        if self.up.now != self.lift as f32 {
+            go(&mut self.up, self.lift as f32, 18.0, 1.0);
+            unsafe { let _ = SetWindowPos(self.window, None, self.home.left, self.home.top - self.up.now.round() as i32, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE); }
+        }
         if let Some(w) = &self.words {
             let line = w.text.h / w.text.lines as f32;
             let seen = line * w.text.lines.min(if editing { EDIT_LINES } else { LINES }) as f32;
@@ -422,6 +457,20 @@ mod tests {
         assert!(next[1].2 < later && next[2].2 >= later);
         let split = ages("push Git hub now", "push Github now", &ages("push Github now", "", &[], t), later);
         assert_eq!(split.iter().map(|w| w.2 < later).collect::<Vec<_>>(), [true, true, false, true]);
+    }
+    #[test]
+    fn it_goes_up_only_when_it_would_cover_the_text_field() {
+        let r = |left, top, right, bottom| RECT { left, top, right, bottom };
+        let (area, me) = (r(0, 0, 1920, 1040), r(710, 810, 1210, 1034));
+        let up = |field, line| lift(&me, &area, &Place { field, line }, 10);
+        assert_eq!(up(Some(r(600, 940, 1300, 1000)), Some(r(610, 950, 611, 970))), Some(104)); // a chat box: 10 above it
+        assert_eq!(up(Some(r(600, 480, 1300, 540)), None), Some(0)); // in the middle of the screen
+        assert_eq!(up(Some(r(600, 840, 1300, 890)), None), Some(0)); // lower, but still above the live text
+        assert_eq!(up(Some(r(1400, 940, 1900, 1000)), None), Some(0)); // beside it
+        let all = Some(r(0, 40, 1920, 1040)); // a terminal
+        assert_eq!((up(all, None), up(all, Some(r(0, 200, 50, 220))), up(all, Some(r(0, 960, 50, 980)))), (None, Some(0), Some(164)));
+        assert_eq!(up(None, Some(r(0, 960, 1, 980))), Some(164)); // only the cursor is known
+        assert_eq!(lift(&r(0, 76, 500, 300), &r(0, 0, 500, 306), &Place { field: Some(r(0, 200, 500, 290)), line: None }, 10), Some(0)); // no room
     }
     /// Shows every state of the pill for a second, to look at: cargo test --release look -- --ignored
     #[test]
