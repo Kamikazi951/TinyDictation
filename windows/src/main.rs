@@ -80,8 +80,8 @@ const BACK: Duration = Duration::from_millis(400);
 const ANSWER: Duration = Duration::from_millis(1500);
 /// How long to wait for what is in the clipboard, before the text is typed instead.
 const LOOK: Duration = Duration::from_millis(300);
-/// A program that answers but has not read the pasted text by now does not paste with Ctrl+V.
-const UNREAD: Duration = Duration::from_millis(2500);
+/// A program that has not read the pasted text by now does not paste with Ctrl+V, or is busy.
+const UNREAD: Duration = Duration::from_millis(1500);
 /// The drawing objects stay this long after the last use.
 const KEEP: Duration = Duration::from_secs(60);
 const FRAME: u32 = 15;
@@ -486,7 +486,7 @@ impl App {
         let (taken, keys) = (clipboard::taken(), target::modifiers_down() || target::down(VK_RBUTTON));
         let done = taken || !matches!(self.phase, Phase::Pasting { .. });
         if let Some(h) = &mut self.held && clipboard::over(h.0.elapsed(), done, keys) {
-            // A program that hangs must not find there what the user had copied, once it comes to our Ctrl+V.
+            // A program that hangs must not find there what the user had copied, once it comes to our Ctrl+V. One that answers while its page hangs cannot be told.
             if !taken && target::busy(self.target) { h.0 = Instant::now(); } else { self.give_back(); }
         }
         if !down { self.again = None; }
@@ -534,11 +534,9 @@ impl App {
             Phase::Pasting { since } => {
                 let waited = since.elapsed();
                 if clipboard::taken() { self.idle(); } else if waited > UNREAD {
-                    if !self.there() || self.again.is_some() { self.stuck(); }
-                    // It has not come to our keys yet, and with the text typed as well it would get both.
-                    else if target::busy(self.target) { self.phase = Phase::Pasting { since: Instant::now() }; }
-                    // Nobody reads it, so it is typed. For a moment it stays in the clipboard too: a program that pastes late after all gets this and not what the user had copied.
-                    else if !target::modifiers_down() { self.type_it(); } else if waited > UNREAD * 2 { self.stuck(); }
+                    // Nobody reads it, so it is typed. The clipboard stays empty until `tick` gives it back: a program that was only busy still comes to our Ctrl+V, and must find neither the text again nor what the user had copied.
+                    let away = clipboard::put_back(self.window, &clipboard::Old::default());
+                    if clipboard::taken() { self.idle(); } else if away && !target::modifiers_down() && self.there() { self.type_it(); } else if away || waited > UNREAD * 2 { self.stuck(); }
                 }
             }
             Phase::Stuck { since } => {

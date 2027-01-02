@@ -57,6 +57,7 @@ pub fn read(owner: HWND) -> Option<String> {
 }
 
 /// What the clipboard gets after our text was pasted: what it had, with the number that Windows gave this state of it.
+#[derive(Default)]
 pub struct Old { all: Vec<(u32, Vec<u8>)>, number: Option<u32> }
 /// Or the text itself, which then stays there for everybody to see.
 pub fn to_stay(text: &str) -> Old { Old { all: vec![(TEXT, bytes(text))], number: None } }
