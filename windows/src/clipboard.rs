@@ -125,9 +125,11 @@ pub fn taken() -> bool { PROMISED.lock().unwrap().is_none() }
 
 /// How long the other program may take to read the text, even on a busy PC, if nothing else says that it is done.
 const LONGEST: Duration = Duration::from_secs(8);
-/// Whether to put back now what was there. `done` when nobody is to paste our text any more; `keys` when the user holds Ctrl, Shift, Alt, the Windows key or the right mouse button, and may be about to paste it:
+/// The same when nobody has read it: a program that hangs would still come to our Ctrl+V, and paste what the user had copied.
+const LATE: Duration = Duration::from_secs(30);
+/// Whether to put back now what was there. `taken` when somebody has read our text, `typed` when it was typed in the end, and `keys` when the user holds Ctrl, Shift, Alt, the Windows key or the right mouse button, and may be about to paste it:
 /// that somebody has read our text is no proof that it was the right program, so this alone does not count.
-pub fn over(since: Duration, done: bool, keys: bool) -> bool { since >= LONGEST || done && keys && since >= Duration::from_millis(300) }
+pub fn over(since: Duration, taken: bool, typed: bool, keys: bool) -> bool { since >= if taken { LONGEST } else { LATE } || (taken || typed) && keys && since >= Duration::from_millis(300) }
 /// Puts it back, unless something newer was copied meanwhile. False when another program has the clipboard open just now.
 pub fn put_back(window: HWND, old: &Old) -> bool {
     let ours = || unsafe { GetClipboardOwner() }.is_ok_and(|w| w == window);
@@ -154,7 +156,7 @@ mod tests {
     #[test]
     fn the_old_clipboard_comes_back_when_it_may_be_needed_but_not_too_soon() {
         let ms = Duration::from_millis;
-        assert!(!over(ms(100), true, true) && !over(ms(5000), true, false) && !over(ms(5000), false, true));
-        assert!(over(ms(300), true, true) && over(ms(8000), true, false) && over(ms(8000), false, false));
+        assert!(!over(ms(100), true, false, true) && !over(ms(5000), true, false, false) && !over(ms(5000), false, false, true) && !over(ms(29000), false, true, false));
+        assert!(over(ms(300), true, false, true) && over(ms(8000), true, false, false) && over(ms(300), false, true, true) && over(ms(30000), false, true, false));
     }
 }

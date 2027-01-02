@@ -484,8 +484,8 @@ impl App {
             for id in (EAT..EAT + 16).chain([CANCEL_HELD]) { unsafe { let _ = UnregisterHotKey(Some(self.window), id); } }
         }
         let (taken, keys) = (clipboard::taken(), target::modifiers_down() || target::down(VK_RBUTTON));
-        let done = taken || !matches!(self.phase, Phase::Pasting { .. });
-        if let Some(h) = &mut self.held && clipboard::over(h.0.elapsed(), done, keys) {
+        let typed = !matches!(self.phase, Phase::Pasting { .. });
+        if let Some(h) = &mut self.held && clipboard::over(h.0.elapsed(), taken, typed, keys) {
             // A program that hangs must not find there what the user had copied, once it comes to our Ctrl+V. One that answers while its page hangs cannot be told.
             if !taken && target::busy(self.target) { h.0 = Instant::now(); } else { self.give_back(); }
         }
