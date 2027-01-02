@@ -1,6 +1,6 @@
 //! The window the text goes to, and how it gets there.
 use std::mem::size_of;
-use windows::{Win32::{Foundation::{HANDLE, HWND}, Security::{GetTokenInformation, TOKEN_ELEVATION, TOKEN_QUERY, TokenElevation}, System::{Com::{CLSCTX_INPROC_SERVER, COINIT_MULTITHREADED, CoCreateInstance, CoInitializeEx, CoUninitialize}, Threading::{GetCurrentProcess, OpenProcess, OpenProcessToken, PROCESS_QUERY_LIMITED_INFORMATION}}, UI::{Accessibility::{CUIAutomation, IUIAutomation}, Input::KeyboardAndMouse::{GetAsyncKeyState, INPUT, INPUT_0, INPUT_KEYBOARD, KEYBDINPUT, KEYEVENTF_KEYUP, KEYEVENTF_UNICODE, MAPVK_VK_TO_VSC, MapVirtualKeyW, SendInput, VIRTUAL_KEY}, WindowsAndMessaging::{GetClassNameW, GetWindowThreadProcessId}}}, core::{Owned, Result}};
+use windows::{Win32::{Foundation::{HANDLE, HWND}, Security::{GetTokenInformation, TOKEN_ELEVATION, TOKEN_QUERY, TokenElevation}, System::{Com::{CLSCTX_INPROC_SERVER, COINIT_MULTITHREADED, CoCreateInstance, CoInitializeEx, CoUninitialize}, Threading::{GetCurrentProcess, OpenProcess, OpenProcessToken, PROCESS_NAME_WIN32, PROCESS_QUERY_LIMITED_INFORMATION, QueryFullProcessImageNameW}}, UI::{Accessibility::{CUIAutomation, IUIAutomation}, Input::KeyboardAndMouse::{GetAsyncKeyState, INPUT, INPUT_0, INPUT_KEYBOARD, KEYBDINPUT, KEYEVENTF_KEYUP, KEYEVENTF_UNICODE, MAPVK_VK_TO_VSC, MapVirtualKeyW, SendInput, VIRTUAL_KEY}, WindowsAndMessaging::{GetClassNameW, GetWindowThreadProcessId, IsWindow, SMTO_ABORTIFHUNG, SendMessageTimeoutW, WM_NULL}}}, core::{Owned, PWSTR, Result}};
 
 pub fn down(key: VIRTUAL_KEY) -> bool { unsafe { GetAsyncKeyState(key.0 as i32) < 0 } }
 /// Typing while one of these is held would press shortcuts in the other program.
@@ -33,12 +33,28 @@ fn class(w: HWND) -> String {
     let n = unsafe { GetClassNameW(w, &mut b) };
     String::from_utf16_lossy(&b[..n.max(0) as usize])
 }
+fn process(w: HWND) -> Option<Owned<HANDLE>> {
+    let mut id = 0;
+    // SAFETY: plain calls; the handle closes itself.
+    unsafe { GetWindowThreadProcessId(w, Some(&mut id)); OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, id).ok().map(|p| Owned::new(p)) }
+}
+/// The file name of its program, in small letters.
+fn program(w: HWND) -> String {
+    let (mut b, mut n) = ([0; 1024], 1024);
+    // SAFETY: the buffer is given with its length, and what is written there is read up to the new one.
+    let all = process(w).filter(|p| unsafe { QueryFullProcessImageNameW(**p, PROCESS_NAME_WIN32, PWSTR(b.as_mut_ptr()), &mut n) }.is_ok()).map_or(String::new(), |_| String::from_utf16_lossy(&b[..n as usize]));
+    all.rsplit('\\').next().unwrap_or_default().to_lowercase()
+}
+/// How the names begin of programs where Ctrl+V means something else, and of those that show another PC, which has its own clipboard.
+const NO_PASTE: [&str; 23] = ["emacs", "gvim", "nvim", "neovide", "alacritty", "wezterm", "putty", "kitty", "mobaxterm", "xshell", "securecrt",
+    "mstsc", "msrdc", "vmconnect", "vmware", "vmplayer", "virtualbox", "teamviewer", "anydesk", "rustdesk", "parsecd", "wfica32", "cdviewer"];
 /// Whether this text can be pasted into this window.
-pub fn pastes(w: HWND, text: &str) -> bool { fits(&class(w), text.chars().count()) }
-fn fits(class: &str, length: usize) -> bool {
+pub fn pastes(w: HWND, text: &str) -> bool { fits(&class(w), &program(w), text.chars().count()) }
+fn fits(class: &str, program: &str, length: usize) -> bool {
+    if NO_PASTE.iter().any(|p| program.starts_with(p)) { return false; }
     match class {
-        // Where Ctrl+V means something else; Excel, where a second text would replace the first; and another PC, which has its own clipboard.
-        "ConsoleWindowClass" | "mintty" | "PuTTY" | "XLMAIN" | "TscShellContainerClass" => false,
+        // Consoles of the old kind, and Excel, where a second text would replace the first.
+        "ConsoleWindowClass" | "mintty" | "XLMAIN" => false,
         // Claude Code shows a longer paste only as "[Pasted text]", and a chat page makes a file of it.
         TERMINAL => length <= 700,
         _ => length <= 2000,
@@ -49,6 +65,9 @@ pub fn press_paste(w: HWND) {
     let keys: &[u16] = if class(w) == TERMINAL { &[0x11, 0x10, 0x56] } else { &[0x11, 0x56] };
     send(keys.iter().map(|k| press(*k, false)).chain(keys.iter().rev().map(|k| press(*k, true))));
 }
+
+/// Whether it does not answer just now, so that it may not have come to our keys yet.
+pub fn busy(w: HWND) -> bool { unsafe { IsWindow(Some(w)).as_bool() && SendMessageTimeoutW(w, WM_NULL, Default::default(), Default::default(), SMTO_ABORTIFHUNG, 50, None).0 == 0 } }
 
 fn elevated(process: HANDLE) -> Result<bool> {
     // SAFETY: `t` closes itself; the buffer is a TOKEN_ELEVATION and its size is given.
@@ -70,15 +89,7 @@ pub fn ours(w: HWND) -> bool {
 /// Windows silently drops what we type into a program that runs as administrator, unless we do too.
 pub fn out_of_reach(w: HWND) -> bool {
     if w.is_invalid() { return false; } // for a moment no window has the keyboard
-    // SAFETY: plain calls; the process handle closes itself.
-    unsafe {
-        if elevated(GetCurrentProcess()).unwrap_or(false) { return false; }
-        let mut id = 0;
-        GetWindowThreadProcessId(w, Some(&mut id));
-        let Ok(p) = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, id) else { return true };
-        let p = Owned::new(p);
-        elevated(*p).unwrap_or(true)
-    }
+    !elevated(unsafe { GetCurrentProcess() }).unwrap_or(false) && process(w).is_none_or(|p| elevated(*p).unwrap_or(true))
 }
 
 /// Asks the other program, so it can take a while: call it on a thread of its own.
@@ -100,8 +111,8 @@ mod tests {
     use super::*;
     #[test]
     fn a_paste_goes_only_where_it_works() {
-        assert!(fits("Chrome_WidgetWin_1", 2000) && fits(TERMINAL, 700));
-        assert!(!fits("Chrome_WidgetWin_1", 2001) && !fits(TERMINAL, 701) && !fits("mintty", 1));
+        assert!(fits("Chrome_WidgetWin_1", "claude.exe", 2000) && fits(TERMINAL, "windowsterminal.exe", 700));
+        assert!(!fits("Chrome_WidgetWin_1", "claude.exe", 2001) && !fits(TERMINAL, "windowsterminal.exe", 701) && !fits("mintty", "mintty.exe", 1) && !fits("", "mobaxterm_personal_25.1.exe", 1));
     }
     #[test]
     fn typed_text_never_presses_enter_and_keeps_every_character() {

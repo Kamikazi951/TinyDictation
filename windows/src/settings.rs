@@ -1,7 +1,7 @@
 //! What the user chose, kept in a small text file, and the names of keys.
 use dictation_core::langs::{self, AUTO, LANGS, Lang};
 use crate::{fetch, words::{self, fill, t}};
-use std::{fs, path::PathBuf};
+use std::{fs, io::Write, path::PathBuf};
 use windows::{Win32::{Foundation::ERROR_SUCCESS, System::Registry::{HKEY_CURRENT_USER, REG_SZ, RRF_RT_REG_BINARY, RRF_RT_REG_DWORD, RRF_RT_REG_SZ, RegDeleteKeyValueW, RegGetValueW, RegSetKeyValueW}, UI::Input::KeyboardAndMouse::{GetKeyNameTextW, MAPVK_VK_TO_VSC_EX, MapVirtualKeyW}}, core::{PCWSTR, w}};
 
 pub const ALT: u32 = 1;
@@ -36,13 +36,15 @@ pub struct Settings {
 }
 impl Default for Settings { fn default() -> Self { Settings { mods: CTRL | SHIFT, key: 0x20, mic: String::new(), mic_name: String::new(), lang: AUTO.into(), kinds: Vec::new(), heard: String::new(), live: true, copy: false, theme: THEMES[0].0.into(), display: String::new(), told: String::new() } } }
 
+/// Until 0.3.0 Levantine Arabic had a code that the model does not know.
+fn now(text: &str) -> String { text.replace("ar-Levantine", "ar-Levant").replace("ar-Levant", "ar-Levantine") }
 /// Where a file of the user's own choices is.
 pub fn file(name: &str) -> Option<PathBuf> { Some(PathBuf::from(std::env::var_os("APPDATA")?).join("TinyDictation").join(name)) }
 
 impl Settings {
-    pub fn load() -> Settings { file("settings.txt").and_then(|f| fs::read_to_string(f).ok()).map_or_else(Settings::default, |t| Settings::read(&t)) }
+    pub fn load() -> Settings { file("settings.txt").and_then(|f| fs::read_to_string(f).ok()).map_or_else(Settings::default, |t| Settings::read(&now(&t))) }
     /// Under its own name only once it is whole, so a PC that goes off just then loses nothing.
-    pub fn save(&self) -> bool { file("settings.txt").is_some_and(|f| { let part = f.with_extension("part"); f.parent().is_some_and(|d| fs::create_dir_all(d).is_ok()) && fs::write(&part, self.write()).and_then(|_| fs::rename(part, f)).is_ok() }) }
+    pub fn save(&self) -> bool { file("settings.txt").is_some_and(|f| { let part = f.with_extension("part"); f.parent().is_some_and(|d| fs::create_dir_all(d).is_ok()) && fs::File::create(&part).and_then(|mut p| { p.write_all(self.write().as_bytes())?; p.sync_all() }).and_then(|_| fs::rename(part, f)).is_ok() }) }
     fn write(&self) -> String {
         let one = |s: &str| s.replace(['\r', '\n'], " ");
         format!("key={},{}\nmicrophone={}\nmicrophone name={}\nlanguage={}\nkinds={}\nheard={}\nlive text={}\nclipboard={}\ntheme={}\ndisplay language={}\ntold={}\n", self.mods, self.key, one(&self.mic), one(&self.mic_name), self.lang, self.kinds.join(","), self.heard, self.live, self.copy, self.theme, self.display, self.told)
@@ -161,6 +163,8 @@ mod tests {
     use super::*;
     #[test]
     fn settings_come_back_and_damage_is_survived() {
+        let old = Settings::read(&now("language=ar-Levant\nkinds=ar-Levant,en\nheard=ar-Levantine\n"));
+        assert_eq!((old.lang.as_str(), old.kinds.join(",").as_str(), old.heard.as_str()), ("ar-Levantine", "ar-Levantine,en", "ar-Levantine"));
         let s = Settings { mods: ALT, key: 0x51, mic: "{0.0.1}.{ab=c}".into(), mic_name: "Mic = (USB)".into(), lang: "ar-EG".into(), kinds: vec!["ar-EG".into(), "sr_latn".into()], heard: "en".into(), live: false, copy: true, theme: "light".into(), display: "ar".into(), told: "0.5.0".into() };
         assert_eq!(Settings::read(&s.write()), s);
         for bad in ["", "key=", "key=0,65\nlanguage=xx", "key=99,32", "\u{0}\u{1}=="] { assert_eq!(Settings::read(bad), Settings::default(), "{bad:?}"); }

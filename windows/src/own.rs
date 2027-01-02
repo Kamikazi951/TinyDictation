@@ -46,18 +46,23 @@ impl Own {
                 rest = &rest[n..];
                 continue;
             }
-            inside = c.is_alphanumeric();
+            inside = letter(c);
             out.push(c);
             rest = &rest[c.len_utf8()..];
         }
         out
     }
 }
+/// Whether a word goes on with it. Never in scripts without spaces between words: Thai, Lao, Burmese, Khmer, Japanese and Chinese. In the scripts of India the signs for vowels and joined letters count too, and in Persian the invisible joint.
+fn letter(c: char) -> bool {
+    !matches!(c, '\u{e00}'..='\u{eff}' | '\u{1000}'..='\u{109f}' | '\u{1780}'..='\u{17ff}' | '\u{3040}'..='\u{30ff}' | '\u{3400}'..='\u{9fff}')
+        && (c.is_alphanumeric() || matches!(c, '\u{200c}' | '\u{900}'..='\u{963}' | '\u{966}'..='\u{dff}'))
+}
 /// How many bytes of the text say these words, if it begins with them and the last one ends there. Large and small letters are the same.
 fn says(text: &str, heard: &str) -> Option<usize> {
     let mut t = text.chars();
     for h in heard.chars() { if !t.next()?.to_lowercase().eq(h.to_lowercase()) { return None; } }
-    (!t.as_str().starts_with(char::is_alphanumeric)).then(|| text.len() - t.as_str().len())
+    (!t.as_str().starts_with(letter)).then(|| text.len() - t.as_str().len())
 }
 
 #[cfg(test)]
@@ -69,6 +74,8 @@ mod tests {
         assert_eq!(own.words, ["Obsidian", "Claude Code", "Claude", "GitHub"]);
         assert_eq!(own.correct("حل كلود كود، و كلود. Git Hub, git hubs digit hub"), "حل Claude Code، و Claude. GitHub, git hubs digit hub");
         assert_eq!(own.correct("كلودكود كلود"), "كلودكود Claude");
+        let own = Own::read("克劳德 = Claude\nगिट = Git\nخواهم = X");
+        assert_eq!(own.correct("我用克劳德写代码 गिट्टी गिट। می\u{200c}خواهم"), "我用Claude写代码 गिट्टी Git। می\u{200c}خواهم");
         assert_eq!(Own::default().correct("same"), "same");
     }
 }

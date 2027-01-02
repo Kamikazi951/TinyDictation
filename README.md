@@ -78,8 +78,8 @@ git hub = GitHub
 كلود كود = Claude Code
 ```
 
-- A line without `=` is a name to expect. It helps the recognizer, which still decides by what it hears. It takes the first 64.
-- A line with `=` always works: whenever the words on the left are heard, the ones on the right are written. Only whole words count, and capital letters make no difference.
+- A line without `=` is a name to expect. It helps the recognizer, which still decides by what it hears. It takes the first 64. When you dictate in another script, such as Arabic, this works only for short names, up to about 11 letters. For a longer one use a line with `=`.
+- A line with `=` always works: whenever the words on the left are heard, the ones on the right are written. Only whole words count, except in scripts without spaces between words, and capital letters make no difference.
 
 ## How light is it?
 
@@ -114,7 +114,7 @@ TinyDictation must be running. The plugin has not been tested on a real Stream D
 ## Good to know
 
 - Recognition makes mistakes, and some languages and accents do better than others. *Auto* is new: if it picks the wrong language, choose yours in the settings.
-- The text is pasted with Ctrl+V. TinyDictation puts it into the clipboard for a moment, marked so that the clipboard history and the cloud leave it out, and then puts back what was there. It types letter by letter where a paste would not do: in old console windows, Git Bash, PuTTY, Excel and remote desktops, for very long texts, and when the clipboard has files, a password from a password manager or something else that it could not put back.
+- The text is pasted with Ctrl+V. TinyDictation puts it into the clipboard for a moment, marked so that the clipboard history and the cloud leave it out, and then puts back what was there. It types letter by letter where a paste would not do: in old console windows, Git Bash, PuTTY, Emacs, Vim, Excel, remote desktops and virtual machines, for very long texts, and when the clipboard has files, a password or something else that it could not put back.
 - If you go to another window before the text is ready, it is not typed there. It waits on the screen for 15 seconds, and a click copies it. After that, right-click the icon beside the clock and choose *Copy last text*.
 - Windows does not let a normal program type into one that runs as administrator. There TinyDictation says so and does not listen.
 - Settings are in `%APPDATA%\TinyDictation`, languages in `%LOCALAPPDATA%\TinyDictation\models`.

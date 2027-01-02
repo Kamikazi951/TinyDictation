@@ -91,6 +91,7 @@ jobs:
           $w = [W.U]::FindWindowW("TinyDictationSettings", [NullString]::Value)
           if ($w -eq [IntPtr]::Zero) { throw 'no settings window' }
           if ((Get-FileHash $app).Hash -ne $old -or !(Get-Content "$env:RUNNER_TEMP\web.log" | Select-String latest.txt) -or (Get-Content "$env:RUNNER_TEMP\web.log" | Select-String Setup)) { throw 'it must look, but install nothing without a click' }
+          if ((Get-Content "$env:APPDATA\TinyDictation\settings.txt") -notcontains "told=$env:VERSION") { throw 'did not tell of the new version, or would tell again every time' }
           $k = [W.U]::GetDpiForWindow($w) / 96
           $at = [IntPtr](([int](568 * $k) -shl 16) -bor [int](360 * $k)) # the middle of the button
           foreach ($m in 0x201, 0x202) { [W.U]::PostMessageW($w, $m, [IntPtr]::Zero, $at) | Out-Null }
